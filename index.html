@@ -706,7 +706,7 @@ textarea { min-height: 74px; resize: vertical; }
 .nudge-row { display: flex; gap: 6px; align-items: center; }
 .nudge-row .btn { flex: 1; }
 
-/* v5.7.0 Owner vs User Distinction + Rich Drawer + 30-Voice Library + Caption/Thumb + Color Swatches */
+/* v5.9.0 Owner vs User Distinction + Rich Drawer + 30-Voice Library + Caption/Thumb + Color Swatches */
 .owner-badge {
   display: inline-flex; align-items: center; gap: 3px;
   font-size: 10px; font-weight: 800; color: #fbbf24;
@@ -782,7 +782,7 @@ textarea { min-height: 74px; resize: vertical; }
 .cap-box { background: var(--input); border: 1px solid var(--border); border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 6px; }
 
 
-/* v5.7.0 Single-row Mode Strip + Background Job Strip + TeamAlpha 2-Col Voice Cards */
+/* v5.9.0 Single-row Mode Strip + Background Job Strip + TeamAlpha 2-Col Voice Cards */
 .mode-strip { display: flex !important; flex-wrap: nowrap !important; overflow-x: auto !important; gap: 6px; scrollbar-width: none; }
 .mode-strip::-webkit-scrollbar { display: none; }
 .mode-tab { flex: 0 0 auto !important; padding: 8px 12px !important; font-size: 12.5px !important; }
@@ -857,6 +857,16 @@ textarea { min-height: 74px; resize: vertical; }
 .sub-adv-details[open] summary{color:var(--text);margin-bottom:8px;}
 .sub-adv-body{display:flex;flex-direction:column;gap:8px;}
 #previewVideo{will-change:transform,clip-path;}
+
+.ov-subtitle{word-break:keep-all;overflow-wrap:break-word;max-width:94%!important;box-sizing:border-box;}
+.key-quota-row{display:flex;flex-direction:column;gap:4px;padding:7px 9px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid var(--border);}
+.key-quota-top{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11.5px;}
+.key-quota-top code{font-size:11px;color:var(--text);font-weight:700;}
+.key-quota-stat{font-size:10.5px;color:#34d399;font-weight:700;white-space:nowrap;}
+.key-quota-stat.lim{color:#f87171;}
+.key-quota-bar{width:100%;height:3px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden;}
+.key-quota-fill{height:100%;border-radius:999px;background:#10b981;}
+.key-quota-fill.lim{background:#ef4444;}
 </style>
 </head>
 <body>
@@ -872,7 +882,7 @@ textarea { min-height: 74px; resize: vertical; }
         </div>
         <div style="display:flex; flex-direction:column; line-height:1.08; min-width:0;">
           <strong style="font-size:13.5px; white-space:nowrap;">Wai Hla</strong>
-          <span class="ver-sub" id="topVerBadge">v5.7.0</span>
+          <span class="ver-sub" id="topVerBadge">v5.9.0</span>
         </div>
       </div>
       <div class="topbar-right hidden" id="topbarControls" style="gap:6px; flex-shrink:0;">
@@ -907,7 +917,7 @@ textarea { min-height: 74px; resize: vertical; }
         <div class="login-icon">
           <img src="./icon-192.png" alt="Wai Hla Recap" />
         </div>
-        <h1 class="login-title">Wai Hla Recap <span class="ver-pill">v5.7.0</span></h1>
+        <h1 class="login-title">Wai Hla Recap <span class="ver-pill">v5.9.0</span></h1>
         <p class="help" style="text-align:center;">Owner ထုတ်ပေးထားသော Access Key ဖြင့် ဝင်ရောက်ပါ</p>
         <div class="field">
           <label for="loginKeyInput">Access Key</label>
@@ -1159,8 +1169,10 @@ textarea { min-height: 74px; resize: vertical; }
               <div class="grid-2" id="fontGrid" style="margin-top:6px;"></div>
             </div>
             <div class="field">
-              <label>အရွယ် (Size)</label>
-              <input class="input" type="number" id="subFontSizeInput" min="10" max="36" value="15" />
+              <label>အရွယ် (Size): <strong id="subFontSizeVal">11px</strong></label>
+              <div class="slider-row">
+                <input type="range" id="subFontSizeInput" min="7" max="24" step="1" value="11" />
+              </div>
             </div>
             <div class="field">
               <label>အရောင်</label>
@@ -1252,17 +1264,17 @@ textarea { min-height: 74px; resize: vertical; }
                 </div>
                 <div class="toggle-row">
                   <div><strong>Outline (အနားသတ်)</strong></div>
-                  <div class="switch on" id="subOutlineSwitch"></div>
+                  <div class="switch on" id="subOutSwitch"></div>
                 </div>
                 <div class="grid-2">
-                  <div class="field"><label>Outline အရောင်</label><input class="input" type="color" id="subOutColInput" value="#000000" /></div>
+                  <div class="field"><label>Outline အရောင်</label><input class="input" type="color" id="subOutColorInput" value="#000000" /></div>
                   <div class="field"><label>Outline အထူ</label><div class="slider-row"><input type="range" id="subOutWSlider" min="0" max="5" step="0.5" value="1.5" /><span class="slider-val" id="subOutWVal">1.5</span></div></div>
                 </div>
               </div>
             </details>
             <div class="grid-2">
-              <button class="btn btn-secondary btn-sm" id="exportSrtBtn">↓ .SRT Export</button>
-              <button class="btn btn-secondary btn-sm" id="exportAssBtn">↓ .ASS Export</button>
+              <button class="btn btn-secondary btn-sm" id="dlSrtSubBtn">↓ .SRT Export</button>
+              <button class="btn btn-secondary btn-sm" id="dlAssSubBtn">↓ .ASS Export</button>
             </div>
             <button class="btn btn-primary btn-block" id="subDoneBottomBtn">✓ ပြီးပြီ (Studio သို့ပြန်မည်)</button>
           </div>
@@ -1425,9 +1437,9 @@ textarea { min-height: 74px; resize: vertical; }
   <div class="toast" id="toastBox"></div>
 
   <script>
-// Wai Hla Recap v5.7.0 — Storage, License Keys, Separate Gemini/Groq Key Pools, Themes & Subtitles
+// Wai Hla Recap v5.9.0 — Storage, License Keys, Separate Gemini/Groq Key Pools, Themes & Subtitles
 (function () {
-  const APP_VERSION = "5.7.0";
+  const APP_VERSION = "5.9.0";
   const OWNER_KEY_HASH = "e3f726e00c88c4046a789b74042a2aad40962dc294b94470bab97f8253f9454c";
   const KEY_SIGN_SALT = "WHR_SIGN_V3_STUDIO_991";
 
@@ -1517,7 +1529,7 @@ textarea { min-height: 74px; resize: vertical; }
     geminiTtsModel: "gemini-3.8-flash-tts",
     chunkSeconds: 10,
     latestVersion: APP_VERSION,
-    updateNote: "v5.7.0: Re-Recap mode, Groq ဖိုင်အရှည် chunk, Gemini Key rotation, Gemini Batch TTS, Voice Import + Sync, Subtitle Box အပြည့်အစုံ ချိန်ညှိနိုင်ပါပြီ။",
+    updateNote: "v5.9.0: Re-Recap mode, Groq ဖိုင်အရှည် chunk, Gemini Key rotation, Gemini Batch TTS, Voice Import + Sync, Subtitle Box အပြည့်အစုံ ချိန်ညှိနိုင်ပါပြီ။",
   };
 
   function defaultEditConfig() {
@@ -1557,7 +1569,7 @@ textarea { min-height: 74px; resize: vertical; }
         enabled: true,
         font: "Noto Sans Myanmar",
         y: 0.78,
-        fontSize: 15,
+        fontSize: 11,
         color: "#ffffff",
         style: "box",
         boxEnabled: true,
@@ -1709,8 +1721,15 @@ textarea { min-height: 74px; resize: vertical; }
   function getOwnerConfig() { return { ...DEFAULT_OWNER_CONFIG, ...load(KEYS.OWNER_CONFIG, {}) }; }
   function saveOwnerConfig(p) { const n = { ...getOwnerConfig(), ...p }; save(KEYS.OWNER_CONFIG, n); return n; }
 
-  function getSession() { return load(KEYS.SESSION, null); }
-  function saveSession(s) { if (!s) localStorage.removeItem(KEYS.SESSION); else save(KEYS.SESSION, s); }
+  function getSession() {
+    let s = load(KEYS.SESSION, null);
+    if (!s) {
+      const bak = load("whr_session_backup_perm", null);
+      if (bak && bak.key) { save(KEYS.SESSION, bak); s = bak; }
+    }
+    return s;
+  }
+  function saveSession(s) { if (!s) { localStorage.removeItem(KEYS.SESSION); localStorage.removeItem("whr_session_backup_perm"); } else { save(KEYS.SESSION, s); save("whr_session_backup_perm", s); } }
 
   function getProjects() { return load(KEYS.PROJECTS, []); }
   function saveProjects(l) { save(KEYS.PROJECTS, l); }
@@ -1842,7 +1861,7 @@ textarea { min-height: 74px; resize: vertical; }
   }
 
 
-  // v5.7.0 Usage Stats (permanent across updates)
+  // v5.9.0 Usage Stats (permanent across updates)
   const STATS_KEY = "whr_stats_perm";
   function getStats() {
     return load(STATS_KEY, { voiceRuns: 0, logins: 0, charsGenerated: 0, deviceName: "My Device" });
@@ -1907,7 +1926,7 @@ textarea { min-height: 74px; resize: vertical; }
 
 </script>
 <script>
-// Wai Hla Recap v5.7.0 — Gemini + Groq API Client with Pool Rotation, Audio Chunking, Long-Form Summarizer, Re-Recap & Batch Gemini TTS
+// Wai Hla Recap v5.9.0 — Gemini + Groq API Client with Pool Rotation, Audio Chunking, Long-Form Summarizer, Re-Recap & Batch Gemini TTS
 (function () {
   function sleep(ms) {
     return new Promise((r) => setTimeout(r, ms));
@@ -1957,6 +1976,7 @@ textarea { min-height: 74px; resize: vertical; }
         return res;
       } catch (err) {
         if (err.name === "AbortError") throw err;
+        if (err.status === 429) bumpKeyUsage(key, true);
         lastErr = err;
         if (attempt < maxRetries && (err.status === 429 || err.status >= 500 || !err.status)) {
           const waitMs = baseDelayMs * Math.pow(1.5, attempt);
@@ -1971,6 +1991,35 @@ textarea { min-height: 74px; resize: vertical; }
   }
 
   // Try every key in a pool before failing; rotates automatically on 429 / 503 / quota errors
+
+  const KEY_USAGE_STORAGE = "whr_key_usage_v1";
+  function _todayKey() { const d = new Date(); return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`; }
+  function getKeyUsageMap() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(KEY_USAGE_STORAGE) || "{}");
+      if (raw.day !== _todayKey()) return { day: _todayKey(), keys: {} };
+      return raw;
+    } catch { return { day: _todayKey(), keys: {} }; }
+  }
+  function bumpKeyUsage(key, is429 = false) {
+    if (!key) return;
+    const m = getKeyUsageMap();
+    const id = String(key).slice(-8);
+    const cur = m.keys[id] || { used: 0, limitAt: 0 };
+    if (is429) cur.limitAt = Date.now();
+    else cur.used += 1;
+    m.keys[id] = cur;
+    try { localStorage.setItem(KEY_USAGE_STORAGE, JSON.stringify(m)); } catch {}
+  }
+  function getKeyQuotaInfo(key, dailyCap = 1500) {
+    const m = getKeyUsageMap();
+    const id = String(key || "").slice(-8);
+    const cur = m.keys[id] || { used: 0, limitAt: 0 };
+    const isLim = cur.limitAt > 0 && (Date.now() - cur.limitAt) < 120000;
+    const rem = Math.max(0, dailyCap - cur.used);
+    return { used: cur.used, rem, pct: Math.min(100, Math.round((rem / dailyCap) * 100)), isLim };
+  }
+
   async function callWithKeyPool(keys, fn, { onWait, signal, label = "API" } = {}) {
     const clean = (Array.isArray(keys) ? keys : [keys]).map((k) => String(k || "").trim()).filter(Boolean);
     if (!clean.length) {
@@ -1980,7 +2029,9 @@ textarea { min-height: 74px; resize: vertical; }
     for (let i = 0; i < clean.length; i++) {
       const key = clean[i];
       try {
-        return await fn(key, i, clean.length);
+        const _res = await fn(key, i, clean.length);
+        bumpKeyUsage(key, false);
+        return _res;
       } catch (err) {
         if (err.name === "AbortError") throw err;
         lastErr = err;
@@ -2559,6 +2610,7 @@ ${src}`;
     sampleKeyFrames,
     transcribeWithGroq,
     generateScriptWithGemini,
+    getKeyQuotaInfo,
     synthesizeWithGeminiTts,
     synthesizeWithEdgeTts,
     generateScriptByChunks,
@@ -2571,7 +2623,7 @@ ${src}`;
 
 </script>
 <script>
-// Wai Hla Recap v5.7.0 — Clean Studio Preview, Full Crop/Canvas Ratios, Resizable Blur Boxes (1-3), Logo, Cover, Effects & Presets
+// Wai Hla Recap v5.9.0 — Clean Studio Preview, Full Crop/Canvas Ratios, Resizable Blur Boxes (1-3), Logo, Cover, Effects & Presets
 (function () {
   let getProject = () => null;
   let savePatch = () => {};
@@ -2840,12 +2892,12 @@ ${src}`;
       sub.textContent = wrappedLines.join("\n");
       sub.style.whiteSpace = "pre-line";
       sub.style.top = `${clamp(s.y ?? 0.78, 0.05, 0.90) * 100}%`;
-      sub.style.fontSize = `${s.fontSize || 15}px`;
+      sub.style.fontSize = `${clamp(Number(s.fontSize || 11), 7, 24)}px`;
       sub.style.fontFamily = `"${s.font || "Noto Sans Myanmar"}", sans-serif`;
       sub.style.color = s.color || "#ffffff";
       sub.style.textAlign = s.align || "center";
       sub.style.lineHeight = String(s.lineHeight || 1.4);
-      sub.style.padding = `${s.paddingY ?? 6}px ${s.paddingX ?? 12}px`;
+      sub.style.padding = `${s.paddingY ?? 3}px ${s.paddingX ?? 8}px`;
       sub.style.borderRadius = `${s.borderRadius ?? 8}px`;
       if (s.boxWidth === "fixed") {
         sub.style.width = `${clamp(s.boxWidthPct || 86, 30, 98)}%`;
@@ -2968,13 +3020,23 @@ ${src}`;
       };
       card.querySelector("#saveCropBtn").onclick = () => { save(); toast("Crop ဆက်တင် သိမ်းပြီးပါပြီ။"); };
       card.querySelectorAll("[data-cr]").forEach((b) => b.onclick = () => {
-        cfg.cropRatio = b.dataset.cr; cfg.cropEnabled = true;
-        if (b.dataset.cr === "16:9") cfg.crop = { x: 0.05, y: 0.28, w: 0.9, h: 0.44 };
-        else if (b.dataset.cr === "1:1") cfg.crop = { x: 0.1, y: 0.2, w: 0.8, h: 0.6 };
-        else cfg.crop = { x: 0.05, y: 0.05, w: 0.9, h: 0.9 };
-        save(); renderStudioTool("crop");
+        const cr = b.dataset.cr;
+        cfg.cropRatio = cr;
+        if (cr === "orig") { cfg.cropEnabled = false; cfg.crop = { x: 0, y: 0, w: 1, h: 1 }; }
+        else {
+          cfg.cropEnabled = true;
+          if (cr === "16:9") cfg.crop = { x: 0.02, y: 0.28, w: 0.96, h: 0.44 };
+          else if (cr === "4:3") cfg.crop = { x: 0.05, y: 0.22, w: 0.90, h: 0.56 };
+          else if (cr === "1:1") cfg.crop = { x: 0.08, y: 0.18, w: 0.84, h: 0.64 };
+          else if (cr === "3:4") cfg.crop = { x: 0.10, y: 0.08, w: 0.80, h: 0.84 };
+          else if (cr === "9:16") cfg.crop = { x: 0.20, y: 0.0, w: 0.60, h: 1.0 };
+          else cfg.crop = { x: 0.06, y: 0.06, w: 0.88, h: 0.88 };
+        }
+        save();
+        renderPreview();
+        renderStudioTool("crop");
       });
-      card.querySelectorAll("[data-ar]").forEach((b) => b.onclick = () => { cfg.canvasRatio = b.dataset.ar; save(); renderStudioTool("crop"); });
+      card.querySelectorAll("[data-ar]").forEach((b) => b.onclick = () => { cfg.canvasRatio = b.dataset.ar; save(); renderPreview(); renderStudioTool("crop"); });
       card.querySelectorAll("[data-bgm]").forEach((b) => b.onclick = () => { cfg.bgMode = b.dataset.bgm; save(); renderStudioTool("crop"); });
       const col = card.querySelector("#bgColorInp"); if (col) col.oninput = (e) => { cfg.bgColor = e.target.value; save(); };
       const bl = card.querySelector("#bgBlurSl"); if (bl) bl.oninput = (e) => { cfg.bgBlur = Number(e.target.value); card.querySelector("#bgBlurVal").textContent = cfg.bgBlur; save(); };
@@ -3237,7 +3299,7 @@ ${src}`;
 
 </script>
 <script>
-// Wai Hla Recap v5.7.0 — Main Controller (95% Reference Video 2 Structure)
+// Wai Hla Recap v5.9.0 — Main Controller (95% Reference Video 2 Structure)
 (function () {
   const S = window.WHRStore;
   const API = window.WHRApi;
@@ -3606,7 +3668,7 @@ ${src}`;
     });
   }
 
-  // v5.7.0 IndexedDB Permanent Voice Sample Cache (ZERO API quota waste on repeat previews!)
+  // v5.9.0 IndexedDB Permanent Voice Sample Cache (ZERO API quota waste on repeat previews!)
   const SAMPLE_DB = "whr_voice_samples_v1";
   function openSampleDb() {
     return new Promise((res, rej) => {
@@ -3944,7 +4006,8 @@ ${src}`;
     p.editConfig.subtitle = sub;
     document.getElementById("subEmbedSwitch").classList.toggle("on", !!sub.enabled);
     document.getElementById("subBoxSwitch").classList.toggle("on", sub.boxEnabled !== false);
-    document.getElementById("subFontSizeInput").value = sub.fontSize || 15;
+    document.getElementById("subFontSizeInput").value = sub.fontSize || 11;
+    const _fsv = document.getElementById("subFontSizeVal"); if (_fsv) _fsv.textContent = `${sub.fontSize || 11}px`;
     document.getElementById("subColorInput").value = sub.color || "#ffffff";
     document.getElementById("subBgColorInput").value = sub.bgColor || "#000000";
     document.getElementById("subBgOpSlider").value = String(sub.bgOpacity ?? 0.65);
@@ -4032,26 +4095,44 @@ ${src}`;
     openModal(`Settings · v${S.APP_VERSION}`, (body) => {
       body.innerHTML = `
         <div class="card">
-          <div class="card-head"><h3>Gemini API key</h3><span class="badge">${gKeys.length}</span></div>
-          <div class="key-link-row">
-            <a class="key-link-btn" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">↗ Gemini Free Key ယူရန်</a>
-            <a class="key-link-btn paid" href="https://aistudio.google.com/plan_information" target="_blank" rel="noopener">💳 Paid / Billing</a>
-          </div>
-          <div style="display:flex; gap:6px;"><input class="input" id="addGKeyInp" placeholder="AIza... / AQ...." /><button class="btn btn-primary btn-sm" id="addGKeyBtn">ထည့်</button></div>
+          <div class="card-head"><h3>Gemini · Key ${gKeys.length} ခု</h3><a class="key-link-btn" style="flex:0;padding:4px 10px;" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Key ယူမယ် ↗</a></div>
           <div style="display:flex; flex-direction:column; gap:6px;">
-            ${gKeys.map((k, i) => `<div class="api-key-row"><code>${S.maskKey(k)}</code><button class="btn btn-danger btn-sm" data-rmg="${i}">🗑️</button></div>`).join("") || '<p class="help">ကိုယ်ပိုင် Gemini API key ထည့်သုံးပါ (Owner key မပါပါ)။</p>'}
+            ${gKeys.map((k, i) => {
+              const q = API.getKeyQuotaInfo ? API.getKeyQuotaInfo(k, 1500) : { used: 0, rem: 1500, pct: 100, isLim: false };
+              return `<div class="key-quota-row">
+                <div class="key-quota-top">
+                  <code>${S.maskKey(k)}</code>
+                  <span class="key-quota-stat ${q.isLim ? "lim" : ""}">${q.isLim ? "429 Limit" : `${q.used} ခါ · ~${q.rem} ကျန်`}</span>
+                  <button class="btn btn-danger btn-sm" style="padding:2px 6px;" data-rmg="${i}">🗑️</button>
+                </div>
+                <div class="key-quota-bar"><div class="key-quota-fill ${q.isLim ? "lim" : ""}" style="width:${q.isLim ? 100 : q.pct}%;"></div></div>
+              </div>`;
+            }).join("") || '<p class="help">ကိုယ်ပိုင် Gemini API key ထည့်သုံးပါ (Owner key မပါပါ)။</p>'}
+          </div>
+          <textarea class="input" id="addGKeyInp" rows="2" placeholder="AIza... / AQ... (အများကြီး တစ်ခါတည်း paste လုပ်လို့ရတယ်)"></textarea>
+          <div style="display:flex; gap:6px;">
+            <button class="btn btn-primary btn-sm" style="flex:1;" id="addGKeyBtn">ထည့်မယ်</button>
+            <a class="key-link-btn paid" style="flex:0;white-space:nowrap;" href="https://aistudio.google.com/plan_information" target="_blank" rel="noopener">💳 Paid</a>
           </div>
         </div>
 
         <div class="card">
-          <div class="card-head"><h3>Groq API key</h3><span class="badge">${qKeys.length}</span></div>
-          <div class="key-link-row">
-            <a class="key-link-btn" href="https://console.groq.com/keys" target="_blank" rel="noopener">↗ Groq Key ယူရန် (Free)</a>
-          </div>
-          <div style="display:flex; gap:6px;"><input class="input" id="addQKeyInp" placeholder="gsk_..." /><button class="btn btn-primary btn-sm" id="addQKeyBtn">ထည့်</button></div>
+          <div class="card-head"><h3>Groq · Key ${qKeys.length} ခု</h3><a class="key-link-btn" style="flex:0;padding:4px 10px;" href="https://console.groq.com/keys" target="_blank" rel="noopener">Key ယူမယ် ↗</a></div>
           <div style="display:flex; flex-direction:column; gap:6px;">
-            ${qKeys.map((k, i) => `<div class="api-key-row"><code>${S.maskKey(k)}</code><button class="btn btn-danger btn-sm" data-rmq="${i}">🗑️</button></div>`).join("") || '<p class="help">ကိုယ်ပိုင် Groq API key ထည့်သုံးပါ (whisper-large-v3-turbo)။</p>'}
+            ${qKeys.map((k, i) => {
+              const q = API.getKeyQuotaInfo ? API.getKeyQuotaInfo(k, 2000) : { used: 0, rem: 2000, pct: 100, isLim: false };
+              return `<div class="key-quota-row">
+                <div class="key-quota-top">
+                  <code>${S.maskKey(k)}</code>
+                  <span class="key-quota-stat ${q.isLim ? "lim" : ""}">${q.isLim ? "429 Limit" : (q.used ? `${q.used} ခါ · သုံးလို့ရ` : "သုံးလို့ရတယ်")}</span>
+                  <button class="btn btn-danger btn-sm" style="padding:2px 6px;" data-rmq="${i}">🗑️</button>
+                </div>
+                <div class="key-quota-bar"><div class="key-quota-fill ${q.isLim ? "lim" : ""}" style="width:${q.isLim ? 100 : q.pct}%;"></div></div>
+              </div>`;
+            }).join("") || '<p class="help">ကိုယ်ပိုင် Groq API key ထည့်သုံးပါ (whisper-large-v3-turbo)။</p>'}
           </div>
+          <textarea class="input" id="addQKeyInp" rows="2" placeholder="gsk_... (အများကြီး paste လုပ်လို့ရတယ်)"></textarea>
+          <button class="btn btn-primary btn-sm btn-block" id="addQKeyBtn">ထည့်မယ်</button>
         </div>
 
         <div class="card">
@@ -4099,9 +4180,9 @@ ${src}`;
         </div>
       `;
 
-      body.querySelector("#addGKeyBtn").onclick = () => { S.addGeminiKey(body.querySelector("#addGKeyInp").value); updateKeyBadge(); openSettingsModal(); };
+      body.querySelector("#addGKeyBtn").onclick = () => { String(body.querySelector("#addGKeyInp").value || "").split(/[\s,;]+/).filter(Boolean).forEach((k) => S.addGeminiKey(k)); updateKeyBadge(); openSettingsModal(); };
       body.querySelectorAll("[data-rmg]").forEach((b) => b.onclick = () => { S.removeGeminiKey(Number(b.dataset.rmg)); updateKeyBadge(); openSettingsModal(); });
-      body.querySelector("#addQKeyBtn").onclick = () => { S.addGroqKey(body.querySelector("#addQKeyInp").value); updateKeyBadge(); openSettingsModal(); };
+      body.querySelector("#addQKeyBtn").onclick = () => { String(body.querySelector("#addQKeyInp").value || "").split(/[\s,;]+/).filter(Boolean).forEach((k) => S.addGroqKey(k)); updateKeyBadge(); openSettingsModal(); };
       body.querySelectorAll("[data-rmq]").forEach((b) => b.onclick = () => { S.removeGroqKey(Number(b.dataset.rmq)); updateKeyBadge(); openSettingsModal(); });
 
       body.querySelectorAll("[data-theme-pick]").forEach((el) => el.onclick = () => {
@@ -4386,8 +4467,8 @@ ${src}`;
     document.getElementById("topProfileBtn").onclick = openProfileModal;
     document.getElementById("drProfileBtn").onclick = () => { document.getElementById("drawerBackdrop").classList.remove("open"); openProfileModal(); };
     document.getElementById("drJobsBtn").onclick = () => { document.getElementById("drawerBackdrop").classList.remove("open"); switchTab("media"); };
-    document.getElementById("drNewsBtn").onclick = () => { document.getElementById("drawerBackdrop").classList.remove("open"); openModal("သတင်း / Announcements", (b) => { b.innerHTML = `<div class="card"><strong>Wai Hla Recap v5.7.0</strong><p class="help">${S.getOwnerConfig().updateNote}</p></div>`; }); };
-    document.getElementById("drWhatsNewBtn").onclick = () => { document.getElementById("drawerBackdrop").classList.remove("open"); openModal("ဘာအသစ်ပါလဲ · v5.7.0", (b) => { b.innerHTML = `<ul class="help" style="padding-left:18px; line-height:1.8;"><li>Owner နဲ့ User Profile ကွဲပြားစွာ ပြသ</li><li>Gemini TTS အသံမော်ဒယ် 30 မျိုး (ရှာဖွေ/Filter/စမ်းရန်)</li><li>Subtitle မပြွတ်သိပ်စေရန် Max Lines & Max Chars + Color Swatches</li><li>Job တိုင်းမှာ TikTok/FB/YT Caption Generator</li><li>Job တိုင်းမှာ 9:16 & 16:9 Thumbnail JPG Maker</li><li>Rich Side Drawer (License ကျန်ရက် ကြီးကြီးပြ)</li></ul>`; }); };
+    document.getElementById("drNewsBtn").onclick = () => { document.getElementById("drawerBackdrop").classList.remove("open"); openModal("သတင်း / Announcements", (b) => { b.innerHTML = `<div class="card"><strong>Wai Hla Recap v5.9.0</strong><p class="help">${S.getOwnerConfig().updateNote}</p></div>`; }); };
+    document.getElementById("drWhatsNewBtn").onclick = () => { document.getElementById("drawerBackdrop").classList.remove("open"); openModal("ဘာအသစ်ပါလဲ · v5.9.0", (b) => { b.innerHTML = `<ul class="help" style="padding-left:18px; line-height:1.8;"><li>Owner နဲ့ User Profile ကွဲပြားစွာ ပြသ</li><li>Gemini TTS အသံမော်ဒယ် 30 မျိုး (ရှာဖွေ/Filter/စမ်းရန်)</li><li>Subtitle မပြွတ်သိပ်စေရန် Max Lines & Max Chars + Color Swatches</li><li>Job တိုင်းမှာ TikTok/FB/YT Caption Generator</li><li>Job တိုင်းမှာ 9:16 & 16:9 Thumbnail JPG Maker</li><li>Rich Side Drawer (License ကျန်ရက် ကြီးကြီးပြ)</li></ul>`; }); };
     document.getElementById("drThemeBtn").onclick = () => { document.getElementById("drawerBackdrop").classList.remove("open"); openSettingsModal(); };
     document.getElementById("drSettingsBtn").onclick = () => { document.getElementById("drawerBackdrop").classList.remove("open"); openSettingsModal(); };
     document.getElementById("drOwnerBtn").onclick = () => { document.getElementById("drawerBackdrop").classList.remove("open"); openOwnerModal("keys"); };
@@ -4624,13 +4705,13 @@ ${src}`;
     document.getElementById("subRadiusSlider").oninput = (e) => { const v = Number(e.target.value); document.getElementById("subRadiusVal").textContent = String(v); updSub((s) => { s.borderRadius = v; }); };
     document.getElementById("subLineHSlider").oninput = (e) => { const v = Number(e.target.value); document.getElementById("subLineHVal").textContent = v.toFixed(2); updSub((s) => { s.lineHeight = v; }); };
     document.querySelectorAll("[data-subalign]").forEach((b) => b.onclick = () => { updSub((s) => { s.align = b.dataset.subalign; }); renderSubtitlePanel(); });
-    document.getElementById("subOutSwitch").onclick = () => { updSub((s) => { s.outlineEnabled = s.outlineEnabled === false; }); renderSubtitlePanel(); };
+    if (document.getElementById("subOutSwitch")) document.getElementById("subOutSwitch").onclick = () => { updSub((s) => { s.outlineEnabled = s.outlineEnabled === false; }); renderSubtitlePanel(); };
     document.getElementById("subOutColorInput").oninput = (e) => updSub((s) => { s.outlineColor = e.target.value; });
     document.getElementById("subOutWSlider").oninput = (e) => { const v = Number(e.target.value); document.getElementById("subOutWVal").textContent = String(v); updSub((s) => { s.outlineWidth = v; }); };
     document.querySelectorAll("[data-subpos]").forEach((b) => b.onclick = () => { const p = ensureActiveProject(); p.editConfig.subtitle.y = Number(b.dataset.subpos); savePatch({ editConfig: p.editConfig }); renderSubtitlePanel(); ED.renderPreview(); });
     document.querySelectorAll("[data-substyle]").forEach((b) => b.onclick = () => { const p = ensureActiveProject(); p.editConfig.subtitle.style = b.dataset.substyle; savePatch({ editConfig: p.editConfig }); renderSubtitlePanel(); ED.renderPreview(); });
-    document.getElementById("dlSrtSubBtn").onclick = () => document.getElementById("exportSrtBtn").click();
-    document.getElementById("dlAssSubBtn").onclick = () => document.getElementById("exportAssBtn").click();
+    if (document.getElementById("dlSrtSubBtn")) document.getElementById("dlSrtSubBtn").onclick = () => document.getElementById("exportSrtBtn").click();
+    if (document.getElementById("dlAssSubBtn")) document.getElementById("dlAssSubBtn").onclick = () => document.getElementById("exportAssBtn").click();
     const finishSubtitle = () => {
       const p = ensureActiveProject();
       savePatch({ editConfig: p.editConfig });
@@ -4639,7 +4720,7 @@ ${src}`;
       ED.renderStudioTool("crop");
       toast("စာတန်း ဆက်တင် သိမ်းပြီး Studio သို့ ပြန်သွားပါပြီ။");
     };
-    document.getElementById("subSaveReturnBtn").onclick = finishSubtitle;
+    const _ssr = document.getElementById("subSaveReturnBtn"); if (_ssr) _ssr.onclick = finishSubtitle;
     document.getElementById("subDoneTopBtn").onclick = finishSubtitle;
     document.getElementById("customFontInput").onchange = (e) => {
       const f = e.target.files?.[0]; if (!f) return;
@@ -4681,8 +4762,13 @@ ${src}`;
   document.addEventListener("DOMContentLoaded", async () => {
     S.migrateLegacyStorage();
     S.setTheme(S.getTheme());
+    // Persist backup snapshot of permanent keys across updates
+    try {
+      const _sess = S.getSession();
+      if (_sess && _sess.key) { localStorage.setItem("whr_session_backup_perm", JSON.stringify(_sess)); }
+    } catch {}
     ED.init({ getProject: ensureActiveProject, savePatch, toast });
-    bindAll();
+    try { bindAll(); } catch (err) { console.error("bindAll warning:", err); }
     const _bn = document.getElementById("bgNotiBtn"); if (_bn) _bn.onclick = requestJobNotiPermission;
     const _jn = document.getElementById("jobsNotiBtn"); if (_jn) _jn.onclick = requestJobNotiPermission;
     syncNotiButtons();
