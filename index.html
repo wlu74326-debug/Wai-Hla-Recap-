@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="my" data-theme="sapphire">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1736" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Wai Hla Recap</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;600;700&family=Padauk:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/app.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar" id="topbar">
+      <div class="topbar-left">
+        <div class="logo-mark">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+            <path d="M8 5.5v13l11-6.5-11-6.5z" fill="#ffffff"/>
+          </svg>
+        </div>
+        <div style="display:flex; flex-direction:column; line-height:1.1;">
+          <strong style="font-size:14.5px; white-space:nowrap;">Wai Hla Recap</strong>
+          <span class="ver-sub" id="topVerBadge">v4.0.0</span>
+        </div>
+      </div>
+      <div class="topbar-right hidden" id="topbarControls">
+        <button class="key-pill" id="topKeysBtn">🔑 <span id="topKeyCount">G:0 · Q:0</span></button>
+        <button class="menu-btn" id="openDrawerBtn" aria-label="Menu">☰</button>
+        <button class="start-btn" id="startPipelineBtn">▶ Start</button>
+      </div>
+    </header>
+
+    <!-- Update Banner (optional on all devices) -->
+    <div class="update-banner hidden" id="updateBanner">
+      <div class="update-banner-text">
+        <strong id="updateBannerTitle">Update အသစ် ရောက်ရှိပါပြီ</strong>
+        <span id="updateBannerMsg">ဗားရှင်းအသစ်ကို အခုတင်မလား နောက်မှတင်မလား ရွေးချယ်နိုင်ပါတယ်။</span>
+      </div>
+      <button class="btn btn-primary btn-sm" id="updateNowBtn">Update</button>
+      <button class="btn btn-secondary btn-sm" id="updateLaterBtn">နောက်မှ</button>
+    </div>
+
+    <!-- LOGIN SCREEN (Access Key Only — No Password, Unlimited Devices) -->
+    <main class="login-view" id="viewLogin">
+      <div class="login-card">
+        <div class="login-icon">
+          <img src="./icons/icon-192.png" alt="Wai Hla Recap" />
+        </div>
+        <h1 class="login-title">Wai Hla Recap <span class="ver-pill">v4.0.0</span></h1>
+        <p class="help" style="text-align:center;">Owner ထုတ်ပေးထားသော Access Key ဖြင့် ဝင်ရောက်ပါ</p>
+        <div class="field">
+          <label for="loginKeyInput">Access Key</label>
+          <input class="input" id="loginKeyInput" type="text" placeholder="WHR-..." autocomplete="off" autocapitalize="characters" spellcheck="false" />
+        </div>
+        <div id="loginErrorBox" class="err-box hidden"></div>
+        <button class="btn btn-primary btn-block" id="loginSubmitBtn">ဝင်ရောက်မည်</button>
+        <p class="help" style="text-align:center; font-size:11.5px;">Key တစ်ခုလျှင် ဖုန်းတစ်လုံး သုံးနိုင်ပြီး error ကြောင့် ထွက်သွားပါက သက်တမ်းမကုန်မချင်း Key အဟောင်းဖြင့် ပြန်ဝင်နိုင်ပါသည်။</p>
+      </div>
+    </main>
+
+    <!-- MAIN STUDIO WORKSPACE (95% Reference Video 2 Structure) -->
+    <main class="workspace hidden" id="viewWorkspace">
+      <!-- Persistent Preview Area -->
+      <section class="preview-stage">
+        <div class="preview-res-bar">
+          <span class="res-pill" id="previewResBadge">1080 × 1920</span>
+          <span class="stage-hint" id="previewToolHint">Preview</span>
+        </div>
+        <div class="canvas-box" id="canvasBox">
+          <div class="canvas-bg-layer" id="canvasBgLayer"></div>
+          <div class="canvas-video-frame ar-9-16" id="canvasVideoFrame">
+            <video class="preview-video hidden" id="previewVideo" playsinline></video>
+            <div class="preview-empty" id="previewEmpty">
+              <strong>Video ထည့်ပါ</strong>
+              <span>Media tab မှ video ရွေးပါ</span>
+            </div>
+            <div class="overlay-layer" id="overlayLayer"></div>
+          </div>
+        </div>
+        <div class="transport-bar">
+          <button class="play-btn" id="playPauseBtn">▶</button>
+          <span class="time-label" id="videoTimeLabel">0:00 / 0:00</span>
+          <button class="play-btn" id="muteToggleBtn">🔊</button>
+        </div>
+      </section>
+
+      <!-- 4 Mode Tabs -->
+      <div class="mode-strip" id="modeStrip">
+        <button class="mode-tab active" data-mode="recap">Recap</button>
+        <button class="mode-tab" data-mode="dubbing">Dubbing</button>
+        <button class="mode-tab" data-mode="subtitle">Subtitle</button>
+        <button class="mode-tab" data-mode="story_recap">Story Recap</button>
+        <button class="mode-tab" data-mode="re_recap">Re-Recap</button>
+      </div>
+
+      <!-- TAB PANELS -->
+      <div class="panel-body">
+        <!-- 1. MEDIA -->
+        <section class="tab-panel active" id="panel-media">
+          <div class="card">
+            <h3 style="margin:0; font-size:14px;">Media</h3>
+            <label class="upload-box" for="videoFileInput">
+              <div class="upload-icon">⬆</div>
+              <div>
+                <strong style="display:block; font-size:14px;">Video ထည့်မယ်</strong>
+                <span class="help">mp4 · mov · mkv · webm</span>
+              </div>
+              <input id="videoFileInput" type="file" accept="video/mp4,video/quicktime,video/x-matroska,video/webm,video/*" hidden />
+            </label>
+            <input class="input" id="videoLinkInput" type="url" placeholder="Video link ထည့်ပါ (Direct URL)" />
+            <div id="selectedFileBanner" class="help hidden"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3>Project / Jobs များ</h3>
+              <span class="badge" id="jobsCountBadge">0 ခု</span>
+            </div>
+            <div id="jobsListContainer" style="display:flex; flex-direction:column; gap:8px;"></div>
+          </div>
+        </section>
+
+        <!-- 2. SCRIPT -->
+        <section class="tab-panel" id="panel-script">
+          <div class="card" id="progressCard">
+            <div class="card-head">
+              <h3 id="progStepTitle">အဆင်သင့်</h3>
+              <span class="badge" id="progPctBadge">0%</span>
+            </div>
+            <p class="help" id="progDoingText">Start နှိပ်ပြီး ဘာသာပြန်/ဇာတ်ညွှန်းထုတ်ရင် ဒီမှာ ပေါ်ပါမယ်။</p>
+            <div class="prog-track"><div class="prog-fill" id="progFillBar"></div></div>
+            <div class="grid-3" style="text-align:center;">
+              <div class="card" style="padding:6px; gap:2px;"><strong id="progChunksVal">0 / 0</strong><span class="help" style="font-size:10.5px;">Chunks</span></div>
+              <div class="card" style="padding:6px; gap:2px;"><strong id="progElapsedVal">0:00</strong><span class="help" style="font-size:10.5px;">ကြာချိန်</span></div>
+              <div class="card" style="padding:6px; gap:2px;"><strong id="progEtaVal">--</strong><span class="help" style="font-size:10.5px;">ကျန်ချိန်</span></div>
+            </div>
+            <div id="progErrBox" class="err-box hidden"></div>
+            <div class="grid-2">
+              <button class="btn btn-primary btn-sm" id="runScriptNowBtn">🤖 ဇာတ်ညွှန်း ထုတ်မည်</button>
+              <button class="btn btn-danger btn-sm hidden" id="stopJobBtn">ရပ်တန့်မည်</button>
+              <button class="btn btn-secondary btn-sm" id="addSegBtn">+ စာပိုဒ်ထည့်</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><h3>မူရင်း Transcript</h3></div>
+            <textarea id="transcriptInput" placeholder="AI transcribe လုပ်ပြီးရင် ဒီမှာ ပေါ်လာပါမယ် (ဒါမှမဟုတ် paste ထည့်နိုင်ပါတယ်)"></textarea>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3>မြန်မာ ဇာတ်ညွှန်း</h3>
+              <div style="display:flex; gap:6px;">
+                <button class="btn btn-secondary btn-sm" id="exportSrtBtn">.SRT</button>
+                <button class="btn btn-secondary btn-sm" id="exportAssBtn">.ASS</button>
+              </div>
+            </div>
+            <div id="segmentsList" style="display:flex; flex-direction:column; gap:8px;"></div>
+          </div>
+        </section>
+
+        <!-- 3. STUDIO (2x3 Tool Grid + Sub-Editor Panels) -->
+        <section class="tab-panel" id="panel-studio">
+          <div class="card">
+            <div class="card-head">
+              <h3>Studio</h3>
+              <span class="help" id="studioSaveStatus">Autosave</span>
+            </div>
+            <div class="studio-grid">
+              <button class="studio-tool active" data-stool="crop"><span>📐 Crop</span><span class="chk" id="chk-crop"></span></button>
+              <button class="studio-tool" data-stool="sub"><span>💬 စာတန်း</span><span class="chk" id="chk-sub">✓</span></button>
+              <button class="studio-tool" data-stool="blur"><span>🫧 Blur</span><span class="chk" id="chk-blur"></span></button>
+              <button class="studio-tool" data-stool="logo"><span>🏷️ Logo</span><span class="chk" id="chk-logo"></span></button>
+              <button class="studio-tool" data-stool="cover"><span>🖼️ Cover</span><span class="chk" id="chk-cover"></span></button>
+              <button class="studio-tool" data-stool="effects"><span>✨ Effects</span><span class="chk" id="chk-effects"></span></button>
+            </div>
+            <button class="studio-tool" data-stool="preset" style="width:100%;"><span>💾 Preset (Save / Load Look)</span><span class="chk" id="chk-preset"></span></button>
+            <p class="help" style="text-align:center;">Preview ပေါ်မှာ လက်နဲ့ ဆွဲရွှေ့/ချဲ့နိုင်ပါတယ်</p>
+          </div>
+          <div class="card" id="studioDetailCard"></div>
+        </section>
+
+        <!-- 4. VOICE (Gemini TTS Batch + External Import + Sync) -->
+        <section class="tab-panel" id="panel-voice">
+          <div class="card">
+            <div class="card-head"><h3>Voice & Sync</h3><span class="badge" id="voiceSelectedLabel">Kore · 1.0x</span></div>
+            <label class="btn btn-secondary btn-block" style="cursor:pointer;">
+              + အပြင်က Voice အသံဖိုင် ထည့်မယ် (.mp3 / .wav / .m4a)
+              <input type="file" id="voiceFileInput" accept="audio/*" hidden />
+            </label>
+            <div id="voiceTrackBanner" class="help hidden"></div>
+            <div class="grid-2">
+              <button class="btn btn-soft btn-sm hidden" id="dlVoiceWavBtn">⬇️ Voice .WAV</button>
+              <button class="btn btn-danger btn-sm hidden" id="removeVoiceBtn">🗑️ Voice ဖျက်</button>
+            </div>
+            <audio id="voiceTrackAudio" controls class="hidden" style="width:100%; height:38px;"></audio>
+
+            <div class="field">
+              <label>Voice အစ အချိန်ညှိ (Offset)</label>
+              <div class="slider-row">
+                <input type="range" id="voiceOffsetSlider" min="-10" max="10" step="0.1" value="0" />
+                <span class="slider-val" id="voiceOffsetVal">0.0s</span>
+              </div>
+              <div class="nudge-row">
+                <button class="btn btn-secondary btn-sm" id="offsetMinusBtn">-0.5s</button>
+                <button class="btn btn-secondary btn-sm" id="offsetZeroBtn">0.0s</button>
+                <button class="btn btn-secondary btn-sm" id="offsetPlusBtn">+0.5s</button>
+              </div>
+            </div>
+            <div class="field">
+              <label>Voice Volume</label>
+              <div class="slider-row">
+                <input type="range" id="voiceVolSlider" min="0" max="1" step="0.05" value="1.0" />
+                <span class="slider-val" id="voiceVolVal">100%</span>
+              </div>
+            </div>
+            <div class="field">
+              <label>အမြန်နှုန်း (Speed)</label>
+              <div class="slider-row">
+                <input type="range" id="voiceSpeedSlider" min="0.75" max="1.5" step="0.05" value="1.0" />
+                <span class="slider-val" id="voiceSpeedVal">1.00x</span>
+              </div>
+            </div>
+            <div class="field">
+              <label>မူရင်း ဗီဒီယိုအသံ Volume</label>
+              <div class="slider-row">
+                <input type="range" id="origVolSlider" min="0" max="1" step="0.05" value="0.15" />
+                <span class="slider-val" id="origVolVal">15%</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><h3>Gemini TTS အသံထုတ်</h3><span class="badge">BYOK</span></div>
+            <div class="field">
+              <label>TTS Engine</label>
+              <select id="voiceEngineSelect">
+                <option value="gemini">Gemini TTS (Default — Key Only)</option>
+                <option value="edge">edge-tts (VPS Backend ချိတ်မှသာ)</option>
+              </select>
+            </div>
+            <div class="grid-2" id="voiceGrid"></div>
+            <div class="field">
+              <label>အသံနမူနာ စမ်းသပ်ရန်</label>
+              <input class="input" id="voicePreviewInput" value="မင်္ဂလာပါ၊ Wai Hla Recap ကနေ ကြိုဆိုပါတယ်။" />
+            </div>
+            <div class="grid-2">
+              <button class="btn btn-secondary btn-sm" id="voicePreviewBtn">🔊 နမူနာ စမ်းမည်</button>
+              <button class="btn btn-primary btn-sm" id="genFullVoiceBtn">🎙️ Script အသံထုတ်</button>
+            </div>
+            <p class="help" id="voiceBatchStatus"></p>
+            <audio id="voicePreviewAudio" controls class="hidden" style="width:100%; height:38px;"></audio>
+          </div>
+        </section>
+
+        <!-- 5. SUBTITLE (စာတန်း) -->
+        <section class="tab-panel" id="panel-subtitle">
+          <div class="card">
+            <div class="card-head">
+              <h3 style="margin:0;">💬 စာတန်း (Subtitle)</h3>
+              <button class="btn btn-primary btn-sm" id="subDoneTopBtn">✓ ပြီးပြီ</button>
+            </div>
+            <div class="toggle-row">
+              <div><strong>Video ထဲ မြှုပ်မည်</strong><p class="help">စာတန်းကို video ပေါ်မှာ တိုက်ရိုက်ထည့်မည်</p></div>
+              <div class="switch on" id="subEmbedSwitch"></div>
+            </div>
+            <div class="field">
+              <label>Font ရွေးရန်</label>
+              <label class="btn btn-secondary btn-sm btn-block" style="cursor:pointer;">
+                + ကိုယ့် font ထည့်မယ် (.ttf / .otf)
+                <input type="file" id="customFontInput" accept=".ttf,.otf,.woff2" hidden />
+              </label>
+              <div class="grid-2" id="fontGrid"></div>
+            </div>
+            <div class="field">
+              <label>နေရာ (Position)</label>
+              <div class="grid-3">
+                <button class="ratio-chip" data-subpos="0.14">အပေါ်</button>
+                <button class="ratio-chip" data-subpos="0.46">အလယ်</button>
+                <button class="ratio-chip active" data-subpos="0.78">အောက်</button>
+              </div>
+            </div>
+            <div class="field">
+              <label>ပုံစံ (Style)</label>
+              <div class="grid-2">
+                <button class="ratio-chip active" data-substyle="box">Box နောက်ခံ</button>
+                <button class="ratio-chip" data-substyle="outline">Box မပါ (အနားသတ်)</button>
+              </div>
+            </div>
+            <div class="toggle-row">
+              <div><strong>Subtitle Box ပြမည်</strong><p class="help">ပိတ်ထားပါက နောက်ခံ Box ပျောက်နေပါမယ်</p></div>
+              <div class="switch on" id="subBoxSwitch"></div>
+            </div>
+            <div class="grid-2">
+              <div class="field"><label>Font အရွယ်အစား</label><input class="input" type="number" id="subFontSizeInput" min="10" max="36" value="15" /></div>
+              <div class="field"><label>စာအရောင်</label><input class="input" type="color" id="subColorInput" value="#ffffff" /></div>
+            </div>
+            <div class="grid-2">
+              <div class="field"><label>Box အရောင်</label><input class="input" type="color" id="subBgColorInput" value="#000000" /></div>
+              <div class="field"><label>Box Opacity</label><div class="slider-row"><input type="range" id="subBgOpSlider" min="0" max="1" step="0.05" value="0.65" /><span class="slider-val" id="subBgOpVal">65%</span></div></div>
+            </div>
+            <div class="field">
+              <label>Box အတို / အလတ် / အရှည်</label>
+              <div class="grid-3">
+                <button class="ratio-chip active" data-subw="auto">အတို (Fit)</button>
+                <button class="ratio-chip" data-subw="mid">အလတ်</button>
+                <button class="ratio-chip" data-subw="long">အရှည်</button>
+              </div>
+              <div class="slider-row" style="margin-top:6px;">
+                <input type="range" id="subBoxWidthSlider" min="35" max="98" step="1" value="86" />
+                <span class="slider-val" id="subBoxWidthVal">86%</span>
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="field"><label>Padding X</label><div class="slider-row"><input type="range" id="subPadXSlider" min="2" max="28" step="1" value="12" /><span class="slider-val" id="subPadXVal">12</span></div></div>
+              <div class="field"><label>Padding Y</label><div class="slider-row"><input type="range" id="subPadYSlider" min="2" max="20" step="1" value="6" /><span class="slider-val" id="subPadYVal">6</span></div></div>
+            </div>
+            <div class="grid-2">
+              <div class="field"><label>ထောင့်ဝိုင်း (Radius)</label><div class="slider-row"><input type="range" id="subRadiusSlider" min="0" max="24" step="1" value="8" /><span class="slider-val" id="subRadiusVal">8</span></div></div>
+              <div class="field"><label>Line height</label><div class="slider-row"><input type="range" id="subLineHSlider" min="1.1" max="2.0" step="0.05" value="1.4" /><span class="slider-val" id="subLineHVal">1.40</span></div></div>
+            </div>
+            <div class="field">
+              <label>စာသားညှိ (Alignment)</label>
+              <div class="grid-3">
+                <button class="ratio-chip" data-subalign="left">ဘယ်</button>
+                <button class="ratio-chip active" data-subalign="center">အလယ်</button>
+                <button class="ratio-chip" data-subalign="right">ညာ</button>
+              </div>
+            </div>
+            <div class="toggle-row">
+              <div><strong>Outline / Shadow</strong><p class="help">စာသား အနားသတ်အရိပ်</p></div>
+              <div class="switch on" id="subOutSwitch"></div>
+            </div>
+            <div class="grid-2">
+              <div class="field"><label>Outline အရောင်</label><input class="input" type="color" id="subOutColorInput" value="#000000" /></div>
+              <div class="field"><label>Outline အထူ</label><div class="slider-row"><input type="range" id="subOutWSlider" min="0" max="6" step="1" value="2" /><span class="slider-val" id="subOutWVal">2</span></div></div>
+            </div>
+            <div class="grid-2">
+              <button class="btn btn-soft btn-sm" id="dlSrtSubBtn">📄 .SRT ဒေါင်းလုဒ်</button>
+              <button class="btn btn-secondary btn-sm" id="dlAssSubBtn">📄 .ASS ဒေါင်းလုဒ်</button>
+            </div>
+            <div class="save-return-bar">
+              <button class="btn btn-primary btn-block" id="subSaveReturnBtn">✓ ပြီးပြီ · Studio သို့ပြန်မည်</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. VIDEO SETTINGS (ချိန်ညှိ) -->
+        <section class="tab-panel" id="panel-settings">
+          <div class="card">
+            <h3 style="margin:0;">Video setting</h3>
+            <div class="field">
+              <label>ဘာသာ (output)</label>
+              <select id="setLangSelect">
+                <option value="my">မြန်မာ</option>
+                <option value="en">English</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>ထုတ်နည်း</label>
+              <div class="grid-2">
+                <button class="ratio-chip active" data-flow="auto">တစ်ခါထုတ်</button>
+                <button class="ratio-chip" data-flow="review">စာအရင်စစ်</button>
+              </div>
+            </div>
+            <div class="field">
+              <label>Script ပုံစံ (Style)</label>
+              <select id="setStyleSelect">
+                <option value="standard">Standard</option>
+                <option value="story">Story</option>
+                <option value="quick">Quick</option>
+                <option value="dramatic">Dramatic</option>
+                <option value="comedy">Comedy</option>
+                <option value="educational">Educational</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Target Recap ကြာချိန်</label>
+              <select id="setMinutesSelect">
+                <option value="1">1 မိနစ်</option>
+                <option value="3">3 မိနစ်</option>
+                <option value="5" selected>5 မိနစ်</option>
+                <option value="10">10 မိနစ်</option>
+                <option value="15">15 မိနစ်</option>
+                <option value="20">20 မိနစ်</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>ကိုယ်ပိုင် Recap / Re-Recap ဟန် (Custom Style Prompt)</label>
+              <textarea id="setCustomStyleInput" placeholder="ဥပမာ - စာဖတ်သလို မဟုတ်ဘဲ သူငယ်ချင်းကို ပုံပြင်ပြောပြနေသလို ရင်းနှီးပေါ့ပါးတဲ့ မြန်မာစကားပြောဟန်နဲ့ Hook အပြင်းစား ထည့်ရေးပေးပါ။"></textarea>
+            </div>
+            <div class="field">
+              <label>အသံ ရပ်နား</label>
+              <div class="grid-2">
+                <button class="ratio-chip active" data-pause="natural">သဘာဝ</button>
+                <button class="ratio-chip" data-pause="continuous">ဆက်တိုက်</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 style="margin:0;">အဆင့်အလိုက် ကြာချိန်များ</h3>
+            <div class="help" style="display:flex; justify-content:space-between;"><span>Transcribe</span><strong id="tTrans">--</strong></div>
+            <div class="help" style="display:flex; justify-content:space-between;"><span>Script</span><strong id="tScript">--</strong></div>
+            <div class="help" style="display:flex; justify-content:space-between;"><span>Voice</span><strong id="tVoice">--</strong></div>
+            <div class="help" style="display:flex; justify-content:space-between;"><span>Render</span><strong id="tRender">--</strong></div>
+            <div class="help" style="display:flex; justify-content:space-between; color:var(--accent-2);"><span>စုစုပေါင်း</span><strong id="tTotal">--</strong></div>
+          </div>
+        </section>
+      </div>
+
+      <!-- 6-Tab Bottom Navigation (exact match to Video 2!) -->
+      <nav class="bottom-nav" id="bottomNav">
+        <button class="nav-tab active" data-tab="media"><span class="ic">📁</span><span>Media</span></button>
+        <button class="nav-tab" data-tab="script"><span class="ic">📝</span><span>Script</span></button>
+        <button class="nav-tab" data-tab="studio"><span class="ic">🎨</span><span>Studio</span></button>
+        <button class="nav-tab" data-tab="voice"><span class="ic">🎙️</span><span>Voice</span></button>
+        <button class="nav-tab" data-tab="subtitle"><span class="ic">💬</span><span>စာတန်း</span></button>
+        <button class="nav-tab" data-tab="settings"><span class="ic">⚙️</span><span>ချိန်ညှိ</span></button>
+      </nav>
+    </main>
+  </div>
+
+  <!-- SIDE DRAWER (☰) -->
+  <div class="drawer-backdrop" id="drawerBackdrop">
+    <aside class="drawer">
+      <div class="drawer-head">
+        <div class="topbar-left">
+          <div class="logo-mark">▶</div>
+          <strong>Wai Hla Recap</strong>
+        </div>
+        <button class="menu-btn" id="closeDrawerBtn">✕</button>
+      </div>
+      <button class="drawer-item active" id="drStudioBtn">✨ Studio</button>
+      <button class="drawer-item" id="drSettingsBtn">⚙️ Settings · API key</button>
+      <button class="drawer-item hidden" id="drOwnerBtn">👑 Owner Panel</button>
+      <button class="drawer-item" id="drSupportBtn">💬 Owner Admin ဆက်သွယ်ရန်</button>
+      <div class="drawer-foot">
+        <span>Version <strong id="drawerVerLabel">4.0.0</strong></span>
+        <button class="btn btn-soft btn-sm" id="drCheckUpdateBtn">Update စစ်မယ်</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- FULL SETTINGS / OWNER MODAL -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3 id="modalTitle" style="margin:0; font-size:16px;">Settings</h3>
+        <button class="btn btn-secondary btn-sm" id="closeModalBtn">ပိတ်မယ်</button>
+      </div>
+      <div id="modalBody" style="display:flex; flex-direction:column; gap:12px;"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toastBox"></div>
+
+  <script src="./js/store.js"></script>
+  <script src="./js/api.js"></script>
+  <script src="./js/editor.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
