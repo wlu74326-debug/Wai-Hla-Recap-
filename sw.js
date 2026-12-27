@@ -1,4 +1,4 @@
-const APP_VERSION = "5.0.1";
+const APP_VERSION = "5.5.0";
 const CACHE_NAME = "wai-hla-recap-v" + APP_VERSION;
 const APP_ASSETS = [
   "./", "./index.html", "./manifest.json",

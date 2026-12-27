@@ -706,7 +706,7 @@ textarea { min-height: 74px; resize: vertical; }
 .nudge-row { display: flex; gap: 6px; align-items: center; }
 .nudge-row .btn { flex: 1; }
 
-/* v5.0.1 Owner vs User Distinction + Rich Drawer + 30-Voice Library + Caption/Thumb + Color Swatches */
+/* v5.5.0 Owner vs User Distinction + Rich Drawer + 30-Voice Library + Caption/Thumb + Color Swatches */
 .owner-badge {
   display: inline-flex; align-items: center; gap: 3px;
   font-size: 10px; font-weight: 800; color: #fbbf24;
@@ -781,30 +781,106 @@ textarea { min-height: 74px; resize: vertical; }
 .v-meta small { font-size: 11px; color: var(--muted); display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .cap-box { background: var(--input); border: 1px solid var(--border); border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 6px; }
 
+
+/* v5.5.0 Single-row Mode Strip + Background Job Strip + TeamAlpha 2-Col Voice Cards */
+.mode-strip { display: flex !important; flex-wrap: nowrap !important; overflow-x: auto !important; gap: 6px; scrollbar-width: none; }
+.mode-strip::-webkit-scrollbar { display: none; }
+.mode-tab { flex: 0 0 auto !important; padding: 8px 12px !important; font-size: 12.5px !important; }
+.bg-job-bar {
+  background: var(--surface); border-bottom: 1px solid var(--border-strong);
+  padding: 6px 12px; font-size: 11.5px; color: var(--text);
+}
+.bg-job-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.bg-job-row strong { color: var(--accent-2); }
+.voice-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; max-height: 310px; overflow-y: auto; padding-right: 2px; }
+.voice-ta-card {
+  display: flex; align-items: center; gap: 8px; padding: 9px 9px;
+  border-radius: 12px; background: var(--surface); border: 1px solid var(--border);
+  cursor: pointer; min-width: 0;
+}
+.voice-ta-card.active { border-color: var(--accent-2); background: var(--accent-soft); }
+.vta-play {
+  width: 30px; height: 30px; border-radius: 50%; flex-shrink: 0;
+  border: 1px solid var(--border-strong); background: var(--surface-2);
+  color: var(--text); font-size: 11px; display: inline-flex;
+  align-items: center; justify-content: center; cursor: pointer;
+}
+.vta-play.cached { border-color: #34d399; color: #34d399; }
+.vta-info { min-width: 0; flex: 1; }
+.vta-info strong { font-size: 12.5px; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.vta-info small { font-size: 10.5px; color: var(--muted); display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+
+.vta-free-tag{display:inline-block;margin-left:5px;padding:1px 5px;border-radius:6px;background:rgba(16,185,129,.18);color:#34d399;border:1px solid rgba(16,185,129,.35);font-size:9px;font-weight:700;letter-spacing:.3px;vertical-align:middle;}
+
+.key-link-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;}
+.key-link-btn{flex:1;min-width:120px;display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:7px 9px;border-radius:9px;background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.32);color:#7dd3fc;font-size:11.5px;font-weight:700;text-decoration:none;cursor:pointer;}
+.key-link-btn.paid{background:rgba(245,158,11,.12);border-color:rgba(245,158,11,.35);color:#fcd34d;}
+.key-link-btn.free{background:rgba(16,185,129,.14);border-color:rgba(16,185,129,.38);color:#6ee7b7;}
+.preview-zoom-badge{position:absolute;top:8px;right:8px;z-index:12;padding:2px 7px;border-radius:999px;background:rgba(16,185,129,.88);color:#022c22;font-size:10px;font-weight:800;pointer-events:none;display:none;}
+.preview-zoom-badge.show{display:inline-block;}
+#previewVideo{transition:transform .55s ease-in-out;}
+
+@keyframes whrStripe{0%{background-position:0 0}100%{background-position:28px 0}}
+.job-ta-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:8px;}
+.job-ta-card.running{border-color:#d4a017;box-shadow:0 0 0 1px rgba(212,160,23,.25) inset;}
+.job-ta-top{display:flex;gap:10px;align-items:stretch;}
+.job-ta-thumb{position:relative;width:62px;min-width:62px;height:90px;border-radius:10px;background:linear-gradient(160deg,#0f172a,#1e293b);border:1px solid rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:22px;}
+.job-ta-dur{position:absolute;right:4px;bottom:4px;background:rgba(0,0,0,.78);color:#fff;font-size:9.5px;font-weight:700;padding:1px 5px;border-radius:5px;}
+.job-ta-done-chk{position:absolute;left:4px;top:4px;width:19px;height:19px;border-radius:50%;background:#10b981;color:#022c22;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;box-shadow:0 2px 6px rgba(0,0,0,.4);}
+.job-ta-ring{position:relative;width:46px;height:46px;display:flex;align-items:center;justify-content:center;}
+.job-ta-ring svg{transform:rotate(-90deg);}
+.job-ta-ring span{position:absolute;font-size:11px;font-weight:800;color:#fff;}
+.job-ta-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;}
+.job-ta-head{display:flex;align-items:center;justify-content:space-between;gap:6px;}
+.job-ta-title{font-size:12.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--text);}
+.job-ta-pill{font-size:10px;font-weight:800;padding:2px 8px;border-radius:999px;white-space:nowrap;border:1px solid;}
+.job-ta-pill.run{color:#38bdf8;border-color:rgba(56,189,248,.45);background:rgba(56,189,248,.12);}
+.job-ta-pill.done{color:#34d399;border-color:rgba(52,211,153,.45);background:rgba(52,211,153,.12);}
+.job-ta-meta{font-size:10.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.job-ta-track{width:100%;height:7px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden;}
+.job-ta-fill{height:100%;border-radius:999px;background-image:repeating-linear-gradient(-45deg,#dc2626 0,#dc2626 7px,#fff 7px,#fff 14px);background-size:28px 28px;animation:whrStripe 1s linear infinite;transition:width .35s ease;}
+.job-ta-fill.done{background-image:repeating-linear-gradient(-45deg,#10b981 0,#10b981 7px,#059669 7px,#059669 14px);animation:none;}
+.job-ta-note{font-size:11px;color:var(--text);background:rgba(255,255,255,.05);border-left:3px solid #f59e0b;border-radius:6px;padding:5px 8px;line-height:1.35;}
+.job-ta-note.offline{border-left-color:#ef4444;background:rgba(239,68,68,.12);}
+.job-ta-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px;}
+.job-ta-mini{display:flex;gap:8px;align-items:center;padding-top:2px;}
+.job-ta-mini button{background:none;border:none;color:var(--muted);font-size:13px;cursor:pointer;padding:3px 6px;border-radius:6px;}
+.job-ta-mini button:hover{background:rgba(255,255,255,.08);color:var(--text);}
+.noti-perm-btn{font-size:10px;padding:3px 8px;border-radius:999px;border:1px solid rgba(56,189,248,.4);background:rgba(56,189,248,.12);color:#7dd3fc;cursor:pointer;font-weight:700;}
 </style>
 </head>
 <body>
   <div class="app-shell">
-    <!-- Top Header -->
+    <!-- Top Header (Clean TeamAlpha Recap Style — Zero Overlap) -->
     <header class="topbar" id="topbar">
-      <div class="topbar-left">
-        <div class="logo-mark">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+      <div class="topbar-left" style="gap:7px; min-width:0;">
+        <button class="menu-btn" id="openDrawerBtn" aria-label="Menu">☰</button>
+        <div class="logo-mark" style="flex-shrink:0;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
             <path d="M8 5.5v13l11-6.5-11-6.5z" fill="#ffffff"/>
           </svg>
         </div>
-        <div style="display:flex; flex-direction:column; line-height:1.1;">
-          <strong style="font-size:14.5px; white-space:nowrap;">Wai Hla Recap</strong>
-          <span class="ver-sub" id="topVerBadge">v5.0.1</span>
+        <div style="display:flex; flex-direction:column; line-height:1.08; min-width:0;">
+          <strong style="font-size:13.5px; white-space:nowrap;">Wai Hla</strong>
+          <span class="ver-sub" id="topVerBadge">v5.5.0</span>
         </div>
       </div>
-      <div class="topbar-right hidden" id="topbarControls">
-        <button class="profile-btn" id="topProfileBtn" title="Profile">U</button>
-        <button class="key-pill" id="topKeysBtn">🔑 <span id="topKeyCount">G:0·Q:0</span></button>
-        <button class="menu-btn" id="openDrawerBtn" aria-label="Menu">☰</button>
-        <button class="start-btn" id="startPipelineBtn">▶ Start</button>
+      <div class="topbar-right hidden" id="topbarControls" style="gap:6px; flex-shrink:0;">
+        <button class="key-pill" id="topKeysBtn" style="padding:5px 8px; font-size:11.5px;">🔑 <span id="topKeyCount">G:0·Q:0</span></button>
+        <button class="profile-btn" id="topProfileBtn" title="Profile" style="width:28px; height:28px; font-size:12px;">U</button>
+        <button class="start-btn" id="startPipelineBtn" style="padding:6px 11px; font-size:12.5px;">▶ Start</button>
       </div>
     </header>
+    <!-- Compact Background Job Progress Strip (shows % while user works in Studio!) -->
+    <div class="bg-job-bar hidden" id="bgJobBar">
+      <div class="bg-job-row" style="gap:6px;">
+        <span id="bgJobText" style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">လုပ်ဆောင်နေပါတယ်...</span>
+        <button class="noti-perm-btn" id="bgNotiBtn" title="Notification ဖွင့်ရန်">🔔 Noti</button>
+        <strong id="bgJobPct">0%</strong>
+      </div>
+      <div class="prog-track" style="height:4px; margin-top:4px;"><div class="prog-fill" id="bgJobFill"></div></div>
+    </div>
 
     <!-- Update Banner (optional on all devices) -->
     <div class="update-banner hidden" id="updateBanner">
@@ -822,7 +898,7 @@ textarea { min-height: 74px; resize: vertical; }
         <div class="login-icon">
           <img src="./icon-192.png" alt="Wai Hla Recap" />
         </div>
-        <h1 class="login-title">Wai Hla Recap <span class="ver-pill">v5.0.1</span></h1>
+        <h1 class="login-title">Wai Hla Recap <span class="ver-pill">v5.5.0</span></h1>
         <p class="help" style="text-align:center;">Owner ထုတ်ပေးထားသော Access Key ဖြင့် ဝင်ရောက်ပါ</p>
         <div class="field">
           <label for="loginKeyInput">Access Key</label>
@@ -851,6 +927,7 @@ textarea { min-height: 74px; resize: vertical; }
               <span>Media tab မှ video ရွေးပါ</span>
             </div>
             <div class="overlay-layer" id="overlayLayer"></div>
+            <span class="preview-zoom-badge" id="previewZoomBadge">🔍 115%</span>
           </div>
         </div>
         <div class="transport-bar">
@@ -890,7 +967,7 @@ textarea { min-height: 74px; resize: vertical; }
           <div class="card">
             <div class="card-head">
               <h3>Project / Jobs များ</h3>
-              <span class="badge" id="jobsCountBadge">0 ခု</span>
+              <div style="display:flex;align-items:center;gap:6px;"><button class="noti-perm-btn" id="jobsNotiBtn">🔔 Noti ဖွင့်</button><span class="badge" id="jobsCountBadge">0 ခု</span></div>
             </div>
             <div id="jobsListContainer" style="display:flex; flex-direction:column; gap:8px;"></div>
           </div>
@@ -950,7 +1027,10 @@ textarea { min-height: 74px; resize: vertical; }
               <button class="studio-tool" data-stool="cover"><span>🖼️ Cover</span><span class="chk" id="chk-cover"></span></button>
               <button class="studio-tool" data-stool="effects"><span>✨ Effects</span><span class="chk" id="chk-effects"></span></button>
             </div>
-            <button class="studio-tool" data-stool="preset" style="width:100%;"><span>💾 Preset (Save / Load Look)</span><span class="chk" id="chk-preset"></span></button>
+            <div class="grid-2" style="gap:8px;">
+              <button class="studio-tool" data-stool="zoom" style="width:100%;"><span>🔍 Auto Zoom</span><span class="chk" id="chk-zoom"></span></button>
+              <button class="studio-tool" data-stool="preset" style="width:100%;"><span>💾 Preset</span><span class="chk" id="chk-preset"></span></button>
+            </div>
             <p class="help" style="text-align:center;">Preview ပေါ်မှာ လက်နဲ့ ဆွဲရွှေ့/ချဲ့နိုင်ပါတယ်</p>
           </div>
           <div class="card" id="studioDetailCard"></div>
@@ -993,9 +1073,23 @@ textarea { min-height: 74px; resize: vertical; }
             <div class="field">
               <label>အမြန်နှုန်း (Speed)</label>
               <div class="slider-row">
-                <input type="range" id="voiceSpeedSlider" min="0.75" max="1.5" step="0.05" value="1.0" />
+                <input type="range" id="voiceSpeedSlider" min="0.9" max="1.5" step="0.05" value="1.0" />
                 <span class="slider-val" id="voiceSpeedVal">1.00x</span>
               </div>
+            </div>
+            <div class="field">
+              <label>အသံ အနိမ့်အမြင့် (Pitch)</label>
+              <div class="slider-row">
+                <input type="range" id="voicePitchSlider" min="-50" max="50" step="5" value="0" />
+                <span class="slider-val" id="voicePitchVal">0%</span>
+              </div>
+            </div>
+            <div class="toggle-row" style="border:1px solid var(--border-strong); border-radius:12px; padding:10px; background:var(--accent-soft);">
+              <div>
+                <strong>ကျား/မ အသံခွဲမယ်</strong>
+                <span class="help" style="display:block;">ပြောတဲ့သူအလိုက် အသံ ၂ မျိုးနဲ့ ဖတ်မယ်</span>
+              </div>
+              <div class="switch" id="dualVoiceSwitch"></div>
             </div>
             <div class="field">
               <label>မူရင်း ဗီဒီယိုအသံ Volume</label>
@@ -1017,14 +1111,15 @@ textarea { min-height: 74px; resize: vertical; }
             </div>
             <input class="input" id="voiceSearchInput" placeholder="🔍 အသံအမည် သို့မဟုတ် ပုံစံ ရှာရန်..." />
             <div class="voice-filter-strip" id="voiceFilterStrip">
-              <button class="vchip active" data-vf="all">အားလုံး (30)</button>
-              <button class="vchip" data-vf="female">အမျိုးသမီး (14)</button>
-              <button class="vchip" data-vf="male">အမျိုးသား (16)</button>
+              <button class="vchip active" data-vf="all">အားလုံး (38)</button>
+              <button class="vchip" data-vf="free">🆓 Free (6)</button>
+              <button class="vchip" data-vf="female">အမျိုးသမီး (15)</button>
+              <button class="vchip" data-vf="male">အမျိုးသား (23)</button>
               <button class="vchip" data-vf="news">သတင်း</button>
               <button class="vchip" data-vf="story">ဇာတ်လမ်း</button>
               <button class="vchip" data-vf="recap">Recap</button>
             </div>
-            <div id="voiceGrid" style="display:flex; flex-direction:column; gap:7px; max-height:330px; overflow-y:auto;"></div>
+            <div id="voiceGrid" class="voice-grid-2"></div>
             <div class="field">
               <label>အသံနမူနာ စမ်းသပ်ရန်</label>
               <input class="input" id="voicePreviewInput" value="မင်္ဂလာပါ၊ Wai Hla Recap ကနေ ကြိုဆိုပါတယ်။" />
@@ -1175,6 +1270,16 @@ textarea { min-height: 74px; resize: vertical; }
               </div>
             </div>
             <div class="field">
+              <label>အပိုင်းခွဲချိန် (Chunk Size — Groq & Script)</label>
+              <select id="setChunkSecSelect">
+                <option value="10" selected>10 စက္ကန့် / တစ်ပိုင်း (TeamAlpha Style)</option>
+                <option value="20">20 စက္ကန့် / တစ်ပိုင်း</option>
+                <option value="30">30 စက္ကန့် / တစ်ပိုင်း</option>
+                <option value="60">60 စက္ကန့် / တစ်ပိုင်း (ဖိုင်အရှည် API ချွေတာ)</option>
+              </select>
+              <p class="help">12 မိနစ် Video ÷ 10s = 72 ပိုင်း (Groq → Script/ဘာသာပြန် → TTS → Render)</p>
+            </div>
+            <div class="field">
               <label>Script ပုံစံ (Style)</label>
               <select id="setStyleSelect">
                 <option value="standard">Standard</option>
@@ -1216,6 +1321,18 @@ textarea { min-height: 74px; resize: vertical; }
             <div class="help" style="display:flex; justify-content:space-between;"><span>Voice</span><strong id="tVoice">--</strong></div>
             <div class="help" style="display:flex; justify-content:space-between;"><span>Render</span><strong id="tRender">--</strong></div>
             <div class="help" style="display:flex; justify-content:space-between; color:var(--accent-2);"><span>စုစုပေါင်း</span><strong id="tTotal">--</strong></div>
+          </div>
+          <div class="card">
+            <h3 style="margin:0;">🔑 API Key ယူရန် (တိုက်ရိုက်)</h3>
+            <p class="help">ခလုတ်နှိပ်တာနဲ့ တရားဝင် ဝက်ဆိုက်ကို တိုက်ရိုက်ရောက်ပါမယ်။ Free Edge TTS က API Key မလိုပါဘူး (VPS backend နဲ့သာ ချိတ်သုံးရပါမယ်)။</p>
+            <div class="key-link-row">
+              <a class="key-link-btn" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">↗ Gemini Free Key</a>
+              <a class="key-link-btn" href="https://console.groq.com/keys" target="_blank" rel="noopener">↗ Groq Key (Free)</a>
+            </div>
+            <div class="key-link-row">
+              <a class="key-link-btn paid" href="https://aistudio.google.com/plan_information" target="_blank" rel="noopener">💳 Paid / Billing</a>
+              <a class="key-link-btn free" href="https://github.com/rany2/edge-tts" target="_blank" rel="noopener">🆓 Edge TTS (Key မလို)</a>
+            </div>
           </div>
         </section>
       </div>
@@ -1263,7 +1380,7 @@ textarea { min-height: 74px; resize: vertical; }
       <button class="drawer-item hidden" id="drOwnerBtn"><span>👑 Owner Panel</span></button>
       <button class="drawer-item" id="drSupportBtn"><span>✈️ Telegram / Support</span></button>
       <div class="drawer-foot">
-        <span>Version <strong id="drawerVerLabel">5.0.1</strong></span>
+        <span>Version <strong id="drawerVerLabel">5.1.0</strong></span>
         <button class="btn btn-soft btn-sm" id="drCheckUpdateBtn">Update စစ်မယ်</button>
       </div>
     </aside>
@@ -1283,9 +1400,9 @@ textarea { min-height: 74px; resize: vertical; }
   <div class="toast" id="toastBox"></div>
 
   <script>
-// Wai Hla Recap v5.0.1 — Storage, License Keys, Separate Gemini/Groq Key Pools, Themes & Subtitles
+// Wai Hla Recap v5.5.0 — Storage, License Keys, Separate Gemini/Groq Key Pools, Themes & Subtitles
 (function () {
-  const APP_VERSION = "5.0.1";
+  const APP_VERSION = "5.5.0";
   const OWNER_KEY_HASH = "e3f726e00c88c4046a789b74042a2aad40962dc294b94470bab97f8253f9454c";
   const KEY_SIGN_SALT = "WHR_SIGN_V3_STUDIO_991";
 
@@ -1373,9 +1490,9 @@ textarea { min-height: 74px; resize: vertical; }
     groqModel: "whisper-large-v3-turbo",
     geminiScriptModel: "gemini-2.5-flash",
     geminiTtsModel: "gemini-3.8-flash-tts",
-    chunkSeconds: 20,
+    chunkSeconds: 10,
     latestVersion: APP_VERSION,
-    updateNote: "v5.0.1: Re-Recap mode, Groq ဖိုင်အရှည် chunk, Gemini Key rotation, Gemini Batch TTS, Voice Import + Sync, Subtitle Box အပြည့်အစုံ ချိန်ညှိနိုင်ပါပြီ။",
+    updateNote: "v5.5.0: Re-Recap mode, Groq ဖိုင်အရှည် chunk, Gemini Key rotation, Gemini Batch TTS, Voice Import + Sync, Subtitle Box အပြည့်အစုံ ချိန်ညှိနိုင်ပါပြီ။",
   };
 
   function defaultEditConfig() {
@@ -1387,6 +1504,15 @@ textarea { min-height: 74px; resize: vertical; }
       bgMode: "blur",
       bgColor: "#000000",
       bgBlur: 40,
+      autoZoom: {
+        enabled: false,
+        startOffsetSec: 3,
+        intervalSec: 12,
+        durationSec: 4,
+        zoomPercent: 115,
+        autoPreset: "standard",
+        autoAdjust: true,
+      },
       blurBoxes: [],
       logo: { enabled: false, dataUrl: "", x: 0.04, y: 0.04, w: 0.22, opacity: 0.92 },
       cover: { enabled: false, text: "", color: "#fde047" },
@@ -1690,7 +1816,7 @@ textarea { min-height: 74px; resize: vertical; }
   }
 
 
-  // v5.0.1 Usage Stats (permanent across updates)
+  // v5.5.0 Usage Stats (permanent across updates)
   const STATS_KEY = "whr_stats_perm";
   function getStats() {
     return load(STATS_KEY, { voiceRuns: 0, logins: 0, charsGenerated: 0, deviceName: "My Device" });
@@ -1755,7 +1881,7 @@ textarea { min-height: 74px; resize: vertical; }
 
 </script>
 <script>
-// Wai Hla Recap v5.0.1 — Gemini + Groq API Client with Pool Rotation, Audio Chunking, Long-Form Summarizer, Re-Recap & Batch Gemini TTS
+// Wai Hla Recap v5.5.0 — Gemini + Groq API Client with Pool Rotation, Audio Chunking, Long-Form Summarizer, Re-Recap & Batch Gemini TTS
 (function () {
   function sleep(ms) {
     return new Promise((r) => setTimeout(r, ms));
@@ -1978,13 +2104,34 @@ textarea { min-height: 74px; resize: vertical; }
       };
     }
 
-    // Large file: attempt in-browser 16kHz WAV chunk extraction
+    // Up to 5 GB supported via VPS Backend chunk queue OR in-browser audio chunk extraction
+    const maxFileBytes = 5 * 1024 * 1024 * 1024;
+    if (fileOrBlob.size > maxFileBytes) {
+      throw new Error("ဖိုင်အရွယ်အစားက 5 GB ထက် ကျော်လွန်နေပါတယ်။");
+    }
+    if (settings.vpsUrl) {
+      if (onChunk) onChunk(0, 1, "VPS Backend သို့ အပိုင်းလိုက် upload တင်ပြီး Groq နားထောင်နေပါတယ်...");
+      const fd = new FormData();
+      fd.append("file", fileOrBlob, fileOrBlob.name || "video.mp4");
+      fd.append("groq_key", pool[0]);
+      const resp = await fetch(`${settings.vpsUrl.replace(/\/+$/, "")}/api/transcribe`, { method: "POST", body: fd, signal });
+      if (!resp.ok) throw new Error(`VPS transcribe error (${resp.status})`);
+      const data = await resp.json();
+      return { text: data.text || "", segments: data.segments || [], duration: data.duration || 0 };
+    }
+    // Browser-only large file: attempt 16kHz WAV chunking (skip for huge videos that would OOM phone RAM)
+    if (fileOrBlob.size > 120 * 1024 * 1024 && !(fileOrBlob.type || "").startsWith("audio/")) {
+      throw new Error(
+        "5 GB အထိ Video ကြီးတွေကို Groq နားထောင်ဖို့ Owner Panel → VPS Backend URL ချိတ်ပါ (သို့မဟုတ် Video ထဲက အသံ .mp3/.m4a သီးသန့်ထုတ်ပြီး ထည့်ပေးပါ)။"
+      );
+    }
     let extracted;
     try {
-      extracted = await extractAudioChunksFromFile(fileOrBlob, 240, (msg) => onChunk && onChunk(0, 1, msg));
+      const chunkSec = Math.max(5, Number(settings.chunkSeconds || 10));
+      extracted = await extractAudioChunksFromFile(fileOrBlob, chunkSec, (msg) => onChunk && onChunk(0, 1, msg));
     } catch {
       throw new Error(
-        "ဒီဗီဒီယိုဖိုင်က 22 MB ထက်ကြီးပြီး ဖုန်း Browser RAM နဲ့ အသံခွဲမရပါ။ အသံသီးသန့် (.mp3/.m4a) ထုတ်ပြီး ထည့်ပါ၊ သို့မဟုတ် Settings ထဲ VPS Backend URL ချိတ်သုံးပါ။"
+        "ဖုန်း Browser RAM နဲ့ ဒီဗီဒီယိုဖိုင်ကို အသံခွဲမရပါ။ အသံသီးသန့် (.mp3/.m4a) ထုတ်ပြီး ထည့်ပါ၊ သို့မဟုတ် VPS Backend URL ချိတ်သုံးပါ။"
       );
     }
 
@@ -1993,7 +2140,8 @@ textarea { min-height: 74px; resize: vertical; }
     const total = extracted.chunks.length;
     for (let i = 0; i < total; i++) {
       const ch = extracted.chunks[i];
-      if (onChunk) onChunk(i, total, `Groq နားထောင်နေပါတယ် — အပိုင်း ${i + 1}/${total}`);
+      await waitIfOffline(onWait, signal);
+      if (onChunk) onChunk(i, total, `Groq နားထောင်: ${i + 1}/${total}`);
       const data = await transcribeSingleGroq(ch.blob, ch.name, settings, { onWait, signal });
       (data.segments || []).forEach((s) => {
         const st = s.start + ch.offsetSec;
@@ -2160,7 +2308,7 @@ Rules:
   async function synthesizeGeminiPcm({ text, voice, settings, onWait, signal }) {
     const pool = settings.geminiApiKeys?.length ? settings.geminiApiKeys : [settings.geminiApiKey].filter(Boolean);
     const model = settings.geminiTtsModel || "gemini-3.8-flash-tts";
-    const ttsVoice = ["Kore", "Aoede", "Charon", "Fenrir", "Puck"].includes(voice) ? voice : "Kore";
+    const aliasMap = { "Ko Banyar": "Charon", "Htet Myat": "Fenrir" }; const vNorm = aliasMap[voice] || voice; const ttsVoice = vNorm || "Kore";
 
     return callWithKeyPool(
       pool,
@@ -2199,6 +2347,113 @@ Rules:
       },
       { onWait, signal, label: "Gemini TTS" }
     );
+  }
+
+  async function waitIfOffline(onWait, signal) {
+    if (navigator.onLine) return;
+    if (onWait) onWait(0, 0, "Internet လိုင်း ပြတ်နေတယ်။ ပြန်ရတာနဲ့ အလိုအလျောက် ဆက်လုပ်မယ်");
+    await new Promise((resolve, reject) => {
+      const onOnline = () => { cleanup(); resolve(); };
+      const onAbort = () => { cleanup(); reject(new DOMException("Aborted", "AbortError")); };
+      const cleanup = () => {
+        window.removeEventListener("online", onOnline);
+        if (signal) signal.removeEventListener("abort", onAbort);
+      };
+      window.addEventListener("online", onOnline, { once: true });
+      if (signal) signal.addEventListener("abort", onAbort, { once: true });
+    });
+  }
+
+  function splitTranscriptIntoChunks(transcript, chunkSec = 10) {
+    const lines = String(transcript || "").split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+    if (!lines.length) return [];
+    const buckets = [];
+    const re = /^\[(\d+)s(?:-(\d+)s)?\]\s*(.*)$/;
+    let current = [];
+    let currentBucket = -1;
+    for (const line of lines) {
+      const m = line.match(re);
+      if (m) {
+        const startSec = Number(m[1]);
+        const b = Math.floor(startSec / chunkSec);
+        if (currentBucket !== -1 && b !== currentBucket && current.length) {
+          buckets.push({ index: currentBucket, start: currentBucket * chunkSec, end: (currentBucket + 1) * chunkSec, text: current.join(" ") });
+          current = [];
+        }
+        currentBucket = b;
+        current.push(m[3] || line);
+      } else {
+        current.push(line);
+      }
+    }
+    if (current.length) {
+      const b = currentBucket === -1 ? 0 : currentBucket;
+      buckets.push({ index: b, start: b * chunkSec, end: (b + 1) * chunkSec, text: current.join(" ") });
+    }
+    // If no timestamps were present, split roughly by sentence/line groups
+    if (buckets.length === 1 && lines.length > 4) {
+      const out = [];
+      for (let i = 0; i < lines.length; i += 2) {
+        const idx = Math.floor(i / 2);
+        out.push({ index: idx, start: idx * chunkSec, end: (idx + 1) * chunkSec, text: lines.slice(i, i + 2).join(" ") });
+      }
+      return out;
+    }
+    return buckets;
+  }
+
+  async function generateScriptByChunks({ project, transcript, settings, onProgress, onChunkDone, onWait, signal }) {
+    const chunkSec = Math.max(5, Number(settings.chunkSeconds || 10));
+    const chunks = splitTranscriptIntoChunks(transcript, chunkSec);
+    if (!chunks.length) {
+      return await generateScriptWithGemini({ project, transcript, keyFrames: [], settings, onProgress, onWait, signal });
+    }
+    const mode = project?.mode || "recap";
+    const stepName = (mode === "dubbing" || mode === "subtitle") ? "ဘာသာပြန်" : "Script ရေး";
+    const out = [];
+    for (let i = 0; i < chunks.length; i++) {
+      if (signal?.aborted) throw new DOMException("Aborted", "AbortError");
+      await waitIfOffline(onWait, signal);
+      const ch = chunks[i];
+      if (onProgress) onProgress(i, chunks.length, `${stepName}: ${i}/${chunks.length}`);
+      const isTranslate = mode === "dubbing" || mode === "subtitle";
+      const prompt = isTranslate
+        ? `Translate this ${chunkSec}-second video segment into natural spoken Burmese suitable for dubbing/subtitles. Return ONLY the Burmese line (no timestamps, no notes, no quotes).\nText: ${ch.text}`
+        : `Rewrite this ${chunkSec}-second video segment into engaging natural spoken Burmese movie recap narration (1-2 short sentences). Return ONLY the Burmese narration (no timestamps, no notes, no quotes).\nText: ${ch.text}`;
+      const resText = await callGeminiGenerate([{ text: prompt }], settings, { onWait, signal });
+      const narration = String(resText || "").trim().replace(/^["']|["']$/g, "");
+      const seg = {
+        id: `seg_${Date.now()}_${i}`,
+        start: ch.start,
+        end: ch.end,
+        text: ch.text,
+        narration: narration || ch.text,
+      };
+      out.push(seg);
+      if (onChunkDone) onChunkDone(out, i + 1, chunks.length);
+      if (onProgress) onProgress(i + 1, chunks.length, `${stepName}: ${i + 1}/${chunks.length}`);
+    }
+    return out;
+  }
+
+  async function synthesizeWithEdgeTts({ text, edgeVoice, speed = 1.0, pitch = 0, settings }) {
+    const baseUrl = (settings?.backendUrl || "").trim().replace(/\/+$/, "");
+    if (!baseUrl) {
+      throw new Error("Free Edge TTS (MP3/WAV) ထုတ်ရန် Owner Panel/Settings ထဲ VPS Backend URL ချိတ်ထားဖို့လိုပါတယ်။");
+    }
+    const ratePct = Math.round((Number(speed) - 1) * 100);
+    const rate = `${ratePct >= 0 ? "+" : ""}${ratePct}%`;
+    const pitchStr = `${Number(pitch) >= 0 ? "+" : ""}${Math.round(Number(pitch))}Hz`;
+    const res = await fetch(`${baseUrl}/api/edge-tts`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ text, voice: edgeVoice, rate, pitch: pitchStr }),
+    });
+    if (!res.ok) {
+      const msg = await res.text().catch(() => "");
+      throw new Error(`Edge TTS server error (${res.status}): ${msg || "ချိတ်ဆက်မရပါ။"}`);
+    }
+    return await res.blob();
   }
 
   async function synthesizeWithGeminiTts(opts) {
@@ -2263,6 +2518,9 @@ ${src}`;
     transcribeWithGroq,
     generateScriptWithGemini,
     synthesizeWithGeminiTts,
+    synthesizeWithEdgeTts,
+    generateScriptByChunks,
+    waitIfOffline,
     synthesizeSegmentsBatch,
     vpsRequest,
     generateSocialCaptions,
@@ -2271,7 +2529,7 @@ ${src}`;
 
 </script>
 <script>
-// Wai Hla Recap v5.0.1 — Clean Studio Preview, Full Crop/Canvas Ratios, Resizable Blur Boxes (1-3), Logo, Cover, Effects & Presets
+// Wai Hla Recap v5.5.0 — Clean Studio Preview, Full Crop/Canvas Ratios, Resizable Blur Boxes (1-3), Logo, Cover, Effects & Presets
 (function () {
   let getProject = () => null;
   let savePatch = () => {};
@@ -2350,6 +2608,7 @@ ${src}`;
     set("chk-logo", cfg.logo?.enabled && !!cfg.logo?.dataUrl);
     set("chk-cover", cfg.cover?.enabled && !!cfg.cover?.text);
     set("chk-effects", cfg.effects?.recapEnhance || cfg.effects?.flip || cfg.effects?.watermarkEnabled || cfg.effects?.marqueeEnabled);
+    set("chk-zoom", !!cfg.autoZoom?.enabled);
   }
 
   function renderPreview() {
@@ -2382,6 +2641,7 @@ ${src}`;
     if (vid) {
       vid.classList.toggle("flipped", !!(cfg.effects && cfg.effects.flip));
       vid.style.filter = cfg.effects && cfg.effects.recapEnhance ? "contrast(1.08) saturate(1.15) brightness(1.03)" : "none";
+      updateLiveAutoZoom(vid.currentTime || 0);
     }
 
     layer.innerHTML = "";
@@ -2601,7 +2861,7 @@ ${src}`;
         ${cfg.bgMode === "blur" ? `<div class="field"><label>နောက်ခံ blur</label><div class="slider-row"><input id="bgBlurSl" type="range" min="0" max="100" value="${cfg.bgBlur || 40}"><span class="slider-val" id="bgBlurVal">${cfg.bgBlur || 40}</span></div></div>` : ""}
         <div class="grid-2" style="margin-top:4px;">
           <button class="btn btn-secondary btn-sm" id="resetCropBtn">↺ Crop ပြန်ချိန်</button>
-          <button class="btn btn-primary btn-sm" id="saveCropBtn">✓ သိမ်းမည်</button>
+          <button class="btn btn-primary btn-sm" id="saveCropBtn">✓ Save</button>
         </div>
       `;
       card.querySelector("#cropToggle").onclick = () => { cfg.cropEnabled = !cfg.cropEnabled; save(); renderStudioTool("crop"); };
@@ -2699,6 +2959,97 @@ ${src}`;
       card.querySelector("#efMqTxt").oninput = (e) => { ef.marqueeText = e.target.value; cfg.effects = ef; save(); };
       card.querySelectorAll("[data-mqp]").forEach((b) => b.onclick = () => { ef.marqueePos = b.dataset.mqp; cfg.effects = ef; save(); renderStudioTool("effects"); });
 
+    } else if (activeTool === "zoom") {
+      const az = { ...(window.WHRStore.defaultEditConfig().autoZoom || {}), ...(cfg.autoZoom || {}) };
+      cfg.autoZoom = az;
+      const mins = Math.floor((az.intervalSec || 12) / 60);
+      const secs = Math.round((az.intervalSec || 12) % 60);
+      card.innerHTML = `
+        <div class="toggle-row">
+          <div><strong>🔍 Copyright Auto Zoom</strong><span class="help" style="display:block;">သတ်မှတ်ထားတဲ့အချိန်တိုင်း Video ကို အလိုအလျောက် Zoom ဆွဲပေးမယ်</span></div>
+          <div class="switch ${az.enabled ? "on" : ""}" id="azToggle"></div>
+        </div>
+        <div class="field">
+          <label>Auto Preset ရွေးရန်</label>
+          <div class="grid-4" style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;">
+            <button class="ratio-chip ${az.autoPreset === "subtle" ? "active" : ""}" data-azp="subtle">အနည်း</button>
+            <button class="ratio-chip ${az.autoPreset === "standard" ? "active" : ""}" data-azp="standard">ပုံမှန်</button>
+            <button class="ratio-chip ${az.autoPreset === "strong" ? "active" : ""}" data-azp="strong">အပြင်း</button>
+            <button class="ratio-chip ${az.autoPreset === "manual" ? "active" : ""}" data-azp="manual">Manual</button>
+          </div>
+        </div>
+        <div class="field">
+          <label>စတင်ဆွဲမည့်အချိန် (Start Offset): <strong id="azStartVal">${az.startOffsetSec}s</strong></label>
+          <div class="slider-row"><input type="range" id="azStart" min="0" max="60" step="1" value="${az.startOffsetSec}" /></div>
+        </div>
+        <div class="field">
+          <label>ဘယ်နှစ်မိနစ် / ဘယ်နှစ်စက္ကန့် တစ်ခါဆွဲမလဲ (Interval)</label>
+          <div class="grid-2">
+            <div><span class="help">မိနစ် (Min)</span><input class="input" type="number" id="azMin" min="0" max="30" value="${mins}" /></div>
+            <div><span class="help">စက္ကန့် (Sec)</span><input class="input" type="number" id="azSec" min="0" max="59" value="${secs}" /></div>
+          </div>
+        </div>
+        <div class="field">
+          <label>Zoom ကြာချိန် (Duration): <strong id="azDurVal">${az.durationSec}s</strong></label>
+          <div class="slider-row"><input type="range" id="azDur" min="1" max="20" step="0.5" value="${az.durationSec}" /></div>
+        </div>
+        <div class="field">
+          <label>Zoom အရွယ်အစား (%): <strong id="azPctVal">${az.zoomPercent}%</strong></label>
+          <div class="slider-row"><input type="range" id="azPct" min="105" max="145" step="1" value="${az.zoomPercent}" /></div>
+        </div>
+        <div class="toggle-row">
+          <div><strong>Auto ချိန်ညှိ (±4% Dynamic)</strong><span class="help" style="display:block;">အကြိမ်တိုင်း Zoom % ကို အနည်းငယ်ပြောင်းပြီး Copyright detection ရှောင်မယ်</span></div>
+          <div class="switch ${az.autoAdjust ? "on" : ""}" id="azAutoAdj"></div>
+        </div>
+        <div class="grid-2">
+          <button class="btn btn-secondary btn-sm" id="azTestBtn">▶ Zoom စမ်းကြည့်</button>
+          <button class="btn btn-primary btn-sm" id="azCopyFfBtn">📋 FFmpeg Copy</button>
+        </div>
+        <p class="help" id="azSummary">💡 Start ${az.startOffsetSec}s → ${mins > 0 ? mins + "m " : ""}${secs}s တစ်ခါ → ${az.durationSec}s ကြာ · ${az.zoomPercent}%${az.autoAdjust ? " (Auto ±4%)" : ""}</p>
+      `;
+      const syncAzSummary = () => {
+        const m = Math.floor((az.intervalSec || 12) / 60);
+        const s = Math.round((az.intervalSec || 12) % 60);
+        const el = document.getElementById("azSummary");
+        if (el) el.textContent = `💡 Start ${az.startOffsetSec}s → ${m > 0 ? m + "m " : ""}${s}s တစ်ခါ → ${az.durationSec}s ကြာ · ${az.zoomPercent}%${az.autoAdjust ? " (Auto ±4%)" : ""}`;
+      };
+      document.getElementById("azToggle").onclick = () => { az.enabled = !az.enabled; cfg.autoZoom = az; save(); renderStudioTool("zoom"); };
+      document.getElementById("azAutoAdj").onclick = () => { az.autoAdjust = !az.autoAdjust; cfg.autoZoom = az; save(); renderStudioTool("zoom"); };
+      card.querySelectorAll("[data-azp]").forEach((b) => b.onclick = () => {
+        const pr = b.dataset.azp;
+        az.autoPreset = pr;
+        if (pr === "subtle") { az.startOffsetSec = 5; az.intervalSec = 18; az.durationSec = 4; az.zoomPercent = 108; az.autoAdjust = true; az.enabled = true; }
+        else if (pr === "standard") { az.startOffsetSec = 3; az.intervalSec = 12; az.durationSec = 4; az.zoomPercent = 115; az.autoAdjust = true; az.enabled = true; }
+        else if (pr === "strong") { az.startOffsetSec = 2; az.intervalSec = 8; az.durationSec = 3.5; az.zoomPercent = 125; az.autoAdjust = true; az.enabled = true; }
+        cfg.autoZoom = az; save(); renderStudioTool("zoom");
+      });
+      document.getElementById("azStart").oninput = (e) => { az.startOffsetSec = Number(e.target.value); az.autoPreset = "manual"; document.getElementById("azStartVal").textContent = `${az.startOffsetSec}s`; cfg.autoZoom = az; save(); syncAzSummary(); };
+      const updateInt = () => {
+        const m = Math.max(0, Number(document.getElementById("azMin").value || 0));
+        const s = Math.max(0, Number(document.getElementById("azSec").value || 0));
+        az.intervalSec = Math.max(3, m * 60 + s);
+        az.autoPreset = "manual"; cfg.autoZoom = az; save(); syncAzSummary();
+      };
+      document.getElementById("azMin").onchange = updateInt;
+      document.getElementById("azSec").onchange = updateInt;
+      document.getElementById("azDur").oninput = (e) => { az.durationSec = Number(e.target.value); az.autoPreset = "manual"; document.getElementById("azDurVal").textContent = `${az.durationSec}s`; cfg.autoZoom = az; save(); syncAzSummary(); };
+      document.getElementById("azPct").oninput = (e) => { az.zoomPercent = Number(e.target.value); az.autoPreset = "manual"; document.getElementById("azPctVal").textContent = `${az.zoomPercent}%`; cfg.autoZoom = az; save(); syncAzSummary(); };
+      document.getElementById("azTestBtn").onclick = () => {
+        az.enabled = true; cfg.autoZoom = az; save();
+        const vid = document.getElementById("previewVideo");
+        if (vid && !vid.classList.contains("hidden")) {
+          vid.currentTime = Math.min(az.startOffsetSec || 0, Math.max(0, (vid.duration || 10) - 1));
+          updateLiveAutoZoom(vid.currentTime + 0.1);
+          vid.play().catch(() => {});
+        }
+        renderStudioTool("zoom");
+      };
+      document.getElementById("azCopyFfBtn").onclick = async () => {
+        const scaleExpr = `if(gte(t,${az.startOffsetSec})*lte(mod(t-${az.startOffsetSec},${az.intervalSec}),${az.durationSec}),${(az.zoomPercent/100).toFixed(2)},1)`;
+        const filter = `scale=w='iw*${scaleExpr}':h='ih*${scaleExpr}':eval=frame,crop=iw:ih`;
+        try { await navigator.clipboard.writeText(filter); } catch {}
+        alert("FFmpeg Zoom filter ကို Copy ကူးပြီးပါပြီ (VPS Backend အတွက်):\n\n" + filter);
+      };
     } else if (activeTool === "preset") {
       const presets = window.WHRStore.getPresets();
       const defId = window.WHRStore.getDefaultPresetId();
@@ -2751,12 +3102,52 @@ ${src}`;
     }
   }
 
-  window.WHREditor = { init, renderPreview, renderStudioTool, updateLiveSubtitle };
+  
+  function computeAutoZoom(cfg, t) {
+    const az = cfg?.autoZoom;
+    if (!az || !az.enabled) return { active: false, scale: 1 };
+    const start = Math.max(0, Number(az.startOffsetSec ?? 0));
+    const interval = Math.max(2, Number(az.intervalSec ?? 12));
+    const dur = Math.min(interval, Math.max(0.5, Number(az.durationSec ?? 4)));
+    const basePct = clamp(Number(az.zoomPercent ?? 115), 102, 160);
+    if (t < start) return { active: false, scale: 1 };
+    const elapsed = t - start;
+    const cycle = Math.floor(elapsed / interval);
+    const inCycle = elapsed - cycle * interval;
+    if (inCycle > dur) return { active: false, scale: 1 };
+    let pct = basePct;
+    if (az.autoAdjust) {
+      const jitter = ((cycle * 7) % 9) - 4; // -4% to +4% subtle natural variation
+      pct = clamp(basePct + jitter, 104, 160);
+    }
+    return { active: true, scale: pct / 100, pct: Math.round(pct), cycle };
+  }
+
+  function updateLiveAutoZoom(currentTime) {
+    const vid = document.getElementById("previewVideo");
+    const badge = document.getElementById("previewZoomBadge");
+    if (!vid) return;
+    const p = getProject();
+    const cfg = (p && p.editConfig) || window.WHRStore.defaultEditConfig();
+    const flip = cfg.effects?.flip ? -1 : 1;
+    const z = computeAutoZoom(cfg, Number(currentTime || 0));
+    vid.style.transform = `scaleX(${flip * z.scale}) scaleY(${z.scale})`;
+    if (badge) {
+      if (z.active) {
+        badge.textContent = `🔍 ${z.pct}%`;
+        badge.classList.add("show");
+      } else {
+        badge.classList.remove("show");
+      }
+    }
+  }
+
+  window.WHREditor = { init, renderPreview, renderStudioTool, updateLiveSubtitle, updateLiveAutoZoom };
 })();
 
 </script>
 <script>
-// Wai Hla Recap v5.0.1 — Main Controller (95% Reference Video 2 Structure)
+// Wai Hla Recap v5.5.0 — Main Controller (95% Reference Video 2 Structure)
 (function () {
   const S = window.WHRStore;
   const API = window.WHRApi;
@@ -2772,6 +3163,13 @@ ${src}`;
   let waitingSW = null;
 
   const VOICES = [
+    // 6 Free Edge TTS Neural Voices (TeamAlpha Recap Screenshot)
+    { id: "Thiha", name: "Thiha · သီဟ", gender: "male", tier: "free", edgeVoice: "my-MM-ThihaNeural", cats: ["recap", "story", "news"], col: "#10b981", desc: "Free · မြန်မာ အမျိုးသား (Edge TTS)" },
+    { id: "Nilar", name: "Nilar · နီလာ", gender: "female", tier: "free", edgeVoice: "my-MM-NilarNeural", cats: ["recap", "story", "news"], col: "#059669", desc: "Free · မြန်မာ အမျိုးသမီး (Edge TTS)" },
+    { id: "William", name: "William · ဝီလျံ", gender: "male", tier: "free", edgeVoice: "en-AU-WilliamMultilingualNeural", cats: ["recap", "news"], col: "#0d9488", desc: "Free · Multilingual အမျိုးသား (Edge TTS)" },
+    { id: "Andrew", name: "Andrew · အန်ဒရူး", gender: "male", tier: "free", edgeVoice: "en-US-AndrewMultilingualNeural", cats: ["recap", "story"], col: "#14b8a6", desc: "Free · Multilingual အမျိုးသား (Edge TTS)" },
+    { id: "Brian", name: "Brian · ဘရိုင်ယန်", gender: "male", tier: "free", edgeVoice: "en-US-BrianMultilingualNeural", cats: ["recap", "news"], col: "#0f766e", desc: "Free · Multilingual အမျိုးသား (Edge TTS)" },
+    { id: "Hyunsu", name: "Hyunsu · ဟွန်ဆူး", gender: "male", tier: "free", edgeVoice: "ko-KR-HyunsuMultilingualNeural", cats: ["recap", "story"], col: "#047857", desc: "Free · Multilingual အမျိုးသား (Edge TTS)" },
     // 14 Female Gemini TTS Voices
     { id: "Kore", name: "Kore · ကိုရီ", gender: "female", cats: ["news", "recap"], col: "#6366f1", desc: "ကြည်လင်ပြတ်သား · သတင်း၊ ကြော်ငြာ" },
     { id: "Zephyr", name: "Zephyr · ဇက်ဖာ", gender: "female", cats: ["recap"], col: "#06b6d4", desc: "လန်းဆန်းတက်ကြွ · Vlog၊ ကြော်ငြာ" },
@@ -2788,6 +3186,8 @@ ${src}`;
     { id: "Vindemiatrix", name: "Vindemiatrix · ဗင်ဒီမီယာ", gender: "female", cats: ["story"], col: "#0ea5e9", desc: "အေးချမ်းနွေးထွေး · ဇာတ်လမ်း" },
     { id: "Sulafat", name: "Sulafat · ဆူလာဖတ်", gender: "female", cats: ["story", "recap"], col: "#d946ef", desc: "နွေးထွေးရင်းနှီး · Recap" },
     // 16 Male Gemini TTS Voices
+    { id: "Ko Banyar", name: "Ko Banyar · Nara", gender: "male", cats: ["story", "recap"], col: "#1d4ed8", desc: "အမျိုးသား · ဇာတ်လမ်းပြော" },
+    { id: "Htet Myat", name: "Htet Myat · Nara", gender: "male", cats: ["recap", "news"], col: "#dc2626", desc: "အမျိုးသား · Recap/သတင်း" },
     { id: "Charon", name: "Charon · ခါရွန်", gender: "male", cats: ["news", "story"], col: "#0284c7", desc: "တည်ငြိမ်အချက်အလက်ကျ · သတင်း" },
     { id: "Puck", name: "Puck · ပတ်ခ်", gender: "male", cats: ["recap"], col: "#ea580c", desc: "သွက်လက်ပေါ့ပါး · Movie Recap" },
     { id: "Fenrir", name: "Fenrir · ဖန်ရီယာ", gender: "male", cats: ["recap", "story"], col: "#dc2626", desc: "စိတ်လှုပ်ရှားဖွယ် · အက်ရှင် Recap" },
@@ -2939,6 +3339,7 @@ ${src}`;
       groqModel: cfg.groqModel || "whisper-large-v3-turbo",
       geminiScriptModel: cfg.geminiScriptModel || "gemini-2.5-flash",
       geminiTtsModel: cfg.geminiTtsModel || "gemini-3.8-flash-tts",
+      chunkSeconds: Number(document.getElementById("setChunkSecSelect")?.value || cfg.chunkSeconds || 10),
     };
   }
 
@@ -3009,31 +3410,62 @@ ${src}`;
 
   function renderJobsList() {
     const list = S.getProjects();
-    document.getElementById("jobsCountBadge").textContent = `${list.length} ခု`;
+    const runningCount = liveJobState.active ? 1 : 0;
+    const badgeEl = document.getElementById("jobsCountBadge");
+    if (badgeEl) {
+      badgeEl.textContent = runningCount ? `${runningCount} ခု လုပ်နေ / စောင့်နေ` : `${list.length} ခု`;
+    }
     const box = document.getElementById("jobsListContainer");
+    if (!box) return;
     if (!list.length) {
       box.innerHTML = `<p class="help" style="text-align:center;">Video မရှိသေးပါ။ အပေါ်က <strong>Video ထည့်မယ်</strong> ကို နှိပ်ပါ။</p>`;
       return;
     }
-    box.innerHTML = list.map((p) => `
-      <div class="job-card" style="${p.id === activeProjectId ? "border-color:var(--accent-2);" : ""}">
-        <div class="job-row">
-          <div class="job-thumb">🎬</div>
-          <div class="job-info">
-            <div class="job-title">${p.title}</div>
-            <div class="job-meta">${p.mode} · ${S.fmtTime(p.durationSec)} · ${p.segments?.length || 0} seg</div>
+    const r = 19, circ = 2 * Math.PI * r;
+    box.innerHTML = list.map((p) => {
+      const isRun = liveJobState.active && liveJobState.projectId === p.id;
+      const pct = isRun ? Math.min(100, Math.max(0, Math.round(liveJobState.pct))) : (p.segments?.length ? 100 : 0);
+      const isDone = !isRun && (p.segments?.length > 0);
+      const dashOff = circ - (pct / 100) * circ;
+      const modeLbl = p.mode === "dubbing" ? "Dubbing" : p.mode === "subtitle" ? "Subtitle" : p.mode === "story_recap" ? "Story Recap" : p.mode === "re_recap" ? "Re-Recap" : "Recap";
+      const sizeMb = p.sourceSize ? `${Math.max(1, Math.round(p.sourceSize / (1024 * 1024)))} MB` : "";
+      const noteText = isRun ? (liveJobState.offline ? "Internet လိုင်း ပြတ်နေတယ်။ ပြန်ရတာနဲ့ အလိုအလျောက် ဆက်လုပ်မယ်" : (liveJobState.msg || "Background မှာ လုပ်ဆောင်နေပါတယ်...")) : "";
+      return `
+      <div class="job-ta-card ${isRun ? "running" : ""}" style="${!isRun && p.id === activeProjectId ? "border-color:var(--accent-2);" : ""}">
+        <div class="job-ta-top">
+          <div class="job-ta-thumb">
+            ${isRun ? `<div class="job-ta-ring"><svg width="46" height="46"><circle cx="23" cy="23" r="${r}" stroke="rgba(255,255,255,.15)" stroke-width="4" fill="none"/><circle cx="23" cy="23" r="${r}" stroke="#f59e0b" stroke-width="4" fill="none" stroke-linecap="round" stroke-dasharray="${circ}" stroke-dashoffset="${dashOff}"/></svg><span>${pct}%</span></div>` : `🎬`}
+            ${isDone ? `<span class="job-ta-done-chk">✓</span>` : ""}
+            <span class="job-ta-dur">${S.fmtTime(p.durationSec)}</span>
           </div>
-          <span class="badge ${p.segments?.length ? "ok" : ""}">${p.segments?.length ? "ပြီးပါပြီ" : "အဆင်သင့်"}</span>
+          <div class="job-ta-body">
+            <div class="job-ta-head">
+              <div class="job-ta-title">${p.title}</div>
+              <span class="job-ta-pill ${isRun ? "run" : "done"}">${isRun ? "လုပ်နေ" : (isDone ? "ပြီးပါပြီ" : "အဆင်သင့်")}</span>
+            </div>
+            <div class="job-ta-meta">${modeLbl} · ${p.ttsVoice || "Kore"} · ${S.fmtTime(p.durationSec)}</div>
+            <div class="job-ta-track"><div class="job-ta-fill ${isDone ? "done" : ""}" style="width:${isRun ? Math.max(4, pct) : (isDone ? 100 : 0)}%;"></div></div>
+            <div class="job-ta-meta">${isRun ? `${liveJobState.step || modeLbl} · ${pct}%` : (isDone ? `ပြီးပါပြီ${sizeMb ? " · " + sizeMb : ""} · ${p.segments.length} seg` : "Start နှိပ်ပြီး စလုပ်နိုင်ပါတယ်")}</div>
+            ${isRun ? `<div class="job-ta-note ${liveJobState.offline ? "offline" : ""}">${noteText}</div>` : ""}
+          </div>
         </div>
-        <div style="display:flex; gap:6px; flex-wrap:wrap;">
-          <button class="btn btn-primary btn-sm" style="flex:1;" data-jopen="${p.id}">▶ ဖွင့်</button>
-          <button class="btn btn-secondary btn-sm" data-jcap="${p.id}">📝 Caption</button>
-          <button class="btn btn-secondary btn-sm" data-jthm="${p.id}">🖼️ Thumb</button>
-          <button class="btn btn-secondary btn-sm" data-jsrt="${p.id}">.SRT</button>
-          <button class="btn btn-danger btn-sm" data-jdel="${p.id}">🗑️</button>
+        ${isRun ? `
+        <div class="job-ta-mini">
+          <button data-jopen="${p.id}" title="ကြည့်မယ်">✏️</button>
+          <button data-jstop="${p.id}" title="ရပ်မယ်">⏹ ရပ်မယ်</button>
+        </div>` : `
+        <div class="job-ta-actions">
+          <button class="btn btn-primary btn-sm" data-jopen="${p.id}">▶ ကြည့်မယ်</button>
+          <button class="btn btn-secondary btn-sm" data-jthm="${p.id}">🖼️ Thumbnail</button>
+          <button class="btn btn-secondary btn-sm" data-jcap="${p.id}">📋 Caption</button>
+          <button class="btn btn-secondary btn-sm" data-jsrt="${p.id}">↓ .SRT</button>
         </div>
-      </div>
-    `).join("");
+        <div class="job-ta-mini">
+          <button data-jopen="${p.id}" title="ပြင်မယ်">✏️</button>
+          <button data-jdel="${p.id}" title="ဖျက်မယ်">🗑️</button>
+        </div>`}
+      </div>`;
+    }).join("");
 
     box.querySelectorAll("[data-jopen]").forEach((b) => b.onclick = () => {
       activeProjectId = b.dataset.jopen;
@@ -3049,6 +3481,11 @@ ${src}`;
     });
     box.querySelectorAll("[data-jcap]").forEach((b) => b.onclick = () => openCaptionModal(b.dataset.jcap));
     box.querySelectorAll("[data-jthm]").forEach((b) => b.onclick = () => openThumbnailModal(b.dataset.jthm));
+    box.querySelectorAll("[data-jstop]").forEach((b) => b.onclick = () => {
+      if (jobAbort) { try { jobAbort.abort(); } catch {} jobAbort = null; }
+      setBgJob(false, "", 0);
+      toast("Background job ကို ရပ်လိုက်ပါပြီ။");
+    });
     box.querySelectorAll("[data-jdel]").forEach((b) => b.onclick = () => {
       S.deleteProject(b.dataset.jdel);
       if (activeProjectId === b.dataset.jdel) activeProjectId = S.getProjects()[0]?.id || null;
@@ -3079,16 +3516,161 @@ ${src}`;
     });
   }
 
+  // v5.5.0 IndexedDB Permanent Voice Sample Cache (ZERO API quota waste on repeat previews!)
+  const SAMPLE_DB = "whr_voice_samples_v1";
+  function openSampleDb() {
+    return new Promise((res, rej) => {
+      const req = indexedDB.open(SAMPLE_DB, 1);
+      req.onupgradeneeded = () => req.result.createObjectStore("samples");
+      req.onsuccess = () => res(req.result);
+      req.onerror = () => rej(req.error);
+    });
+  }
+  async function getCachedSample(voiceId) {
+    try {
+      const db = await openSampleDb();
+      return await new Promise((res) => {
+        const tx = db.transaction("samples", "readonly").objectStore("samples").get(voiceId);
+        tx.onsuccess = () => res(tx.result || null);
+        tx.onerror = () => res(null);
+      });
+    } catch { return null; }
+  }
+  async function saveCachedSample(voiceId, blob) {
+    try {
+      const db = await openSampleDb();
+      db.transaction("samples", "readwrite").objectStore("samples").put(blob, voiceId);
+      cachedVoiceSet.add(voiceId);
+    } catch {}
+  }
+  const cachedVoiceSet = new Set();
+  async function warmSampleSet() {
+    try {
+      const db = await openSampleDb();
+      const tx = db.transaction("samples", "readonly").objectStore("samples").getAllKeys();
+      tx.onsuccess = () => { (tx.result || []).forEach((k) => cachedVoiceSet.add(k)); };
+    } catch {}
+  }
+  warmSampleSet();
+
+  const liveJobState = {
+    active: false,
+    projectId: null,
+    title: "",
+    step: "",
+    msg: "",
+    done: 0,
+    total: 0,
+    pct: 0,
+    offline: !navigator.onLine,
+  };
+
+  function syncNotiButtons() {
+    const granted = ("Notification" in window) && Notification.permission === "granted";
+    ["bgNotiBtn", "jobsNotiBtn"].forEach((id) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.toggle("hidden", granted || !("Notification" in window));
+    });
+  }
+
+  async function requestJobNotiPermission() {
+    if (!("Notification" in window)) return toast("ဒီ Browser မှာ Notification မထောက်ပံ့ပါ။", true);
+    try {
+      const perm = await Notification.requestPermission();
+      syncNotiButtons();
+      if (perm === "granted") {
+        toast("✓ Background Notification ဖွင့်ပြီးပါပြီ။");
+        if (liveJobState.active) pushJobNotification();
+      } else {
+        toast("Notification ခွင့်ပြုချက် မပေးထားပါ။", true);
+      }
+    } catch {}
+  }
+
+  async function pushJobNotification() {
+    if (!("Notification" in window) || Notification.permission !== "granted") return;
+    const title = liveJobState.title || "Wai Hla Recap";
+    const line1 = liveJobState.total > 0
+      ? `${liveJobState.step || "လုပ်နေ"}: ${liveJobState.done}/${liveJobState.total} (${Math.round(liveJobState.pct)}%)`
+      : `${liveJobState.step || "လုပ်နေ"} · ${Math.round(liveJobState.pct)}%`;
+    const line2 = liveJobState.offline
+      ? "Internet လိုင်း ပြတ်နေတယ်။ ပြန်ရတာနဲ့ အလိုအလျောက် ဆက်လုပ်မယ်"
+      : (liveJobState.msg || "");
+    const body = line2 ? `${line1}\n${line2}` : line1;
+    const opts = {
+      body,
+      tag: "whr-bg-job",
+      renotify: false,
+      silent: true,
+      icon: "./icon-192.png",
+      badge: "./icon-192.png",
+    };
+    try {
+      if (navigator.serviceWorker && navigator.serviceWorker.ready) {
+        const reg = await navigator.serviceWorker.ready;
+        if (reg && reg.showNotification) { await reg.showNotification(title, opts); return; }
+      }
+      new Notification(title, opts);
+    } catch {}
+  }
+
+  function setBgJob(show, text = "", pct = 0, meta = {}) {
+    const bar = document.getElementById("bgJobBar");
+    if (bar) {
+      bar.classList.toggle("hidden", !show);
+      if (show) {
+        document.getElementById("bgJobText").textContent = text;
+        document.getElementById("bgJobPct").textContent = `${Math.round(pct)}%`;
+        document.getElementById("bgJobFill").style.width = `${Math.min(100, Math.max(0, pct))}%`;
+      }
+    }
+    const p = currentProject();
+    liveJobState.active = !!show && pct < 100;
+    liveJobState.projectId = meta.projectId || p?.id || activeProjectId || null;
+    liveJobState.title = meta.title || p?.title || "Wai Hla Recap";
+    if (meta.step !== undefined) liveJobState.step = meta.step;
+    liveJobState.msg = text || "";
+    if (meta.done !== undefined) liveJobState.done = meta.done;
+    if (meta.total !== undefined) liveJobState.total = meta.total;
+    liveJobState.pct = pct;
+    syncNotiButtons();
+    renderJobsList();
+    if (show) pushJobNotification();
+  }
+
+  window.addEventListener("offline", () => {
+    liveJobState.offline = true;
+    if (liveJobState.active) {
+      liveJobState.msg = "Internet လိုင်း ပြတ်နေတယ်။ ပြန်ရတာနဲ့ အလိုအလျောက် ဆက်လုပ်မယ်";
+      setBgJob(true, liveJobState.msg, liveJobState.pct, { step: liveJobState.step, done: liveJobState.done, total: liveJobState.total });
+    }
+  });
+  window.addEventListener("online", () => {
+    liveJobState.offline = false;
+    if (liveJobState.active) {
+      liveJobState.msg = "Internet ပြန်ရလို့ ဆက်လုပ်နေတယ်";
+      setBgJob(true, liveJobState.msg, liveJobState.pct, { step: liveJobState.step, done: liveJobState.done, total: liveJobState.total });
+    }
+  });
+
   function setProgress(step, msg, done, total, pct, elapsed, eta, err = "") {
     document.getElementById("progStepTitle").textContent = step;
     document.getElementById("progDoingText").textContent = msg;
     document.getElementById("progPctBadge").textContent = `${Math.round(pct)}%`;
     document.getElementById("progFillBar").style.width = `${Math.min(100, Math.max(0, pct))}%`;
     document.getElementById("progChunksVal").textContent = `${done} / ${total}`;
+    const isRunning = !err && pct > 0 && pct < 100;
+    const isDone = !err && pct >= 100;
+    if (isRunning || isDone) {
+      setBgJob(isRunning, msg || step, pct, { step, done, total });
+    }
     document.getElementById("progElapsedVal").textContent = S.fmtTime(elapsed);
     document.getElementById("progEtaVal").textContent = eta != null && isFinite(eta) ? S.fmtTime(eta) : "--";
     const eb = document.getElementById("progErrBox");
     eb.textContent = err; eb.classList.toggle("hidden", !err);
+    if (pct > 0 && pct < 100 && !err) setBgJob(true, `${step} · ${done}/${total}`, pct);
+    else setBgJob(false);
   }
 
   async function runPipeline() {
@@ -3131,12 +3713,25 @@ ${src}`;
       setProgress("Script", "Key frames နမူနာ ထုတ်နေပါတယ်...", 1, 2, 55, elapsed(), 12);
       const keyFrames = activeObjectUrl ? await API.sampleKeyFrames(document.getElementById("previewVideo"), 4) : [];
 
-      setProgress("Script", "Gemini နဲ့ မြန်မာဇာတ်ညွှန်း ရေးနေပါတယ်...", 1, 2, 75, elapsed(), 8);
-      const segments = await API.generateScriptWithGemini({
-        project: currentProject(), transcript, keyFrames, settings: st, signal: jobAbort.signal,
-        onProgress: (idx, tot, msg) => setProgress("အနှစ်ချုပ်", msg, idx, tot, 55 + (idx / Math.max(1, tot)) * 20, elapsed(), null),
-        onWait: (sec, att, msg) => setProgress("Script (Wait)", `${msg} (${sec}s · #${att})`, 1, 2, 75, elapsed(), sec),
-      });
+      const pNow = currentProject();
+      const stageLbl = (pNow?.mode === "dubbing" || pNow?.mode === "subtitle") ? "ဘာသာပြန်" : "Script ရေး";
+      let segments;
+      if (transcript && transcript.includes("[")) {
+        setProgress(stageLbl, `${stageLbl}: စတင်နေပါတယ် (${st.chunkSeconds || 10}s/ပိုင်း)...`, 0, 1, 45, elapsed(), null);
+        segments = await API.generateScriptByChunks({
+          project: pNow, transcript, settings: st, signal: jobAbort.signal,
+          onProgress: (idx, tot, msg) => setProgress(stageLbl, msg, idx, tot, 45 + (idx / Math.max(1, tot)) * 45, elapsed(), null),
+          onChunkDone: (partial) => { savePatch({ segments: partial, transcript }); },
+          onWait: (sec, att, msg) => setProgress(stageLbl, `${msg}${sec ? ` (${sec}s)` : ""}`, 0, 1, 45, elapsed(), sec || null),
+        });
+      } else {
+        setProgress(stageLbl, "Gemini နဲ့ မြန်မာဇာတ်ညွှန်း ရေးနေပါတယ်...", 1, 2, 75, elapsed(), 8);
+        segments = await API.generateScriptWithGemini({
+          project: pNow, transcript, keyFrames, settings: st, signal: jobAbort.signal,
+          onProgress: (idx, tot, msg) => setProgress("အနှစ်ချုပ်", msg, idx, tot, 55 + (idx / Math.max(1, tot)) * 20, elapsed(), null),
+          onWait: (sec, att, msg) => setProgress("Script (Wait)", `${msg} (${sec}s · #${att})`, 1, 2, 75, elapsed(), sec),
+        });
+      }
       timings.script = Number(((Date.now() - t1) / 1000).toFixed(1));
       timings.total = Number(((timings.transcribe || 0) + (timings.script || 0) + (timings.voice || 0) + (timings.render || 0)).toFixed(1));
       savePatch({ segments, transcript, stepTimings: timings }); S.bumpStats({ charsGenerated: segments.reduce((a, x) => a + (x.narration || "").length, 0) });
@@ -3165,6 +3760,7 @@ ${src}`;
     document.getElementById("voiceSelectedLabel").textContent = `${p.ttsVoice || "Kore"} · ${Number(p.ttsSpeed ?? 1).toFixed(1)}x`;
 
     const filtered = VOICES.filter((v) => {
+      if (voiceFilter === "free" && v.tier !== "free") return false;
       if (voiceFilter === "female" && v.gender !== "female") return false;
       if (voiceFilter === "male" && v.gender !== "male") return false;
       if (["news", "story", "recap"].includes(voiceFilter) && !v.cats.includes(voiceFilter)) return false;
@@ -3172,33 +3768,83 @@ ${src}`;
       return true;
     });
     const grid = document.getElementById("voiceGrid");
-    grid.innerHTML = filtered.map((v) => `
-      <div class="voice-lib-item ${p.ttsVoice === v.id ? "active" : ""}" data-vid="${v.id}">
-        <div class="v-avatar" style="background:${v.col};">${v.id.slice(0, 2).toUpperCase()}</div>
-        <div class="v-meta">
-          <strong>${v.name} <span class="badge" style="font-size:9.5px;">${v.gender === "female" ? "အမျိုးသမီး" : "အမျိုးသား"}</span></strong>
-          <small>${v.desc}</small>
+    grid.innerHTML = filtered.map((v) => {
+      const isCached = cachedVoiceSet.has(v.id);
+      const shortName = v.name.split("·")[0].trim();
+      const freeTag = v.tier === "free" ? `<span class="vta-free-tag">FREE</span>` : "";
+      return `
+      <div class="voice-ta-card ${p.ttsVoice === v.id ? "active" : ""}" data-vid="${v.id}">
+        <button class="vta-play ${isCached ? "cached" : ""}" data-vplay="${v.id}" title="${isCached ? "Cached (Key မကုန်)" : "စမ်းနားထောင်ရန်"}">▶</button>
+        <div class="vta-info">
+          <strong>${shortName}${freeTag}</strong>
+          <small>${v.gender === "female" ? "အမျိုးသမီး" : "အမျိုးသား"}${v.tier === "free" ? " · Free" : ""}${isCached ? " · သိမ်းပြီး" : ""}</small>
         </div>
-        <button class="btn btn-secondary btn-sm" data-vplay="${v.id}">▶ စမ်းရန်</button>
-      </div>
-    `).join("") || '<p class="help">ရှာတဲ့ အသံမတွေ့ပါ။</p>';
+      </div>`;
+    }).join("") || '<p class="help">ရှာတဲ့ အသံမတွေ့ပါ။</p>';
     grid.querySelectorAll("[data-vid]").forEach((el) => el.onclick = (e) => {
       if (e.target.closest("[data-vplay]")) return;
-      savePatch({ ttsVoice: el.dataset.vid }); renderVoicePanel();
+      const vObj = VOICES.find((x) => x.id === el.dataset.vid);
+      const prov = vObj?.tier === "free" ? "edge" : "gemini";
+      savePatch({ ttsVoice: el.dataset.vid, ttsProvider: prov });
+      const sel = document.getElementById("voiceEngineSelect");
+      if (sel) sel.value = prov;
+      renderVoicePanel();
     });
     grid.querySelectorAll("[data-vplay]").forEach((btn) => btn.onclick = async (e) => {
       e.stopPropagation();
       const vidId = btn.dataset.vplay;
-      savePatch({ ttsVoice: vidId });
+      const vObj = VOICES.find((x) => x.id === vidId);
+      const isFree = vObj?.tier === "free";
+      savePatch({ ttsVoice: vidId, ttsProvider: isFree ? "edge" : "gemini" });
+      const au = document.getElementById("voicePreviewAudio");
+      const previewTxt = document.getElementById("voicePreviewInput").value.trim() || "မင်္ဂလာပါ၊ Wai Hla Recap ကနေ ကြိုဆိုပါတယ်။";
+      // 1. Play instantly from IndexedDB cache (0 API Key quota!)
+      const cached = await getCachedSample(vidId);
+      if (cached) {
+        au.src = URL.createObjectURL(cached); au.classList.remove("hidden"); au.play().catch(() => {});
+        toast(`${vidId} အသံကို စက်ထဲမှ တိုက်ရိုက်ဖွင့်ပြနေပါတယ် (Key မကုန်ပါ)။`);
+        return;
+      }
       const st = runtimeSettings();
+      // 2. Free Edge TTS route (VPS Backend or browser speechSynthesis fallback note)
+      if (isFree) {
+        if ((st.backendUrl || "").trim()) {
+          btn.textContent = "⏳";
+          try {
+            const pNow = currentProject();
+            const blob = await API.synthesizeWithEdgeTts({ text: previewTxt, edgeVoice: vObj.edgeVoice, speed: pNow?.ttsSpeed ?? 1, pitch: pNow?.ttsPitch ?? 0, settings: st });
+            await saveCachedSample(vidId, blob);
+            au.src = URL.createObjectURL(blob); au.classList.remove("hidden"); au.play().catch(() => {});
+            toast(`${vidId} (Free Edge TTS) နမူနာကို သိမ်းပြီးပါပြီ။`);
+            renderVoicePanel();
+          } catch (err) { toast(err.message, true); }
+          btn.textContent = "▶";
+          return;
+        }
+        // No VPS URL connected — honest Burmese message + optional browser speech fallback
+        if ("speechSynthesis" in window) {
+          try {
+            window.speechSynthesis.cancel();
+            const u = new SpeechSynthesisUtterance(previewTxt);
+            u.lang = vObj.edgeVoice.startsWith("my-") ? "my-MM" : vObj.edgeVoice.startsWith("ko-") ? "ko-KR" : "en-US";
+            u.rate = Number(currentProject()?.ttsSpeed ?? 1);
+            window.speechSynthesis.speak(u);
+          } catch {}
+        }
+        toast(`${vidId} (Free Edge TTS) အစစ်အသံ MP3 ထုတ်ရန် Settings/Owner Panel မှာ VPS Backend URL ချိတ်ပေးပါ။`, true);
+        return;
+      }
+      // 3. Gemini TTS route: synthesize once and cache forever on this device
       if (!st.geminiApiKeys?.length) return toast("Settings ထဲမှာ ကိုယ်ပိုင် Gemini API Key ထည့်ပါ။", true);
       btn.textContent = "⏳";
       try {
-        const blob = await API.synthesizeWithGeminiTts({ text: document.getElementById("voicePreviewInput").value.trim() || "မင်္ဂလာပါ", voice: vidId, settings: st });
-        S.bumpStats({ voiceRuns: 1 });
-        const au = document.getElementById("voicePreviewAudio"); au.src = URL.createObjectURL(blob); au.classList.remove("hidden"); au.play().catch(() => {});
+        const blob = await API.synthesizeWithGeminiTts({ text: previewTxt, voice: vidId, settings: st });
+        await saveCachedSample(vidId, blob);
+        au.src = URL.createObjectURL(blob); au.classList.remove("hidden"); au.play().catch(() => {});
+        toast(`${vidId} နမူနာကို သိမ်းပြီးပါပြီ (နောက်တစ်ခါ Key မကုန်တော့ပါ)။`);
+        renderVoicePanel();
       } catch (err) { toast(err.message, true); }
-      btn.textContent = "▶ စမ်းရန်";
+      btn.textContent = "▶";
     });
   }
 
@@ -3283,6 +3929,10 @@ ${src}`;
       body.innerHTML = `
         <div class="card">
           <div class="card-head"><h3>Gemini API key</h3><span class="badge">${gKeys.length}</span></div>
+          <div class="key-link-row">
+            <a class="key-link-btn" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">↗ Gemini Free Key ယူရန်</a>
+            <a class="key-link-btn paid" href="https://aistudio.google.com/plan_information" target="_blank" rel="noopener">💳 Paid / Billing</a>
+          </div>
           <div style="display:flex; gap:6px;"><input class="input" id="addGKeyInp" placeholder="AIza... / AQ...." /><button class="btn btn-primary btn-sm" id="addGKeyBtn">ထည့်</button></div>
           <div style="display:flex; flex-direction:column; gap:6px;">
             ${gKeys.map((k, i) => `<div class="api-key-row"><code>${S.maskKey(k)}</code><button class="btn btn-danger btn-sm" data-rmg="${i}">🗑️</button></div>`).join("") || '<p class="help">ကိုယ်ပိုင် Gemini API key ထည့်သုံးပါ (Owner key မပါပါ)။</p>'}
@@ -3291,9 +3941,20 @@ ${src}`;
 
         <div class="card">
           <div class="card-head"><h3>Groq API key</h3><span class="badge">${qKeys.length}</span></div>
+          <div class="key-link-row">
+            <a class="key-link-btn" href="https://console.groq.com/keys" target="_blank" rel="noopener">↗ Groq Key ယူရန် (Free)</a>
+          </div>
           <div style="display:flex; gap:6px;"><input class="input" id="addQKeyInp" placeholder="gsk_..." /><button class="btn btn-primary btn-sm" id="addQKeyBtn">ထည့်</button></div>
           <div style="display:flex; flex-direction:column; gap:6px;">
             ${qKeys.map((k, i) => `<div class="api-key-row"><code>${S.maskKey(k)}</code><button class="btn btn-danger btn-sm" data-rmq="${i}">🗑️</button></div>`).join("") || '<p class="help">ကိုယ်ပိုင် Groq API key ထည့်သုံးပါ (whisper-large-v3-turbo)။</p>'}
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h3>Free Edge TTS (Key မလိုပါ)</h3><span class="badge ok">FREE</span></div>
+          <p class="help">Microsoft Edge TTS (Thiha, Nilar, William, Andrew, Brian, Hyunsu) က API Key လုံးဝမလိုပါဘူး။ VPS Backend မှာ <code>edge-tts</code> ချိတ်ထားမှ MP3 အစစ်အသံထုတ်နိုင်ပါတယ်။</p>
+          <div class="key-link-row">
+            <a class="key-link-btn free" href="https://github.com/rany2/edge-tts" target="_blank" rel="noopener">↗ edge-tts Setup Guide ကြည့်ရန်</a>
           </div>
         </div>
 
@@ -3621,8 +4282,8 @@ ${src}`;
     document.getElementById("topProfileBtn").onclick = openProfileModal;
     document.getElementById("drProfileBtn").onclick = () => { document.getElementById("drawerBackdrop").classList.remove("open"); openProfileModal(); };
     document.getElementById("drJobsBtn").onclick = () => { document.getElementById("drawerBackdrop").classList.remove("open"); switchTab("media"); };
-    document.getElementById("drNewsBtn").onclick = () => { document.getElementById("drawerBackdrop").classList.remove("open"); openModal("သတင်း / Announcements", (b) => { b.innerHTML = `<div class="card"><strong>Wai Hla Recap v5.0.1</strong><p class="help">${S.getOwnerConfig().updateNote}</p></div>`; }); };
-    document.getElementById("drWhatsNewBtn").onclick = () => { document.getElementById("drawerBackdrop").classList.remove("open"); openModal("ဘာအသစ်ပါလဲ · v5.0.1", (b) => { b.innerHTML = `<ul class="help" style="padding-left:18px; line-height:1.8;"><li>Owner နဲ့ User Profile ကွဲပြားစွာ ပြသ</li><li>Gemini TTS အသံမော်ဒယ် 30 မျိုး (ရှာဖွေ/Filter/စမ်းရန်)</li><li>Subtitle မပြွတ်သိပ်စေရန် Max Lines & Max Chars + Color Swatches</li><li>Job တိုင်းမှာ TikTok/FB/YT Caption Generator</li><li>Job တိုင်းမှာ 9:16 & 16:9 Thumbnail JPG Maker</li><li>Rich Side Drawer (License ကျန်ရက် ကြီးကြီးပြ)</li></ul>`; }); };
+    document.getElementById("drNewsBtn").onclick = () => { document.getElementById("drawerBackdrop").classList.remove("open"); openModal("သတင်း / Announcements", (b) => { b.innerHTML = `<div class="card"><strong>Wai Hla Recap v5.5.0</strong><p class="help">${S.getOwnerConfig().updateNote}</p></div>`; }); };
+    document.getElementById("drWhatsNewBtn").onclick = () => { document.getElementById("drawerBackdrop").classList.remove("open"); openModal("ဘာအသစ်ပါလဲ · v5.5.0", (b) => { b.innerHTML = `<ul class="help" style="padding-left:18px; line-height:1.8;"><li>Owner နဲ့ User Profile ကွဲပြားစွာ ပြသ</li><li>Gemini TTS အသံမော်ဒယ် 30 မျိုး (ရှာဖွေ/Filter/စမ်းရန်)</li><li>Subtitle မပြွတ်သိပ်စေရန် Max Lines & Max Chars + Color Swatches</li><li>Job တိုင်းမှာ TikTok/FB/YT Caption Generator</li><li>Job တိုင်းမှာ 9:16 & 16:9 Thumbnail JPG Maker</li><li>Rich Side Drawer (License ကျန်ရက် ကြီးကြီးပြ)</li></ul>`; }); };
     document.getElementById("drThemeBtn").onclick = () => { document.getElementById("drawerBackdrop").classList.remove("open"); openSettingsModal(); };
     document.getElementById("drSettingsBtn").onclick = () => { document.getElementById("drawerBackdrop").classList.remove("open"); openSettingsModal(); };
     document.getElementById("drOwnerBtn").onclick = () => { document.getElementById("drawerBackdrop").classList.remove("open"); openOwnerModal("keys"); };
@@ -3684,10 +4345,11 @@ ${src}`;
     vid.addEventListener("timeupdate", () => {
       document.getElementById("videoTimeLabel").textContent = `${S.fmtTime(vid.currentTime)} / ${S.fmtTime(vid.duration)}`;
       ED.updateLiveSubtitle(vid.currentTime);
+      ED.updateLiveAutoZoom(vid.currentTime);
       syncVoiceTime();
     });
     vid.addEventListener("pause", () => { if (vTrack && !vTrack.paused) vTrack.pause(); });
-    vid.addEventListener("seeked", () => { ED.updateLiveSubtitle(vid.currentTime); syncVoiceTime(); });
+    vid.addEventListener("seeked", () => { ED.updateLiveSubtitle(vid.currentTime); ED.updateLiveAutoZoom(vid.currentTime); syncVoiceTime(); });
 
     document.getElementById("videoFileInput").onchange = (e) => {
       const f = e.target.files?.[0]; if (!f) return;
@@ -3760,21 +4422,40 @@ ${src}`;
     document.getElementById("offsetPlusBtn").onclick = () => setOffset(Number(currentProject()?.voiceOffset || 0) + 0.5);
     document.getElementById("voiceVolSlider").oninput = (e) => { const v = Number(e.target.value); document.getElementById("voiceVolVal").textContent = `${Math.round(v * 100)}%`; savePatch({ voiceVolume: v }); if (vTrack) vTrack.volume = v; };
     document.getElementById("voiceSpeedSlider").oninput = (e) => { const v = Number(e.target.value); document.getElementById("voiceSpeedVal").textContent = `${v.toFixed(2)}x`; savePatch({ ttsSpeed: v }); if (vTrack) vTrack.playbackRate = v; renderVoicePanel(); };
+    document.getElementById("voicePitchSlider").oninput = (e) => { const v = Number(e.target.value); document.getElementById("voicePitchVal").textContent = `${v > 0 ? "+" : ""}${v}%`; savePatch({ ttsPitch: v }); };
+    document.getElementById("dualVoiceSwitch").onclick = () => { const p = ensureActiveProject(); const next = !p.dualVoice; savePatch({ dualVoice: next }); document.getElementById("dualVoiceSwitch").classList.toggle("on", next); toast(next ? "ကျား/မ အသံခွဲ ဖွင့်လိုက်ပါပြီ။" : "ကျား/မ အသံခွဲ ပိတ်လိုက်ပါပြီ။"); };
     document.getElementById("origVolSlider").oninput = (e) => { const v = Number(e.target.value); document.getElementById("origVolVal").textContent = `${Math.round(v * 100)}%`; savePatch({ origVolume: v }); vid.volume = v; };
     document.getElementById("voiceEngineSelect").onchange = (e) => savePatch({ ttsProvider: e.target.value });
     document.getElementById("genFullVoiceBtn").onclick = async () => {
       const p = ensureActiveProject();
       if (!p.segments?.length) return toast("Script မရှိသေးပါ။ Script အရင်ထုတ်ပါ။", true);
       const st = runtimeSettings();
-      if (!st.geminiApiKeys?.length) return toast("Settings ထဲမှာ ကိုယ်ပိုင် Gemini API Key ထည့်ပါ။", true);
+      const vObj = VOICES.find((x) => x.id === (p.ttsVoice || "Kore"));
       const statusEl = document.getElementById("voiceBatchStatus");
+      if (vObj?.tier === "free") {
+        if (!(st.backendUrl || "").trim()) {
+          return toast(`${vObj.id} (Free Edge TTS) နဲ့ အသံအရှည်ထုတ်ရန် Settings ထဲ VPS Backend URL ချိတ်ထားဖို့လိုပါတယ်။`, true);
+        }
+        try {
+          statusEl.textContent = `Free Edge TTS (${vObj.id}) နဲ့ Script အသံထုတ်နေပါတယ်...`;
+          const fullText = p.segments.map((s) => (s.narration || "").trim()).filter(Boolean).join(" ");
+          const blob = await API.synthesizeWithEdgeTts({ text: fullText, edgeVoice: vObj.edgeVoice, speed: p.ttsSpeed ?? 1, pitch: p.ttsPitch ?? 0, settings: st });
+          activeVoiceBlob = blob; activeVoiceUrl = URL.createObjectURL(blob);
+          const au = document.getElementById("voicePreviewAudio"); au.src = activeVoiceUrl; au.classList.remove("hidden");
+          savePatch({ voiceBlobName: `${vObj.id}.mp3` });
+          statusEl.textContent = `✓ Free Edge TTS (${vObj.id}) အသံထုတ်ပြီးပါပြီ။`;
+          toast("Free Edge TTS အသံထုတ်ပြီးပါပြီ။");
+        } catch (err) { statusEl.textContent = err.message; toast(err.message, true); }
+        return;
+      }
+      if (!st.geminiApiKeys?.length) return toast("Settings ထဲမှာ ကိုယ်ပိုင် Gemini API Key ထည့်ပါ။", true);
       try {
         statusEl.textContent = "Gemini TTS နဲ့ Script အသံထုတ်နေပါတယ်...";
         const blob = await API.synthesizeSegmentsBatch(p.segments, {
           voice: p.ttsVoice || "Kore",
           pauseMs: p.pauseMode === "continuous" ? 80 : 350,
           settings: st,
-          onProgress: (_i, _t, msg) => { statusEl.textContent = msg; },
+          onProgress: (i, t, msg) => { statusEl.textContent = msg; setBgJob(i < t, msg, (i / Math.max(1, t)) * 100); },
           onWait: (sec, _a, msg) => { statusEl.textContent = `${msg} (${sec}s)`; },
         });
         loadVoiceBlobIntoSync(blob, `Gemini TTS (${p.ttsVoice || "Kore"}) · ${(blob.size / (1024 * 1024)).toFixed(2)} MB`);
@@ -3786,10 +4467,34 @@ ${src}`;
     };
     document.getElementById("voicePreviewBtn").onclick = async () => {
       const st = runtimeSettings();
-      if (!st.geminiApiKey) return toast("Settings ထဲမှာ ကိုယ်ပိုင် Gemini API Key ထည့်ပါ။", true);
+      const vidId = currentProject()?.ttsVoice || "Kore";
+      const vObj = VOICES.find((x) => x.id === vidId);
+      const text = document.getElementById("voicePreviewInput").value.trim() || "မင်္ဂလာပါ၊ Wai Hla Recap ကနေ ကြိုဆိုပါတယ်။";
+      const au = document.getElementById("voicePreviewAudio");
+      const cached = await getCachedSample(vidId);
+      if (cached) {
+        au.src = URL.createObjectURL(cached); au.classList.remove("hidden"); au.play().catch(() => {});
+        return toast(`${vidId} နမူနာကို စက်ထဲမှ တိုက်ရိုက်ဖွင့်ပြနေပါတယ် (Key မကုန်ပါ)။`);
+      }
+      if (vObj?.tier === "free") {
+        if (!(st.backendUrl || "").trim()) {
+          return toast(`${vidId} (Free Edge TTS) အစစ်အသံထုတ်ရန် Settings ထဲ VPS Backend URL ချိတ်ပေးပါ။`, true);
+        }
+        try {
+          const pNow = currentProject();
+          const blob = await API.synthesizeWithEdgeTts({ text, edgeVoice: vObj.edgeVoice, speed: pNow?.ttsSpeed ?? 1, pitch: pNow?.ttsPitch ?? 0, settings: st });
+          await saveCachedSample(vidId, blob);
+          au.src = URL.createObjectURL(blob); au.classList.remove("hidden"); au.play().catch(() => {});
+          renderVoicePanel();
+        } catch (err) { toast(err.message, true); }
+        return;
+      }
+      if (!st.geminiApiKeys?.length) return toast("Settings ထဲမှာ ကိုယ်ပိုင် Gemini API Key ထည့်ပါ။", true);
       try {
-        const blob = await API.synthesizeWithGeminiTts({ text: document.getElementById("voicePreviewInput").value.trim() || "မင်္ဂလာပါ", voice: currentProject()?.ttsVoice || "Kore", settings: st });
-        const au = document.getElementById("voicePreviewAudio"); au.src = URL.createObjectURL(blob); au.classList.remove("hidden"); au.play().catch(() => {});
+        const blob = await API.synthesizeWithGeminiTts({ text, voice: vidId, settings: st });
+        await saveCachedSample(vidId, blob);
+        au.src = URL.createObjectURL(blob); au.classList.remove("hidden"); au.play().catch(() => {});
+        renderVoicePanel();
       } catch (err) { toast(err.message, true); }
     };
 
@@ -3874,6 +4579,9 @@ ${src}`;
     S.setTheme(S.getTheme());
     ED.init({ getProject: ensureActiveProject, savePatch, toast });
     bindAll();
+    const _bn = document.getElementById("bgNotiBtn"); if (_bn) _bn.onclick = requestJobNotiPermission;
+    const _jn = document.getElementById("jobsNotiBtn"); if (_jn) _jn.onclick = requestJobNotiPermission;
+    syncNotiButtons();
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("./sw.js").then((reg) => {
         if (reg.waiting) waitingSW = reg.waiting;
