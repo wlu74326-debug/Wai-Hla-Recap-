@@ -706,7 +706,7 @@ textarea { min-height: 74px; resize: vertical; }
 .nudge-row { display: flex; gap: 6px; align-items: center; }
 .nudge-row .btn { flex: 1; }
 
-/* v5.5.0 Owner vs User Distinction + Rich Drawer + 30-Voice Library + Caption/Thumb + Color Swatches */
+/* v5.7.0 Owner vs User Distinction + Rich Drawer + 30-Voice Library + Caption/Thumb + Color Swatches */
 .owner-badge {
   display: inline-flex; align-items: center; gap: 3px;
   font-size: 10px; font-weight: 800; color: #fbbf24;
@@ -782,7 +782,7 @@ textarea { min-height: 74px; resize: vertical; }
 .cap-box { background: var(--input); border: 1px solid var(--border); border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 6px; }
 
 
-/* v5.5.0 Single-row Mode Strip + Background Job Strip + TeamAlpha 2-Col Voice Cards */
+/* v5.7.0 Single-row Mode Strip + Background Job Strip + TeamAlpha 2-Col Voice Cards */
 .mode-strip { display: flex !important; flex-wrap: nowrap !important; overflow-x: auto !important; gap: 6px; scrollbar-width: none; }
 .mode-strip::-webkit-scrollbar { display: none; }
 .mode-tab { flex: 0 0 auto !important; padding: 8px 12px !important; font-size: 12.5px !important; }
@@ -848,6 +848,15 @@ textarea { min-height: 74px; resize: vertical; }
 .job-ta-mini button{background:none;border:none;color:var(--muted);font-size:13px;cursor:pointer;padding:3px 6px;border-radius:6px;}
 .job-ta-mini button:hover{background:rgba(255,255,255,.08);color:var(--text);}
 .noti-perm-btn{font-size:10px;padding:3px 8px;border-radius:999px;border:1px solid rgba(56,189,248,.4);background:rgba(56,189,248,.12);color:#7dd3fc;cursor:pointer;font-weight:700;}
+
+.studio-done-btn{padding:4px 12px;border-radius:8px;background:#dc2626;color:#fff;border:none;font-size:11.5px;font-weight:800;cursor:pointer;white-space:nowrap;box-shadow:0 2px 8px rgba(220,38,38,.4);}
+.studio-done-btn.hidden{display:none;}
+.crop-ratio-tag{position:absolute;top:-18px;left:0;background:rgba(212,160,23,.95);color:#1a1002;font-size:9.5px;font-weight:800;padding:1px 6px;border-radius:4px;white-space:nowrap;pointer-events:none;}
+.sub-adv-details{border:1px solid var(--border);border-radius:10px;padding:8px 10px;background:rgba(255,255,255,.02);}
+.sub-adv-details summary{font-size:12px;font-weight:700;color:var(--muted);cursor:pointer;list-style:none;}
+.sub-adv-details[open] summary{color:var(--text);margin-bottom:8px;}
+.sub-adv-body{display:flex;flex-direction:column;gap:8px;}
+#previewVideo{will-change:transform,clip-path;}
 </style>
 </head>
 <body>
@@ -863,7 +872,7 @@ textarea { min-height: 74px; resize: vertical; }
         </div>
         <div style="display:flex; flex-direction:column; line-height:1.08; min-width:0;">
           <strong style="font-size:13.5px; white-space:nowrap;">Wai Hla</strong>
-          <span class="ver-sub" id="topVerBadge">v5.5.0</span>
+          <span class="ver-sub" id="topVerBadge">v5.7.0</span>
         </div>
       </div>
       <div class="topbar-right hidden" id="topbarControls" style="gap:6px; flex-shrink:0;">
@@ -898,7 +907,7 @@ textarea { min-height: 74px; resize: vertical; }
         <div class="login-icon">
           <img src="./icon-192.png" alt="Wai Hla Recap" />
         </div>
-        <h1 class="login-title">Wai Hla Recap <span class="ver-pill">v5.5.0</span></h1>
+        <h1 class="login-title">Wai Hla Recap <span class="ver-pill">v5.7.0</span></h1>
         <p class="help" style="text-align:center;">Owner ထုတ်ပေးထားသော Access Key ဖြင့် ဝင်ရောက်ပါ</p>
         <div class="field">
           <label for="loginKeyInput">Access Key</label>
@@ -914,9 +923,10 @@ textarea { min-height: 74px; resize: vertical; }
     <main class="workspace hidden" id="viewWorkspace">
       <!-- Persistent Preview Area -->
       <section class="preview-stage">
-        <div class="preview-res-bar">
+        <div class="preview-res-bar" style="gap:6px;">
           <span class="res-pill" id="previewResBadge">1080 × 1920</span>
-          <span class="stage-hint" id="previewToolHint">Preview</span>
+          <span class="stage-hint" id="previewToolHint" style="flex:1;text-align:center;">Preview</span>
+          <button class="studio-done-btn hidden" id="previewDoneBtn">ပြီးပြီ</button>
         </div>
         <div class="canvas-box" id="canvasBox">
           <div class="canvas-bg-layer" id="canvasBgLayer"></div>
@@ -939,7 +949,7 @@ textarea { min-height: 74px; resize: vertical; }
 
       <!-- 4 Mode Tabs -->
       <div class="mode-strip" id="modeStrip">
-        <button class="mode-tab active" data-mode="recap">Recap</button>
+        <button class="mode-tab active" data-mode="recap">Original Recap</button>
         <button class="mode-tab" data-mode="dubbing">Dubbing</button>
         <button class="mode-tab" data-mode="subtitle">Subtitle</button>
         <button class="mode-tab" data-mode="story_recap">Story Recap</button>
@@ -1014,7 +1024,7 @@ textarea { min-height: 74px; resize: vertical; }
 
         <!-- 3. STUDIO (2x3 Tool Grid + Sub-Editor Panels) -->
         <section class="tab-panel" id="panel-studio">
-          <div class="card">
+          <div class="card" id="studioMenuCard">
             <div class="card-head">
               <h3>Studio</h3>
               <span class="help" id="studioSaveStatus">Autosave</span>
@@ -1033,7 +1043,7 @@ textarea { min-height: 74px; resize: vertical; }
             </div>
             <p class="help" style="text-align:center;">Preview ပေါ်မှာ လက်နဲ့ ဆွဲရွှေ့/ချဲ့နိုင်ပါတယ်</p>
           </div>
-          <div class="card" id="studioDetailCard"></div>
+          <div class="card hidden" id="studioDetailCard"></div>
         </section>
 
         <!-- 4. VOICE (Gemini TTS Batch + External Import + Sync) -->
@@ -1133,16 +1143,12 @@ textarea { min-height: 74px; resize: vertical; }
           </div>
         </section>
 
-        <!-- 5. SUBTITLE (စာတန်း) -->
+        <!-- 5. SUBTITLE (စာတန်း — TeamAlpha Simple Layout) -->
         <section class="tab-panel" id="panel-subtitle">
           <div class="card">
             <div class="card-head">
-              <h3 style="margin:0;">💬 စာတန်း (Subtitle)</h3>
+              <h3 style="margin:0;">စာတန်း</h3>
               <button class="btn btn-primary btn-sm" id="subDoneTopBtn">✓ ပြီးပြီ</button>
-            </div>
-            <div class="toggle-row">
-              <div><strong>Video ထဲ မြှုပ်မည်</strong><p class="help">စာတန်းကို video ပေါ်မှာ တိုက်ရိုက်ထည့်မည်</p></div>
-              <div class="switch on" id="subEmbedSwitch"></div>
             </div>
             <div class="field">
               <label>Font ရွေးရန်</label>
@@ -1150,104 +1156,115 @@ textarea { min-height: 74px; resize: vertical; }
                 + ကိုယ့် font ထည့်မယ် (.ttf / .otf)
                 <input type="file" id="customFontInput" accept=".ttf,.otf,.woff2" hidden />
               </label>
-              <div class="grid-2" id="fontGrid"></div>
+              <div class="grid-2" id="fontGrid" style="margin-top:6px;"></div>
             </div>
             <div class="field">
-              <label>နေရာ (Position)</label>
+              <label>အရွယ် (Size)</label>
+              <input class="input" type="number" id="subFontSizeInput" min="10" max="36" value="15" />
+            </div>
+            <div class="field">
+              <label>အရောင်</label>
+              <div class="swatch-row" id="subColorSwatches" style="align-items:center;">
+                <button class="swatch-dot-btn active" data-scol="#ffffff" style="background:#ffffff;"></button>
+                <button class="swatch-dot-btn" data-scol="#fde047" style="background:#fde047;"></button>
+                <button class="swatch-dot-btn" data-scol="#38bdf8" style="background:#38bdf8;"></button>
+                <button class="swatch-dot-btn" data-scol="#4ade80" style="background:#4ade80;"></button>
+                <button class="swatch-dot-btn" data-scol="#fb7185" style="background:#fb7185;"></button>
+                <button class="swatch-dot-btn" data-scol="#fb923c" style="background:#fb923c;"></button>
+                <input type="color" id="subColorInput" value="#ffffff" style="width:32px;height:32px;border:none;background:none;padding:0;cursor:pointer;" />
+              </div>
+            </div>
+            <div class="field">
+              <label>Box အကျယ်</label>
+              <div class="slider-row">
+                <input type="range" id="subBoxWidthSlider" min="35" max="98" step="1" value="80" />
+                <span class="slider-val" id="subBoxWidthVal">80%</span>
+              </div>
+            </div>
+            <div class="field">
+              <label>တစ်ခါပြ စာကြောင်း</label>
+              <div class="grid-3">
+                <button class="ratio-chip" data-subml="1">1</button>
+                <button class="ratio-chip active" data-subml="2">2</button>
+                <button class="ratio-chip" data-subml="3">3</button>
+              </div>
+            </div>
+            <div class="field">
+              <label>တစ်ကြောင်း အများဆုံး စာလုံး</label>
+              <div class="slider-row">
+                <input type="range" id="subMaxCharsSlider" min="14" max="44" step="1" value="22" />
+                <span class="slider-val" id="subMaxCharsVal">22</span>
+              </div>
+            </div>
+            <div class="field">
+              <label>နေရာ</label>
               <div class="grid-3">
                 <button class="ratio-chip" data-subpos="0.14">အပေါ်</button>
                 <button class="ratio-chip" data-subpos="0.46">အလယ်</button>
                 <button class="ratio-chip active" data-subpos="0.78">အောက်</button>
               </div>
             </div>
-            <div class="field">
-              <label>ပုံစံ (Style)</label>
-              <div class="grid-2">
-                <button class="ratio-chip active" data-substyle="box">Box နောက်ခံ</button>
-                <button class="ratio-chip" data-substyle="outline">Box မပါ (အနားသတ်)</button>
-              </div>
-            </div>
-            <div class="toggle-row">
-              <div><strong>Subtitle Box ပြမည်</strong><p class="help">ပိတ်ထားပါက နောက်ခံ Box ပျောက်နေပါမယ်</p></div>
-              <div class="switch on" id="subBoxSwitch"></div>
-            </div>
-            <div class="grid-2">
-              <div class="field"><label>Font အရွယ်အစား</label><input class="input" type="number" id="subFontSizeInput" min="10" max="36" value="15" /></div>
-              <div class="field"><label>စာအရောင်</label><input class="input" type="color" id="subColorInput" value="#ffffff" /></div>
-            </div>
-            <div class="swatch-row" id="subColorSwatches">
-              <button class="swatch-dot-btn active" data-scol="#ffffff" style="background:#ffffff;"></button>
-              <button class="swatch-dot-btn" data-scol="#fde047" style="background:#fde047;"></button>
-              <button class="swatch-dot-btn" data-scol="#38bdf8" style="background:#38bdf8;"></button>
-              <button class="swatch-dot-btn" data-scol="#4ade80" style="background:#4ade80;"></button>
-              <button class="swatch-dot-btn" data-scol="#fb7185" style="background:#fb7185;"></button>
-              <button class="swatch-dot-btn" data-scol="#fb923c" style="background:#fb923c;"></button>
-            </div>
-            <div class="card" style="padding:10px; gap:8px; background:var(--input);">
-              <strong style="font-size:12.5px;">စာတန်း မပြွတ်သိပ်စေရန် (Anti-Crowding)</strong>
-              <div class="field">
-                <label>တစ်ကြိမ်ပြ စာကြောင်းအရေအတွက်</label>
-                <div class="grid-3">
-                  <button class="ratio-chip" data-subml="1">1 ကြောင်း</button>
-                  <button class="ratio-chip active" data-subml="2">2 ကြောင်း</button>
-                  <button class="ratio-chip" data-subml="3">3 ကြောင်း</button>
+            <details class="sub-adv-details">
+              <summary>▸ အသေးစိတ် ထပ်ချိန်ရန် (Optional)</summary>
+              <div class="sub-adv-body">
+                <div class="toggle-row">
+                  <div><strong>Video ထဲ မြှုပ်မည်</strong><p class="help">စာတန်းကို video ပေါ်မှာ တိုက်ရိုက်ထည့်မည်</p></div>
+                  <div class="switch on" id="subEmbedSwitch"></div>
+                </div>
+                <div class="toggle-row">
+                  <div><strong>Subtitle Box ပြမည်</strong><p class="help">ပိတ်ထားပါက နောက်ခံ Box ပျောက်နေပါမယ်</p></div>
+                  <div class="switch on" id="subBoxSwitch"></div>
+                </div>
+                <div class="field">
+                  <label>ပုံစံ (Style)</label>
+                  <div class="grid-2">
+                    <button class="ratio-chip active" data-substyle="box">Box နောက်ခံ</button>
+                    <button class="ratio-chip" data-substyle="outline">Box မပါ</button>
+                  </div>
+                </div>
+                <div class="grid-2">
+                  <div class="field"><label>Box အရောင်</label><input class="input" type="color" id="subBgColorInput" value="#000000" /></div>
+                  <div class="field"><label>Box Opacity</label><div class="slider-row"><input type="range" id="subBgOpSlider" min="0" max="1" step="0.05" value="0.65" /><span class="slider-val" id="subBgOpVal">65%</span></div></div>
+                </div>
+                <div class="field">
+                  <label>Box အတို / အလတ် / အရှည်</label>
+                  <div class="grid-3">
+                    <button class="ratio-chip active" data-subw="auto">အတို (Fit)</button>
+                    <button class="ratio-chip" data-subw="mid">အလတ်</button>
+                    <button class="ratio-chip" data-subw="long">အရှည်</button>
+                  </div>
+                </div>
+                <div class="grid-2">
+                  <div class="field"><label>Padding X</label><div class="slider-row"><input type="range" id="subPadXSlider" min="2" max="28" step="1" value="12" /><span class="slider-val" id="subPadXVal">12</span></div></div>
+                  <div class="field"><label>Padding Y</label><div class="slider-row"><input type="range" id="subPadYSlider" min="2" max="22" step="1" value="6" /><span class="slider-val" id="subPadYVal">6</span></div></div>
+                </div>
+                <div class="grid-2">
+                  <div class="field"><label>Corner Radius</label><div class="slider-row"><input type="range" id="subRadiusSlider" min="0" max="20" step="1" value="8" /><span class="slider-val" id="subRadiusVal">8</span></div></div>
+                  <div class="field"><label>Line Height</label><div class="slider-row"><input type="range" id="subLineHSlider" min="1.1" max="1.8" step="0.05" value="1.38" /><span class="slider-val" id="subLineHVal">1.38</span></div></div>
+                </div>
+                <div class="field">
+                  <label>Align</label>
+                  <div class="grid-3">
+                    <button class="ratio-chip" data-subalign="left">ဘယ်</button>
+                    <button class="ratio-chip active" data-subalign="center">အလယ်</button>
+                    <button class="ratio-chip" data-subalign="right">ညာ</button>
+                  </div>
+                </div>
+                <div class="toggle-row">
+                  <div><strong>Outline (အနားသတ်)</strong></div>
+                  <div class="switch on" id="subOutlineSwitch"></div>
+                </div>
+                <div class="grid-2">
+                  <div class="field"><label>Outline အရောင်</label><input class="input" type="color" id="subOutColInput" value="#000000" /></div>
+                  <div class="field"><label>Outline အထူ</label><div class="slider-row"><input type="range" id="subOutWSlider" min="0" max="5" step="0.5" value="1.5" /><span class="slider-val" id="subOutWVal">1.5</span></div></div>
                 </div>
               </div>
-              <div class="field">
-                <label>တစ်ကြောင်း အများဆုံး စာလုံးရေ</label>
-                <div class="slider-row">
-                  <input type="range" id="subMaxCharsSlider" min="14" max="44" step="1" value="24" />
-                  <span class="slider-val" id="subMaxCharsVal">24</span>
-                </div>
-              </div>
-            </div>
+            </details>
             <div class="grid-2">
-              <div class="field"><label>Box အရောင်</label><input class="input" type="color" id="subBgColorInput" value="#000000" /></div>
-              <div class="field"><label>Box Opacity</label><div class="slider-row"><input type="range" id="subBgOpSlider" min="0" max="1" step="0.05" value="0.65" /><span class="slider-val" id="subBgOpVal">65%</span></div></div>
+              <button class="btn btn-secondary btn-sm" id="exportSrtBtn">↓ .SRT Export</button>
+              <button class="btn btn-secondary btn-sm" id="exportAssBtn">↓ .ASS Export</button>
             </div>
-            <div class="field">
-              <label>Box အတို / အလတ် / အရှည်</label>
-              <div class="grid-3">
-                <button class="ratio-chip active" data-subw="auto">အတို (Fit)</button>
-                <button class="ratio-chip" data-subw="mid">အလတ်</button>
-                <button class="ratio-chip" data-subw="long">အရှည်</button>
-              </div>
-              <div class="slider-row" style="margin-top:6px;">
-                <input type="range" id="subBoxWidthSlider" min="35" max="98" step="1" value="86" />
-                <span class="slider-val" id="subBoxWidthVal">86%</span>
-              </div>
-            </div>
-            <div class="grid-2">
-              <div class="field"><label>Padding X</label><div class="slider-row"><input type="range" id="subPadXSlider" min="2" max="28" step="1" value="12" /><span class="slider-val" id="subPadXVal">12</span></div></div>
-              <div class="field"><label>Padding Y</label><div class="slider-row"><input type="range" id="subPadYSlider" min="2" max="20" step="1" value="6" /><span class="slider-val" id="subPadYVal">6</span></div></div>
-            </div>
-            <div class="grid-2">
-              <div class="field"><label>ထောင့်ဝိုင်း (Radius)</label><div class="slider-row"><input type="range" id="subRadiusSlider" min="0" max="24" step="1" value="8" /><span class="slider-val" id="subRadiusVal">8</span></div></div>
-              <div class="field"><label>Line height</label><div class="slider-row"><input type="range" id="subLineHSlider" min="1.1" max="2.0" step="0.05" value="1.4" /><span class="slider-val" id="subLineHVal">1.40</span></div></div>
-            </div>
-            <div class="field">
-              <label>စာသားညှိ (Alignment)</label>
-              <div class="grid-3">
-                <button class="ratio-chip" data-subalign="left">ဘယ်</button>
-                <button class="ratio-chip active" data-subalign="center">အလယ်</button>
-                <button class="ratio-chip" data-subalign="right">ညာ</button>
-              </div>
-            </div>
-            <div class="toggle-row">
-              <div><strong>Outline / Shadow</strong><p class="help">စာသား အနားသတ်အရိပ်</p></div>
-              <div class="switch on" id="subOutSwitch"></div>
-            </div>
-            <div class="grid-2">
-              <div class="field"><label>Outline အရောင်</label><input class="input" type="color" id="subOutColorInput" value="#000000" /></div>
-              <div class="field"><label>Outline အထူ</label><div class="slider-row"><input type="range" id="subOutWSlider" min="0" max="6" step="1" value="2" /><span class="slider-val" id="subOutWVal">2</span></div></div>
-            </div>
-            <div class="grid-2">
-              <button class="btn btn-soft btn-sm" id="dlSrtSubBtn">📄 .SRT ဒေါင်းလုဒ်</button>
-              <button class="btn btn-secondary btn-sm" id="dlAssSubBtn">📄 .ASS ဒေါင်းလုဒ်</button>
-            </div>
-            <div class="save-return-bar">
-              <button class="btn btn-primary btn-block" id="subSaveReturnBtn">✓ ပြီးပြီ · Studio သို့ပြန်မည်</button>
-            </div>
+            <button class="btn btn-primary btn-block" id="subDoneBottomBtn">✓ ပြီးပြီ (Studio သို့ပြန်မည်)</button>
           </div>
         </section>
 
@@ -1278,6 +1295,14 @@ textarea { min-height: 74px; resize: vertical; }
                 <option value="60">60 စက္ကန့် / တစ်ပိုင်း (ဖိုင်အရှည် API ချွေတာ)</option>
               </select>
               <p class="help">12 မိနစ် Video ÷ 10s = 72 ပိုင်း (Groq → Script/ဘာသာပြန် → TTS → Render)</p>
+            </div>
+            <div class="field">
+              <label>Dubbing — အသံမပါတဲ့အခန်း (Video Render)</label>
+              <div class="grid-2">
+                <button class="ratio-chip active" data-silentgap="keep">မူရင်းအတိုင်း ထားမယ်</button>
+                <button class="ratio-chip" data-silentgap="cut">ဖျက်မယ် (Skip)</button>
+              </div>
+              <p class="help">စကားပြောသံမပါတဲ့ ကြားခန်းတွေကို Render လုပ်ချိန် မူရင်းအတိုင်း ထားမလား/ဖျက်မလား ရွေးနိုင်ပါတယ်</p>
             </div>
             <div class="field">
               <label>Script ပုံစံ (Style)</label>
@@ -1400,9 +1425,9 @@ textarea { min-height: 74px; resize: vertical; }
   <div class="toast" id="toastBox"></div>
 
   <script>
-// Wai Hla Recap v5.5.0 — Storage, License Keys, Separate Gemini/Groq Key Pools, Themes & Subtitles
+// Wai Hla Recap v5.7.0 — Storage, License Keys, Separate Gemini/Groq Key Pools, Themes & Subtitles
 (function () {
-  const APP_VERSION = "5.5.0";
+  const APP_VERSION = "5.7.0";
   const OWNER_KEY_HASH = "e3f726e00c88c4046a789b74042a2aad40962dc294b94470bab97f8253f9454c";
   const KEY_SIGN_SALT = "WHR_SIGN_V3_STUDIO_991";
 
@@ -1492,7 +1517,7 @@ textarea { min-height: 74px; resize: vertical; }
     geminiTtsModel: "gemini-3.8-flash-tts",
     chunkSeconds: 10,
     latestVersion: APP_VERSION,
-    updateNote: "v5.5.0: Re-Recap mode, Groq ဖိုင်အရှည် chunk, Gemini Key rotation, Gemini Batch TTS, Voice Import + Sync, Subtitle Box အပြည့်အစုံ ချိန်ညှိနိုင်ပါပြီ။",
+    updateNote: "v5.7.0: Re-Recap mode, Groq ဖိုင်အရှည် chunk, Gemini Key rotation, Gemini Batch TTS, Voice Import + Sync, Subtitle Box အပြည့်အစုံ ချိန်ညှိနိုင်ပါပြီ။",
   };
 
   function defaultEditConfig() {
@@ -1504,6 +1529,7 @@ textarea { min-height: 74px; resize: vertical; }
       bgMode: "blur",
       bgColor: "#000000",
       bgBlur: 40,
+      dubbingSilentMode: "keep",
       autoZoom: {
         enabled: false,
         startOffsetSec: 3,
@@ -1816,7 +1842,7 @@ textarea { min-height: 74px; resize: vertical; }
   }
 
 
-  // v5.5.0 Usage Stats (permanent across updates)
+  // v5.7.0 Usage Stats (permanent across updates)
   const STATS_KEY = "whr_stats_perm";
   function getStats() {
     return load(STATS_KEY, { voiceRuns: 0, logins: 0, charsGenerated: 0, deviceName: "My Device" });
@@ -1881,7 +1907,7 @@ textarea { min-height: 74px; resize: vertical; }
 
 </script>
 <script>
-// Wai Hla Recap v5.5.0 — Gemini + Groq API Client with Pool Rotation, Audio Chunking, Long-Form Summarizer, Re-Recap & Batch Gemini TTS
+// Wai Hla Recap v5.7.0 — Gemini + Groq API Client with Pool Rotation, Audio Chunking, Long-Form Summarizer, Re-Recap & Batch Gemini TTS
 (function () {
   function sleep(ms) {
     return new Promise((r) => setTimeout(r, ms));
@@ -2415,6 +2441,22 @@ Rules:
       if (signal?.aborted) throw new DOMException("Aborted", "AbortError");
       await waitIfOffline(onWait, signal);
       const ch = chunks[i];
+      const cleanedText = String(ch.text || "").replace(/\[.*?\]/g, "").trim();
+      const isSilent = cleanedText.length < 2;
+      if (isSilent) {
+        // Leave silent/no-speech chunks blank so we never waste Gemini API quota
+        out.push({
+          id: `seg_${Date.now()}_${i}`,
+          start: ch.start,
+          end: ch.end,
+          text: "",
+          narration: "",
+          silent: true,
+        });
+        if (onChunkDone) onChunkDone(out, i + 1, chunks.length);
+        if (onProgress) onProgress(i + 1, chunks.length, `${stepName}: ${i + 1}/${chunks.length} (အသံမပါ · ကျော်)`);
+        continue;
+      }
       if (onProgress) onProgress(i, chunks.length, `${stepName}: ${i}/${chunks.length}`);
       const isTranslate = mode === "dubbing" || mode === "subtitle";
       const prompt = isTranslate
@@ -2529,12 +2571,12 @@ ${src}`;
 
 </script>
 <script>
-// Wai Hla Recap v5.5.0 — Clean Studio Preview, Full Crop/Canvas Ratios, Resizable Blur Boxes (1-3), Logo, Cover, Effects & Presets
+// Wai Hla Recap v5.7.0 — Clean Studio Preview, Full Crop/Canvas Ratios, Resizable Blur Boxes (1-3), Logo, Cover, Effects & Presets
 (function () {
   let getProject = () => null;
   let savePatch = () => {};
   let toast = () => {};
-  let activeTool = "crop";
+  let activeTool = null;
 
   const RATIO_MAP = {
     orig: { label: "မူရင်း", cls: "ar-orig", res: "Auto × Auto" },
@@ -2600,6 +2642,21 @@ ${src}`;
     handle.addEventListener("pointercancel", end);
   }
 
+  
+  function applyVideoCrop(vid, cfg) {
+    if (!vid) return;
+    if (cfg && cfg.cropEnabled && cfg.crop) {
+      const c = cfg.crop;
+      const left = clamp(c.x, 0, 0.9) * 100;
+      const top = clamp(c.y, 0, 0.9) * 100;
+      const right = Math.max(0, 100 - left - clamp(c.w, 0.2, 1) * 100);
+      const bottom = Math.max(0, 100 - top - clamp(c.h, 0.2, 1) * 100);
+      vid.style.clipPath = `inset(${top.toFixed(1)}% ${right.toFixed(1)}% ${bottom.toFixed(1)}% ${left.toFixed(1)}% round 4px)`;
+    } else {
+      vid.style.clipPath = "none";
+    }
+  }
+
   function updateCheckBadges(cfg) {
     const set = (id, on) => { const el = document.getElementById(id); if (el) el.textContent = on ? "✓" : ""; };
     set("chk-crop", cfg.cropEnabled || cfg.canvasRatio !== "orig");
@@ -2642,13 +2699,14 @@ ${src}`;
       vid.classList.toggle("flipped", !!(cfg.effects && cfg.effects.flip));
       vid.style.filter = cfg.effects && cfg.effects.recapEnhance ? "contrast(1.08) saturate(1.15) brightness(1.03)" : "none";
       updateLiveAutoZoom(vid.currentTime || 0);
+      applyVideoCrop(vid, cfg);
     }
 
     layer.innerHTML = "";
     updateCheckBadges(cfg);
 
-    // Crop overlay
-    if (cfg.cropEnabled) {
+    // Crop overlay (show dashed handles while actively editing crop; keep video cropped always!)
+    if (cfg.cropEnabled && activeTool === "crop") {
       const c = cfg.crop || { x: 0.05, y: 0.05, w: 0.9, h: 0.9 };
       const box = document.createElement("div");
       box.className = "ov-item ov-crop";
@@ -2656,16 +2714,22 @@ ${src}`;
       box.style.top = `${clamp(c.y, 0, 0.9) * 100}%`;
       box.style.width = `${clamp(c.w, 0.2, 1) * 100}%`;
       box.style.height = `${clamp(c.h, 0.2, 1) * 100}%`;
+      const tag = document.createElement("div");
+      tag.className = "crop-ratio-tag";
+      tag.textContent = `Crop · ${cfg.cropRatio === "orig" ? "မူရင်း" : (cfg.cropRatio || "Free")}`;
+      box.appendChild(tag);
       const handle = document.createElement("div"); handle.className = "resize-handle";
       box.appendChild(handle);
       attachDrag(box, layer, (x, y) => {
         c.x = Number(x.toFixed(3)); c.y = Number(y.toFixed(3));
         box.style.left = `${c.x * 100}%`; box.style.top = `${c.y * 100}%`;
+        applyVideoCrop(vid, cfg);
         savePatch({ editConfig: cfg });
       });
       attachResize(handle, box, layer, (w, h) => {
         c.w = Number(clamp(w, 0.2, 1).toFixed(3)); c.h = Number(clamp(h, 0.2, 1).toFixed(3));
         box.style.width = `${c.w * 100}%`; box.style.height = `${c.h * 100}%`;
+        applyVideoCrop(vid, cfg);
         savePatch({ editConfig: cfg });
       });
       layer.appendChild(box);
@@ -2817,19 +2881,45 @@ ${src}`;
     }
   }
 
+  function closeStudioTool() {
+    activeTool = null;
+    const menu = document.getElementById("studioMenuCard");
+    const detail = document.getElementById("studioDetailCard");
+    const modeStrip = document.getElementById("modeStrip");
+    const doneBtn = document.getElementById("previewDoneBtn");
+    const hint = document.getElementById("previewToolHint");
+    if (menu) menu.classList.remove("hidden");
+    if (detail) { detail.classList.add("hidden"); detail.innerHTML = ""; }
+    if (modeStrip) modeStrip.classList.remove("hidden");
+    if (doneBtn) doneBtn.classList.add("hidden");
+    if (hint) hint.textContent = "Preview";
+    renderPreview();
+  }
+
   function renderStudioTool(tool) {
+    if (!tool) { closeStudioTool(); return; }
     if (tool === "sub") {
-      activeTool = "crop";
+      closeStudioTool();
       document.querySelector('.nav-tab[data-tab="subtitle"]')?.click();
       return;
     }
-    activeTool = tool || activeTool;
-    if (activeTool === "sub") activeTool = "crop";
+    activeTool = tool;
+    const menu = document.getElementById("studioMenuCard");
+    const card = document.getElementById("studioDetailCard");
+    const modeStrip = document.getElementById("modeStrip");
+    const doneBtn = document.getElementById("previewDoneBtn");
+    const hint = document.getElementById("previewToolHint");
+    if (menu) menu.classList.add("hidden");
+    if (card) card.classList.remove("hidden");
+    if (modeStrip) modeStrip.classList.add("hidden");
+    if (doneBtn) { doneBtn.classList.remove("hidden"); doneBtn.onclick = closeStudioTool; }
+    const hints = { crop: "Crop · ထောင့်ကို ဆွဲ", blur: "Blur · ဆွဲပြီး နေရာရွှေ့", logo: "Logo · ဆွဲပြီး နေရာရွှေ့", cover: "Cover စာသား", effects: "Effects", zoom: "Auto Zoom", preset: "Preset" };
+    if (hint) hint.textContent = hints[activeTool] || "Studio";
     document.querySelectorAll(".studio-tool[data-stool]").forEach((b) => {
       b.classList.toggle("active", b.dataset.stool === activeTool);
     });
-    const card = document.getElementById("studioDetailCard");
     if (!card) return;
+    renderPreview();
     const p = getProject();
     if (!p) { card.innerHTML = `<p class="help">Media tab ကနေ Video တစ်ခု အရင်ရွေးပါ။</p>`; return; }
     const cfg = p.editConfig || window.WHRStore.defaultEditConfig();
@@ -3142,12 +3232,12 @@ ${src}`;
     }
   }
 
-  window.WHREditor = { init, renderPreview, renderStudioTool, updateLiveSubtitle, updateLiveAutoZoom };
+  window.WHREditor = { init, renderPreview, renderStudioTool, closeStudioTool, updateLiveSubtitle, updateLiveAutoZoom };
 })();
 
 </script>
 <script>
-// Wai Hla Recap v5.5.0 — Main Controller (95% Reference Video 2 Structure)
+// Wai Hla Recap v5.7.0 — Main Controller (95% Reference Video 2 Structure)
 (function () {
   const S = window.WHRStore;
   const API = window.WHRApi;
@@ -3427,7 +3517,7 @@ ${src}`;
       const pct = isRun ? Math.min(100, Math.max(0, Math.round(liveJobState.pct))) : (p.segments?.length ? 100 : 0);
       const isDone = !isRun && (p.segments?.length > 0);
       const dashOff = circ - (pct / 100) * circ;
-      const modeLbl = p.mode === "dubbing" ? "Dubbing" : p.mode === "subtitle" ? "Subtitle" : p.mode === "story_recap" ? "Story Recap" : p.mode === "re_recap" ? "Re-Recap" : "Recap";
+      const modeLbl = p.mode === "dubbing" ? "Dubbing" : p.mode === "subtitle" ? "Subtitle" : p.mode === "story_recap" ? "Story Recap" : p.mode === "re_recap" ? "Re-Recap" : "Original Recap";
       const sizeMb = p.sourceSize ? `${Math.max(1, Math.round(p.sourceSize / (1024 * 1024)))} MB` : "";
       const noteText = isRun ? (liveJobState.offline ? "Internet လိုင်း ပြတ်နေတယ်။ ပြန်ရတာနဲ့ အလိုအလျောက် ဆက်လုပ်မယ်" : (liveJobState.msg || "Background မှာ လုပ်ဆောင်နေပါတယ်...")) : "";
       return `
@@ -3516,7 +3606,7 @@ ${src}`;
     });
   }
 
-  // v5.5.0 IndexedDB Permanent Voice Sample Cache (ZERO API quota waste on repeat previews!)
+  // v5.7.0 IndexedDB Permanent Voice Sample Cache (ZERO API quota waste on repeat previews!)
   const SAMPLE_DB = "whr_voice_samples_v1";
   function openSampleDb() {
     return new Promise((res, rej) => {
@@ -3903,6 +3993,20 @@ ${src}`;
     const p = currentProject();
     if (!p) return;
     document.getElementById("setLangSelect").value = p.outputLang || "my";
+    document.querySelectorAll("[data-silentgap]").forEach((btn) => {
+      btn.onclick = () => {
+        document.querySelectorAll("[data-silentgap]").forEach((b) => b.classList.toggle("active", b === btn));
+        const p = currentProject();
+        if (p) {
+          const cfg = p.editConfig || S.defaultEditConfig();
+          cfg.dubbingSilentMode = btn.dataset.silentgap;
+          savePatch({ editConfig: cfg });
+        }
+        toast(btn.dataset.silentgap === "cut"
+          ? "Dubbing Render: အသံမပါတဲ့အခန်းတွေကို ဖျက်ပါမယ် (Skip)"
+          : "Dubbing Render: အသံမပါတဲ့အခန်းတွေကို မူရင်းအတိုင်း ထားပါမယ်");
+      };
+    });
     document.getElementById("setStyleSelect").value = p.style || "standard";
     document.getElementById("setMinutesSelect").value = String(p.targetMinutes || 5);
     document.getElementById("setCustomStyleInput").value = p.customStyle || "";
@@ -4282,8 +4386,8 @@ ${src}`;
     document.getElementById("topProfileBtn").onclick = openProfileModal;
     document.getElementById("drProfileBtn").onclick = () => { document.getElementById("drawerBackdrop").classList.remove("open"); openProfileModal(); };
     document.getElementById("drJobsBtn").onclick = () => { document.getElementById("drawerBackdrop").classList.remove("open"); switchTab("media"); };
-    document.getElementById("drNewsBtn").onclick = () => { document.getElementById("drawerBackdrop").classList.remove("open"); openModal("သတင်း / Announcements", (b) => { b.innerHTML = `<div class="card"><strong>Wai Hla Recap v5.5.0</strong><p class="help">${S.getOwnerConfig().updateNote}</p></div>`; }); };
-    document.getElementById("drWhatsNewBtn").onclick = () => { document.getElementById("drawerBackdrop").classList.remove("open"); openModal("ဘာအသစ်ပါလဲ · v5.5.0", (b) => { b.innerHTML = `<ul class="help" style="padding-left:18px; line-height:1.8;"><li>Owner နဲ့ User Profile ကွဲပြားစွာ ပြသ</li><li>Gemini TTS အသံမော်ဒယ် 30 မျိုး (ရှာဖွေ/Filter/စမ်းရန်)</li><li>Subtitle မပြွတ်သိပ်စေရန် Max Lines & Max Chars + Color Swatches</li><li>Job တိုင်းမှာ TikTok/FB/YT Caption Generator</li><li>Job တိုင်းမှာ 9:16 & 16:9 Thumbnail JPG Maker</li><li>Rich Side Drawer (License ကျန်ရက် ကြီးကြီးပြ)</li></ul>`; }); };
+    document.getElementById("drNewsBtn").onclick = () => { document.getElementById("drawerBackdrop").classList.remove("open"); openModal("သတင်း / Announcements", (b) => { b.innerHTML = `<div class="card"><strong>Wai Hla Recap v5.7.0</strong><p class="help">${S.getOwnerConfig().updateNote}</p></div>`; }); };
+    document.getElementById("drWhatsNewBtn").onclick = () => { document.getElementById("drawerBackdrop").classList.remove("open"); openModal("ဘာအသစ်ပါလဲ · v5.7.0", (b) => { b.innerHTML = `<ul class="help" style="padding-left:18px; line-height:1.8;"><li>Owner နဲ့ User Profile ကွဲပြားစွာ ပြသ</li><li>Gemini TTS အသံမော်ဒယ် 30 မျိုး (ရှာဖွေ/Filter/စမ်းရန်)</li><li>Subtitle မပြွတ်သိပ်စေရန် Max Lines & Max Chars + Color Swatches</li><li>Job တိုင်းမှာ TikTok/FB/YT Caption Generator</li><li>Job တိုင်းမှာ 9:16 & 16:9 Thumbnail JPG Maker</li><li>Rich Side Drawer (License ကျန်ရက် ကြီးကြီးပြ)</li></ul>`; }); };
     document.getElementById("drThemeBtn").onclick = () => { document.getElementById("drawerBackdrop").classList.remove("open"); openSettingsModal(); };
     document.getElementById("drSettingsBtn").onclick = () => { document.getElementById("drawerBackdrop").classList.remove("open"); openSettingsModal(); };
     document.getElementById("drOwnerBtn").onclick = () => { document.getElementById("drawerBackdrop").classList.remove("open"); openOwnerModal("keys"); };
