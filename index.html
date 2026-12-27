@@ -706,6 +706,81 @@ textarea { min-height: 74px; resize: vertical; }
 .nudge-row { display: flex; gap: 6px; align-items: center; }
 .nudge-row .btn { flex: 1; }
 
+/* v5.0.1 Owner vs User Distinction + Rich Drawer + 30-Voice Library + Caption/Thumb + Color Swatches */
+.owner-badge {
+  display: inline-flex; align-items: center; gap: 3px;
+  font-size: 10px; font-weight: 800; color: #fbbf24;
+  background: rgba(245, 158, 11, 0.16); border: 1px solid rgba(251, 191, 36, 0.55);
+  padding: 2px 7px; border-radius: 999px; white-space: nowrap;
+}
+.profile-btn {
+  width: 30px; height: 30px; border-radius: 50%;
+  border: 1px solid var(--border-strong); background: var(--surface-2);
+  color: var(--text); font-size: 13px; font-weight: 800;
+  display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+}
+.profile-btn.is-owner {
+  border-color: #fbbf24; color: #fbbf24;
+  background: linear-gradient(135deg, rgba(245,158,11,0.28), rgba(236,72,153,0.22));
+  box-shadow: 0 0 12px rgba(245,158,11,0.35);
+}
+.drawer-lic-card {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  background: linear-gradient(135deg, rgba(37,99,235,0.22), rgba(15,23,42,0.9));
+  border: 1px solid var(--border-strong); border-radius: 14px; padding: 12px;
+}
+.drawer-lic-days {
+  text-align: right; line-height: 1.05;
+}
+.drawer-lic-days strong { font-size: 26px; color: #fbbf24; display: block; }
+.drawer-lic-days span { font-size: 10px; color: var(--muted); }
+.drawer-item { justify-content: space-between; }
+.drawer-item .di-right { font-size: 11.5px; color: var(--muted); display: inline-flex; align-items: center; gap: 5px; }
+.swatch-dot-btn {
+  width: 26px; height: 26px; border-radius: 50%;
+  border: 2px solid transparent; cursor: pointer; padding: 0;
+}
+.swatch-dot-btn.active { border-color: #fff; box-shadow: 0 0 0 2px var(--accent-2); }
+.swatch-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.stat-tile {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 12px; padding: 10px 12px;
+}
+.stat-tile span { font-size: 11px; color: var(--muted); display: block; }
+.stat-tile strong { font-size: 20px; color: var(--text); }
+.owner-grad-btn {
+  background: linear-gradient(90deg, #f59e0b 0%, #ec4899 100%) !important;
+  color: #fff !important; border: none !important; font-weight: 700;
+}
+.tg-grad-btn {
+  background: linear-gradient(90deg, #06b6d4 0%, #7c3aed 100%) !important;
+  color: #fff !important; border: none !important; font-weight: 700;
+  text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 6px;
+}
+.voice-filter-strip { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+.voice-filter-strip::-webkit-scrollbar { display: none; }
+.vchip {
+  padding: 5px 11px; border-radius: 999px; font-size: 11.5px; white-space: nowrap;
+  border: 1px solid var(--border); background: var(--surface); color: var(--muted); cursor: pointer;
+}
+.vchip.active { background: var(--accent-grad); color: #fff; border-color: transparent; font-weight: 700; }
+.voice-lib-item {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 9px 10px; border-radius: 12px;
+  background: var(--surface); border: 1px solid var(--border); cursor: pointer;
+}
+.voice-lib-item.active { border-color: var(--accent-2); background: var(--accent-soft); }
+.v-avatar {
+  width: 34px; height: 34px; border-radius: 10px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 800; color: #fff;
+}
+.v-meta { flex: 1; min-width: 0; }
+.v-meta strong { font-size: 13px; display: block; }
+.v-meta small { font-size: 11px; color: var(--muted); display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cap-box { background: var(--input); border: 1px solid var(--border); border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 6px; }
+
 </style>
 </head>
 <body>
@@ -720,11 +795,12 @@ textarea { min-height: 74px; resize: vertical; }
         </div>
         <div style="display:flex; flex-direction:column; line-height:1.1;">
           <strong style="font-size:14.5px; white-space:nowrap;">Wai Hla Recap</strong>
-          <span class="ver-sub" id="topVerBadge">v4.0.0</span>
+          <span class="ver-sub" id="topVerBadge">v5.0.1</span>
         </div>
       </div>
       <div class="topbar-right hidden" id="topbarControls">
-        <button class="key-pill" id="topKeysBtn">🔑 <span id="topKeyCount">G:0 · Q:0</span></button>
+        <button class="profile-btn" id="topProfileBtn" title="Profile">U</button>
+        <button class="key-pill" id="topKeysBtn">🔑 <span id="topKeyCount">G:0·Q:0</span></button>
         <button class="menu-btn" id="openDrawerBtn" aria-label="Menu">☰</button>
         <button class="start-btn" id="startPipelineBtn">▶ Start</button>
       </div>
@@ -746,7 +822,7 @@ textarea { min-height: 74px; resize: vertical; }
         <div class="login-icon">
           <img src="./icon-192.png" alt="Wai Hla Recap" />
         </div>
-        <h1 class="login-title">Wai Hla Recap <span class="ver-pill">v4.0.0</span></h1>
+        <h1 class="login-title">Wai Hla Recap <span class="ver-pill">v5.0.1</span></h1>
         <p class="help" style="text-align:center;">Owner ထုတ်ပေးထားသော Access Key ဖြင့် ဝင်ရောက်ပါ</p>
         <div class="field">
           <label for="loginKeyInput">Access Key</label>
@@ -939,7 +1015,16 @@ textarea { min-height: 74px; resize: vertical; }
                 <option value="edge">edge-tts (VPS Backend ချိတ်မှသာ)</option>
               </select>
             </div>
-            <div class="grid-2" id="voiceGrid"></div>
+            <input class="input" id="voiceSearchInput" placeholder="🔍 အသံအမည် သို့မဟုတ် ပုံစံ ရှာရန်..." />
+            <div class="voice-filter-strip" id="voiceFilterStrip">
+              <button class="vchip active" data-vf="all">အားလုံး (30)</button>
+              <button class="vchip" data-vf="female">အမျိုးသမီး (14)</button>
+              <button class="vchip" data-vf="male">အမျိုးသား (16)</button>
+              <button class="vchip" data-vf="news">သတင်း</button>
+              <button class="vchip" data-vf="story">ဇာတ်လမ်း</button>
+              <button class="vchip" data-vf="recap">Recap</button>
+            </div>
+            <div id="voiceGrid" style="display:flex; flex-direction:column; gap:7px; max-height:330px; overflow-y:auto;"></div>
             <div class="field">
               <label>အသံနမူနာ စမ်းသပ်ရန်</label>
               <input class="input" id="voicePreviewInput" value="မင်္ဂလာပါ၊ Wai Hla Recap ကနေ ကြိုဆိုပါတယ်။" />
@@ -994,6 +1079,32 @@ textarea { min-height: 74px; resize: vertical; }
             <div class="grid-2">
               <div class="field"><label>Font အရွယ်အစား</label><input class="input" type="number" id="subFontSizeInput" min="10" max="36" value="15" /></div>
               <div class="field"><label>စာအရောင်</label><input class="input" type="color" id="subColorInput" value="#ffffff" /></div>
+            </div>
+            <div class="swatch-row" id="subColorSwatches">
+              <button class="swatch-dot-btn active" data-scol="#ffffff" style="background:#ffffff;"></button>
+              <button class="swatch-dot-btn" data-scol="#fde047" style="background:#fde047;"></button>
+              <button class="swatch-dot-btn" data-scol="#38bdf8" style="background:#38bdf8;"></button>
+              <button class="swatch-dot-btn" data-scol="#4ade80" style="background:#4ade80;"></button>
+              <button class="swatch-dot-btn" data-scol="#fb7185" style="background:#fb7185;"></button>
+              <button class="swatch-dot-btn" data-scol="#fb923c" style="background:#fb923c;"></button>
+            </div>
+            <div class="card" style="padding:10px; gap:8px; background:var(--input);">
+              <strong style="font-size:12.5px;">စာတန်း မပြွတ်သိပ်စေရန် (Anti-Crowding)</strong>
+              <div class="field">
+                <label>တစ်ကြိမ်ပြ စာကြောင်းအရေအတွက်</label>
+                <div class="grid-3">
+                  <button class="ratio-chip" data-subml="1">1 ကြောင်း</button>
+                  <button class="ratio-chip active" data-subml="2">2 ကြောင်း</button>
+                  <button class="ratio-chip" data-subml="3">3 ကြောင်း</button>
+                </div>
+              </div>
+              <div class="field">
+                <label>တစ်ကြောင်း အများဆုံး စာလုံးရေ</label>
+                <div class="slider-row">
+                  <input type="range" id="subMaxCharsSlider" min="14" max="44" step="1" value="24" />
+                  <span class="slider-val" id="subMaxCharsVal">24</span>
+                </div>
+              </div>
             </div>
             <div class="grid-2">
               <div class="field"><label>Box အရောင်</label><input class="input" type="color" id="subBgColorInput" value="#000000" /></div>
@@ -1131,12 +1242,28 @@ textarea { min-height: 74px; resize: vertical; }
         </div>
         <button class="menu-btn" id="closeDrawerBtn">✕</button>
       </div>
-      <button class="drawer-item active" id="drStudioBtn">✨ Studio</button>
-      <button class="drawer-item" id="drSettingsBtn">⚙️ Settings · API key</button>
-      <button class="drawer-item hidden" id="drOwnerBtn">👑 Owner Panel</button>
-      <button class="drawer-item" id="drSupportBtn">💬 Owner Admin ဆက်သွယ်ရန်</button>
+      <div class="drawer-lic-card">
+        <div>
+          <div style="font-size:12px; color:var(--muted);">License <span class="owner-badge hidden" id="drOwnerBadge">👑 Owner</span></div>
+          <strong id="drLicDate" style="font-size:13.5px; display:block; margin-top:2px;">-</strong>
+          <code id="drLicKey" style="font-size:11px; color:var(--muted);">-</code>
+        </div>
+        <div class="drawer-lic-days">
+          <strong id="drLicDays">∞</strong>
+          <span id="drLicDaysLabel">ရက်ကျန်</span>
+        </div>
+      </div>
+      <button class="drawer-item active" id="drStudioBtn"><span>✨ Studio</span></button>
+      <button class="drawer-item" id="drJobsBtn"><span>📋 Jobs</span><span class="di-right" id="drJobsCount">0</span></button>
+      <button class="drawer-item" id="drNewsBtn"><span>🔔 သတင်း / Announcements</span><span class="di-right" style="color:#fb7185;">● အသစ် 1</span></button>
+      <button class="drawer-item" id="drWhatsNewBtn"><span>⭐ ဘာအသစ်ပါလဲ</span></button>
+      <button class="drawer-item" id="drProfileBtn"><span>👤 အသုံးပြုသူ Profile</span></button>
+      <button class="drawer-item" id="drSettingsBtn"><span>🔑 API key</span><span class="di-right" id="drKeySummary">G:0 · Q:0</span></button>
+      <button class="drawer-item" id="drThemeBtn"><span>🎨 Theme</span><span class="di-right" id="drThemeName">Sapphire</span></button>
+      <button class="drawer-item hidden" id="drOwnerBtn"><span>👑 Owner Panel</span></button>
+      <button class="drawer-item" id="drSupportBtn"><span>✈️ Telegram / Support</span></button>
       <div class="drawer-foot">
-        <span>Version <strong id="drawerVerLabel">4.0.0</strong></span>
+        <span>Version <strong id="drawerVerLabel">5.0.1</strong></span>
         <button class="btn btn-soft btn-sm" id="drCheckUpdateBtn">Update စစ်မယ်</button>
       </div>
     </aside>
@@ -1156,9 +1283,9 @@ textarea { min-height: 74px; resize: vertical; }
   <div class="toast" id="toastBox"></div>
 
   <script>
-// Wai Hla Recap v4.0.0 — Storage, License Keys, Separate Gemini/Groq Key Pools, Themes & Subtitles
+// Wai Hla Recap v5.0.1 — Storage, License Keys, Separate Gemini/Groq Key Pools, Themes & Subtitles
 (function () {
-  const APP_VERSION = "4.0.0";
+  const APP_VERSION = "5.0.1";
   const OWNER_KEY_HASH = "e3f726e00c88c4046a789b74042a2aad40962dc294b94470bab97f8253f9454c";
   const KEY_SIGN_SALT = "WHR_SIGN_V3_STUDIO_991";
 
@@ -1248,7 +1375,7 @@ textarea { min-height: 74px; resize: vertical; }
     geminiTtsModel: "gemini-3.8-flash-tts",
     chunkSeconds: 20,
     latestVersion: APP_VERSION,
-    updateNote: "v4.0.0: Re-Recap mode, Groq ဖိုင်အရှည် chunk, Gemini Key rotation, Gemini Batch TTS, Voice Import + Sync, Subtitle Box အပြည့်အစုံ ချိန်ညှိနိုင်ပါပြီ။",
+    updateNote: "v5.0.1: Re-Recap mode, Groq ဖိုင်အရှည် chunk, Gemini Key rotation, Gemini Batch TTS, Voice Import + Sync, Subtitle Box အပြည့်အစုံ ချိန်ညှိနိုင်ပါပြီ။",
   };
 
   function defaultEditConfig() {
@@ -1290,7 +1417,9 @@ textarea { min-height: 74px; resize: vertical; }
         paddingY: 6,
         borderRadius: 8,
         align: "center",
-        lineHeight: 1.4,
+        lineHeight: 1.38,
+        maxLines: 2,
+        maxChars: 24,
         outlineEnabled: true,
         outlineColor: "#000000",
         outlineWidth: 2,
@@ -1515,8 +1644,14 @@ textarea { min-height: 74px; resize: vertical; }
     const cs = Math.max(0, Math.round((Number(sec) || 0) * 100));
     return `${Math.floor(cs / 360000)}:${String(Math.floor((cs % 360000) / 6000)).padStart(2, "0")}:${String(Math.floor((cs % 6000) / 100)).padStart(2, "0")}.${String(cs % 100).padStart(2, "0")}`;
   }
-  function buildSrt(segs) {
-    return (segs || []).map((s, i) => (s.narration || "").trim() ? `${i + 1}\n${fmtSrtTime(s.start)} --> ${fmtSrtTime(s.end)}\n${s.narration.trim()}\n` : "").filter(Boolean).join("\n");
+  function buildSrt(segs, subCfg) {
+    const mc = Number(subCfg?.maxChars || 24);
+    const ml = Number(subCfg?.maxLines || 2);
+    return (segs || []).map((s, i) => {
+      if (!(s.narration || "").trim()) return "";
+      const wrapped = wrapMyanmarLines(s.narration.trim(), mc, ml).join("\n");
+      return `${i + 1}\n${fmtSrtTime(s.start)} --> ${fmtSrtTime(s.end)}\n${wrapped}\n`;
+    }).filter(Boolean).join("\n");
   }
   function hexToAssColor(hex, alpha = 0) {
     const clean = String(hex || "#ffffff").replace("#", "");
@@ -1545,13 +1680,64 @@ textarea { min-height: 74px; resize: vertical; }
     const outlineW = useBox ? Math.max(1, Math.round((sub.paddingY || 6) * 0.5)) : (sub.outlineEnabled === false ? 0 : (sub.outlineWidth ?? 2));
     const sideMargin = sub.boxWidth === "fixed" ? Math.round((w * (1 - (sub.boxWidthPct || 86) / 100)) / 2) : 48;
     const header = `[Script Info]\nTitle: Wai Hla Recap\nScriptType: v4.00+\nPlayResX: ${w}\nPlayResY: ${h}\n\n[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\nStyle: Default,${sub.font || "Noto Sans Myanmar"},${fs},${primCol},${primCol},${outCol},${backCol},-1,0,0,0,100,100,0,0,${bs},${outlineW},0,${assAlign},${sideMargin},${sideMargin},${mv},1\n\n[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n`;
-    const body = (segs || []).map((s) => (s.narration || "").trim() ? `Dialogue: 0,${fmtAssTime(s.start)},${fmtAssTime(s.end)},Default,,0,0,0,,${s.narration.replace(/\r?\n/g, "\\N").trim()}` : "").filter(Boolean).join("\n");
+    const body = (segs || []).map((s) => (s.narration || "").trim() ? `Dialogue: 0,${fmtAssTime(s.start)},${fmtAssTime(s.end)},Default,,0,0,0,,${wrapMyanmarLines(s.narration, sub.maxChars || 24, sub.maxLines || 2).join("\\N")}` : "").filter(Boolean).join("\n");
     return header + body + "\n";
   }
   function downloadText(name, content, mime = "text/plain;charset=utf-8") {
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([content], { type: mime }));
     a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  }
+
+
+  // v5.0.1 Usage Stats (permanent across updates)
+  const STATS_KEY = "whr_stats_perm";
+  function getStats() {
+    return load(STATS_KEY, { voiceRuns: 0, logins: 0, charsGenerated: 0, deviceName: "My Device" });
+  }
+  function bumpStats(patch) {
+    const cur = getStats();
+    const next = {
+      ...cur,
+      voiceRuns: cur.voiceRuns + (patch.voiceRuns || 0),
+      logins: cur.logins + (patch.logins || 0),
+      charsGenerated: cur.charsGenerated + (patch.charsGenerated || 0),
+      deviceName: patch.deviceName !== undefined ? patch.deviceName : cur.deviceName,
+    };
+    save(STATS_KEY, next);
+    return next;
+  }
+
+  // Smart Myanmar-aware anti-crowding text wrapper
+  function wrapMyanmarLines(text, maxChars = 24, maxLines = 2) {
+    const clean = String(text || "").replace(/\s+/g, " ").trim();
+    if (!clean) return [];
+    const tokens = clean.split(" ");
+    const lines = [];
+    let cur = "";
+    for (const tok of tokens) {
+      if (!cur) {
+        if (tok.length > maxChars) {
+          for (let i = 0; i < tok.length; i += maxChars) lines.push(tok.slice(i, i + maxChars));
+          cur = "";
+        } else {
+          cur = tok;
+        }
+      } else if ((cur + " " + tok).length <= maxChars) {
+        cur += " " + tok;
+      } else {
+        lines.push(cur);
+        if (tok.length > maxChars) {
+          for (let i = 0; i < tok.length; i += maxChars) lines.push(tok.slice(i, i + maxChars));
+          cur = "";
+        } else {
+          cur = tok;
+        }
+      }
+      if (lines.length >= maxLines) break;
+    }
+    if (cur && lines.length < maxLines) lines.push(cur);
+    return lines.slice(0, maxLines);
   }
 
   window.WHRStore = {
@@ -1563,13 +1749,13 @@ textarea { min-height: 74px; resize: vertical; }
     getProjects, getProjectById, createProject, updateProject, deleteProject,
     getPresets, savePreset, deletePreset, getDefaultPresetId, setDefaultPresetId,
     getSeenVersion, setSeenVersion, getDismissedVersion, setDismissedVersion,
-    migrateLegacyStorage, fmtTime, fmtDate, daysRemaining, buildSrt, buildAss, downloadText, uid,
+    migrateLegacyStorage, getStats, bumpStats, wrapMyanmarLines, fmtTime, fmtDate, daysRemaining, buildSrt, buildAss, downloadText, uid,
   };
 })();
 
 </script>
 <script>
-// Wai Hla Recap v4.0.0 — Gemini + Groq API Client with Pool Rotation, Audio Chunking, Long-Form Summarizer, Re-Recap & Batch Gemini TTS
+// Wai Hla Recap v5.0.1 — Gemini + Groq API Client with Pool Rotation, Audio Chunking, Long-Form Summarizer, Re-Recap & Batch Gemini TTS
 (function () {
   function sleep(ms) {
     return new Promise((r) => setTimeout(r, ms));
@@ -2052,6 +2238,24 @@ Rules:
     return fetchWithRetry(`${base}${path}`, { ...options, credentials: "include" });
   }
 
+
+  async function generateSocialCaptions({ project, settings, onWait, signal }) {
+    const segText = (project.segments || []).map((s) => s.narration).filter(Boolean).join(" ").slice(0, 6000);
+    const src = segText || project.transcript || project.title || "Burmese Video Recap";
+    const prompt = `You are a Burmese social media copywriter. Based on this video script/summary, generate catchy Burmese captions & hashtags for TikTok, Facebook, and YouTube.
+Return ONLY valid JSON:
+{
+  "tiktok": { "title": "...", "caption": "...", "hashtags": "#tag1 #tag2 #tag3" },
+  "facebook": { "title": "...", "caption": "...", "hashtags": "#tag1 #tag2 #tag3" },
+  "youtube": { "title": "...", "description": "...", "hashtags": "#tag1 #tag2 #tag3" }
+}
+Content:
+${src}`;
+    const raw = await callGeminiGenerate([{ text: prompt }], settings, { json: true, temperature: 0.8, onWait, signal });
+    const cleaned = raw.trim().replace(/^```json\s*/i, "").replace(/^```\s*/i, "").replace(/```$/i, "").trim();
+    return JSON.parse(cleaned);
+  }
+
   window.WHRApi = {
     fetchWithRetry,
     callWithKeyPool,
@@ -2061,12 +2265,13 @@ Rules:
     synthesizeWithGeminiTts,
     synthesizeSegmentsBatch,
     vpsRequest,
+    generateSocialCaptions,
   };
 })();
 
 </script>
 <script>
-// Wai Hla Recap v4.0.0 — Clean Studio Preview, Full Crop/Canvas Ratios, Resizable Blur Boxes (1-3), Logo, Cover, Effects & Presets
+// Wai Hla Recap v5.0.1 — Clean Studio Preview, Full Crop/Canvas Ratios, Resizable Blur Boxes (1-3), Logo, Cover, Effects & Presets
 (function () {
   let getProject = () => null;
   let savePatch = () => {};
@@ -2307,7 +2512,9 @@ Rules:
       const segs = p?.segments || [];
       const activeSeg = segs.find((g) => curT >= Number(g.start) && curT <= Number(g.end)) || segs[0];
       const sample = (activeSeg && activeSeg.narration) || "ဒါက စာတန်း နမူနာ ဖြစ်ပါတယ်";
-      sub.textContent = sample.slice(0, 120);
+      const wrappedLines = window.WHRStore.wrapMyanmarLines(sample, s.maxChars || 24, s.maxLines || 2);
+      sub.textContent = wrappedLines.join("\n");
+      sub.style.whiteSpace = "pre-line";
       sub.style.top = `${clamp(s.y ?? 0.78, 0.05, 0.90) * 100}%`;
       sub.style.fontSize = `${s.fontSize || 15}px`;
       sub.style.fontFamily = `"${s.font || "Noto Sans Myanmar"}", sans-serif`;
@@ -2539,7 +2746,8 @@ Rules:
     if (!segs.length) return;
     const match = segs.find((g) => currentTimeSec >= Number(g.start) && currentTimeSec <= Number(g.end));
     if (match && match.narration) {
-      el.textContent = match.narration.slice(0, 120);
+      const sc = { ...window.WHRStore.defaultEditConfig().subtitle, ...(p?.editConfig?.subtitle || {}) };
+      el.textContent = window.WHRStore.wrapMyanmarLines(match.narration, sc.maxChars || 24, sc.maxLines || 2).join("\n");
     }
   }
 
@@ -2548,7 +2756,7 @@ Rules:
 
 </script>
 <script>
-// Wai Hla Recap v4.0.0 — Main Controller (95% Reference Video 2 Structure)
+// Wai Hla Recap v5.0.1 — Main Controller (95% Reference Video 2 Structure)
 (function () {
   const S = window.WHRStore;
   const API = window.WHRApi;
@@ -2564,14 +2772,41 @@ Rules:
   let waitingSW = null;
 
   const VOICES = [
-    { id: "Kore", name: "Kore", desc: "Gemini TTS · အမျိုးသမီး" },
-    { id: "Aoede", name: "Aoede", desc: "Gemini TTS · နွေးထွေး" },
-    { id: "Charon", name: "Charon", desc: "Gemini TTS · အမျိုးသား" },
-    { id: "Fenrir", name: "Fenrir", desc: "Gemini TTS · အားမာန်" },
-    { id: "Puck", name: "Puck", desc: "Gemini TTS · သွက်လက်" },
-    { id: "my-MM-NilarNeural", name: "Nilar", desc: "edge-tts (VPS only)" },
-    { id: "my-MM-ThihaNeural", name: "Thiha", desc: "edge-tts (VPS only)" },
+    // 14 Female Gemini TTS Voices
+    { id: "Kore", name: "Kore · ကိုရီ", gender: "female", cats: ["news", "recap"], col: "#6366f1", desc: "ကြည်လင်ပြတ်သား · သတင်း၊ ကြော်ငြာ" },
+    { id: "Zephyr", name: "Zephyr · ဇက်ဖာ", gender: "female", cats: ["recap"], col: "#06b6d4", desc: "လန်းဆန်းတက်ကြွ · Vlog၊ ကြော်ငြာ" },
+    { id: "Aoede", name: "Aoede · အေအီဒီ", gender: "female", cats: ["story", "recap"], col: "#10b981", desc: "နွေးထွေးပျော့ပျောင်း · ပုံပြင်၊ ဇာတ်လမ်း" },
+    { id: "Leda", name: "Leda · လီဒါ", gender: "female", cats: ["story"], col: "#ec4899", desc: "နုပျိုသွက်လက် · လူငယ်ဇာတ်လမ်း" },
+    { id: "Callirrhoe", name: "Callirrhoe · ကာလီရိုး", gender: "female", cats: ["story"], col: "#a855f7", desc: "သက်တောင့်သက်သာ · စကားပြော" },
+    { id: "Autonoe", name: "Autonoe · အော်တိုနိုး", gender: "female", cats: ["news"], col: "#f59e0b", desc: "တောက်ပရှင်းလင်း · ပညာပေး" },
+    { id: "Despina", name: "Despina · ဒက်စပီနာ", gender: "female", cats: ["story"], col: "#14b8a6", desc: "ချောမွေ့ညင်သာ · အချစ်ဇာတ်လမ်း" },
+    { id: "Erinome", name: "Erinome · အယ်ရီနိုမီ", gender: "female", cats: ["news"], col: "#3b82f6", desc: "ရှင်းလင်းတည်ငြိမ် · သတင်း" },
+    { id: "Laomedeia", name: "Laomedeia · လာအိုမီဒီယာ", gender: "female", cats: ["recap"], col: "#f97316", desc: "ရွှင်လန်းတက်ကြွ · Recap၊ Shorts" },
+    { id: "Achernar", name: "Achernar · အာချာနာ", gender: "female", cats: ["story"], col: "#8b5cf6", desc: "နူးညံ့သိမ်မွေ့ · ပုံပြင်" },
+    { id: "Gacrux", name: "Gacrux · ဂါခရပ်", gender: "female", cats: ["news", "story"], col: "#64748b", desc: "ရင့်ကျက်တည်ငြိမ် · မှတ်တမ်း" },
+    { id: "Pulcherrima", name: "Pulcherrima · ပူချာရီမာ", gender: "female", cats: ["recap"], col: "#e11d48", desc: "အားမာန်ပြည့် · တင်ဆက်မှု" },
+    { id: "Vindemiatrix", name: "Vindemiatrix · ဗင်ဒီမီယာ", gender: "female", cats: ["story"], col: "#0ea5e9", desc: "အေးချမ်းနွေးထွေး · ဇာတ်လမ်း" },
+    { id: "Sulafat", name: "Sulafat · ဆူလာဖတ်", gender: "female", cats: ["story", "recap"], col: "#d946ef", desc: "နွေးထွေးရင်းနှီး · Recap" },
+    // 16 Male Gemini TTS Voices
+    { id: "Charon", name: "Charon · ခါရွန်", gender: "male", cats: ["news", "story"], col: "#0284c7", desc: "တည်ငြိမ်အချက်အလက်ကျ · သတင်း" },
+    { id: "Puck", name: "Puck · ပတ်ခ်", gender: "male", cats: ["recap"], col: "#ea580c", desc: "သွက်လက်ပေါ့ပါး · Movie Recap" },
+    { id: "Fenrir", name: "Fenrir · ဖန်ရီယာ", gender: "male", cats: ["recap", "story"], col: "#dc2626", desc: "စိတ်လှုပ်ရှားဖွယ် · အက်ရှင် Recap" },
+    { id: "Orus", name: "Orus · အိုးရပ်စ်", gender: "male", cats: ["news", "story"], col: "#475569", desc: "ခိုင်မာလေးနက် · မှတ်တမ်း" },
+    { id: "Enceladus", name: "Enceladus · အန်စီလာဒပ်", gender: "male", cats: ["story"], col: "#0d9488", desc: "တိုးညှင်းလေးနက် · ဇာတ်လမ်း" },
+    { id: "Iapetus", name: "Iapetus · အိုင်ယာပီတပ်", gender: "male", cats: ["news"], col: "#2563eb", desc: "ရှင်းလင်းပြတ်သား · ရှင်းပြချက်" },
+    { id: "Umbriel", name: "Umbriel · အမ်ဘရီယယ်", gender: "male", cats: ["story"], col: "#4f46e5", desc: "ပေါ့ပါးသဘာဝကျ · စကားပြော" },
+    { id: "Algieba", name: "Algieba · အယ်ဂျီဘာ", gender: "male", cats: ["story", "recap"], col: "#7c3aed", desc: "ချောမွေ့နားဝင်ချို · ဇာတ်လမ်း" },
+    { id: "Algenib", name: "Algenib · အယ်ဂျီနစ်", gender: "male", cats: ["recap"], col: "#b91c1c", desc: "အသံဩဇာရှိ · Thriller Recap" },
+    { id: "Rasalgethi", name: "Rasalgethi · ရာဆယ်ဂီသီ", gender: "male", cats: ["news"], col: "#059669", desc: "ဗဟုသုတပြည့် · သတင်း/ပညာပေး" },
+    { id: "Achird", name: "Achird · အာချတ်", gender: "male", cats: ["recap"], col: "#0891b2", desc: "ရင်းနှီးဖော်ရွေ · Movie Recap" },
+    { id: "Zubenelgenubi", name: "Zubenel · ဇူဘီနယ်", gender: "male", cats: ["recap"], col: "#ca8a04", desc: "သာမန်စကားပြောဟန် · Vlog" },
+    { id: "Sadachbia", name: "Sadachbia · ဆာဒတ်ဘီယာ", gender: "male", cats: ["recap"], col: "#db2777", desc: "တက်ကြွလန်းဆန်း · Entertainment" },
+    { id: "Sadaltager", name: "Sadaltager · ဆာဒယ်တာဂါ", gender: "male", cats: ["news", "story"], col: "#15803d", desc: "တည်ငြိမ်ကျွမ်းကျင် · သုံးသပ်ချက်" },
+    { id: "Alnilam", name: "Alnilam · အယ်နီလမ်", gender: "male", cats: ["news"], col: "#1d4ed8", desc: "ခိုင်မာပြတ်သား · ကြေညာချက်" },
+    { id: "Schedar", name: "Schedar · ရှီဒါ", gender: "male", cats: ["story"], col: "#7e22ce", desc: "ညီညာတည်ငြိမ် · ဇာတ်လမ်းပြော" },
   ];
+  let voiceFilter = "all";
+  let voiceQuery = "";
 
   const BUILTIN_FONTS = [
     { id: "Noto Sans Myanmar", label: "မင်္ဂလာပါ", desc: "Noto Sans Myanmar · Clean" },
@@ -2723,7 +2958,25 @@ Rules:
     document.getElementById("viewLogin").classList.add("hidden");
     document.getElementById("viewWorkspace").classList.remove("hidden");
     document.getElementById("topbarControls").classList.remove("hidden");
-    document.getElementById("drOwnerBtn").classList.toggle("hidden", !isOwner());
+    const ow = isOwner();
+    const sess = S.getSession();
+    document.getElementById("drOwnerBtn").classList.toggle("hidden", !ow);
+    document.getElementById("drOwnerBadge").classList.toggle("hidden", !ow);
+    const pb = document.getElementById("topProfileBtn");
+    if (pb) {
+      pb.classList.toggle("is-owner", ow);
+      pb.textContent = ow ? "👑" : "U";
+      pb.title = ow ? "Owner Profile" : "User Profile";
+    }
+    document.getElementById("drLicDate").textContent = ow ? "တစ်သက်တာ (Owner)" : `${S.fmtDate(sess?.expiresAt || 0)} အထိ`;
+    document.getElementById("drLicKey").textContent = ow ? "WH-OWNE••••" : S.maskKey(sess?.key || "");
+    const drd = ow ? "∞" : String(S.daysRemaining(sess?.expiresAt || 0) ?? "∞");
+    document.getElementById("drLicDays").textContent = drd;
+    document.getElementById("drLicDaysLabel").textContent = ow ? "Owner" : "ရက်ကျန်";
+    document.getElementById("drJobsCount").textContent = String(S.getProjects().length);
+    document.getElementById("drKeySummary").textContent = `Gemini ${S.getGeminiKeys().length} · Groq ${S.getGroqKeys().length}`;
+    const thObj = S.THEMES.find((t) => t.id === S.getTheme());
+    document.getElementById("drThemeName").textContent = thObj ? thObj.name : S.getTheme();
     document.getElementById("drawerVerLabel").textContent = S.APP_VERSION;
     const tvb = document.getElementById("topVerBadge"); if (tvb) tvb.textContent = "v" + S.APP_VERSION;
     updateKeyBadge();
@@ -2773,7 +3026,9 @@ Rules:
           <span class="badge ${p.segments?.length ? "ok" : ""}">${p.segments?.length ? "ပြီးပါပြီ" : "အဆင်သင့်"}</span>
         </div>
         <div style="display:flex; gap:6px; flex-wrap:wrap;">
-          <button class="btn btn-primary btn-sm" style="flex:1;" data-jopen="${p.id}">▶ ဖွင့်မယ်</button>
+          <button class="btn btn-primary btn-sm" style="flex:1;" data-jopen="${p.id}">▶ ဖွင့်</button>
+          <button class="btn btn-secondary btn-sm" data-jcap="${p.id}">📝 Caption</button>
+          <button class="btn btn-secondary btn-sm" data-jthm="${p.id}">🖼️ Thumb</button>
           <button class="btn btn-secondary btn-sm" data-jsrt="${p.id}">.SRT</button>
           <button class="btn btn-danger btn-sm" data-jdel="${p.id}">🗑️</button>
         </div>
@@ -2790,8 +3045,10 @@ Rules:
     box.querySelectorAll("[data-jsrt]").forEach((b) => b.onclick = () => {
       const pr = S.getProjectById(b.dataset.jsrt);
       if (!pr?.segments?.length) return toast("Subtitle မရှိသေးပါ။", true);
-      S.downloadText(`${pr.title.replace(/\s+/g, "_")}.srt`, S.buildSrt(pr.segments));
+      S.downloadText(`${pr.title.replace(/\s+/g, "_")}.srt`, S.buildSrt(pr.segments, pr.editConfig?.subtitle));
     });
+    box.querySelectorAll("[data-jcap]").forEach((b) => b.onclick = () => openCaptionModal(b.dataset.jcap));
+    box.querySelectorAll("[data-jthm]").forEach((b) => b.onclick = () => openThumbnailModal(b.dataset.jthm));
     box.querySelectorAll("[data-jdel]").forEach((b) => b.onclick = () => {
       S.deleteProject(b.dataset.jdel);
       if (activeProjectId === b.dataset.jdel) activeProjectId = S.getProjects()[0]?.id || null;
@@ -2882,7 +3139,7 @@ Rules:
       });
       timings.script = Number(((Date.now() - t1) / 1000).toFixed(1));
       timings.total = Number(((timings.transcribe || 0) + (timings.script || 0) + (timings.voice || 0) + (timings.render || 0)).toFixed(1));
-      savePatch({ segments, transcript, stepTimings: timings });
+      savePatch({ segments, transcript, stepTimings: timings }); S.bumpStats({ charsGenerated: segments.reduce((a, x) => a + (x.narration || "").length, 0) });
       setProgress("ပြီးဆုံး", `ဇာတ်ညွှန်း ${segments.length} ပိုဒ် ထုတ်ပြီးပါပြီ။`, 2, 2, 100, elapsed(), 0);
       renderScriptPanel(); renderJobsList(); ED.renderPreview();
       toast(`ဇာတ်ညွှန်း ${segments.length} ပိုဒ် အဆင်သင့်ဖြစ်ပါပြီ။`);
@@ -2907,14 +3164,41 @@ Rules:
     document.getElementById("origVolVal").textContent = `${Math.round((p.origVolume ?? 0.15) * 100)}%`;
     document.getElementById("voiceSelectedLabel").textContent = `${p.ttsVoice || "Kore"} · ${Number(p.ttsSpeed ?? 1).toFixed(1)}x`;
 
+    const filtered = VOICES.filter((v) => {
+      if (voiceFilter === "female" && v.gender !== "female") return false;
+      if (voiceFilter === "male" && v.gender !== "male") return false;
+      if (["news", "story", "recap"].includes(voiceFilter) && !v.cats.includes(voiceFilter)) return false;
+      if (voiceQuery && !(v.name.toLowerCase().includes(voiceQuery) || v.desc.toLowerCase().includes(voiceQuery))) return false;
+      return true;
+    });
     const grid = document.getElementById("voiceGrid");
-    grid.innerHTML = VOICES.map((v) => `
-      <div class="voice-card ${p.ttsVoice === v.id ? "active" : ""}" data-vid="${v.id}">
-        <strong>${v.name}</strong><span>${v.desc}</span>
+    grid.innerHTML = filtered.map((v) => `
+      <div class="voice-lib-item ${p.ttsVoice === v.id ? "active" : ""}" data-vid="${v.id}">
+        <div class="v-avatar" style="background:${v.col};">${v.id.slice(0, 2).toUpperCase()}</div>
+        <div class="v-meta">
+          <strong>${v.name} <span class="badge" style="font-size:9.5px;">${v.gender === "female" ? "အမျိုးသမီး" : "အမျိုးသား"}</span></strong>
+          <small>${v.desc}</small>
+        </div>
+        <button class="btn btn-secondary btn-sm" data-vplay="${v.id}">▶ စမ်းရန်</button>
       </div>
-    `).join("");
-    grid.querySelectorAll("[data-vid]").forEach((el) => el.onclick = () => {
+    `).join("") || '<p class="help">ရှာတဲ့ အသံမတွေ့ပါ။</p>';
+    grid.querySelectorAll("[data-vid]").forEach((el) => el.onclick = (e) => {
+      if (e.target.closest("[data-vplay]")) return;
       savePatch({ ttsVoice: el.dataset.vid }); renderVoicePanel();
+    });
+    grid.querySelectorAll("[data-vplay]").forEach((btn) => btn.onclick = async (e) => {
+      e.stopPropagation();
+      const vidId = btn.dataset.vplay;
+      savePatch({ ttsVoice: vidId });
+      const st = runtimeSettings();
+      if (!st.geminiApiKeys?.length) return toast("Settings ထဲမှာ ကိုယ်ပိုင် Gemini API Key ထည့်ပါ။", true);
+      btn.textContent = "⏳";
+      try {
+        const blob = await API.synthesizeWithGeminiTts({ text: document.getElementById("voicePreviewInput").value.trim() || "မင်္ဂလာပါ", voice: vidId, settings: st });
+        S.bumpStats({ voiceRuns: 1 });
+        const au = document.getElementById("voicePreviewAudio"); au.src = URL.createObjectURL(blob); au.classList.remove("hidden"); au.play().catch(() => {});
+      } catch (err) { toast(err.message, true); }
+      btn.textContent = "▶ စမ်းရန်";
     });
   }
 
@@ -2943,6 +3227,10 @@ Rules:
     document.getElementById("subOutColorInput").value = sub.outlineColor || "#000000";
     document.getElementById("subOutWSlider").value = String(sub.outlineWidth ?? 2);
     document.getElementById("subOutWVal").textContent = String(sub.outlineWidth ?? 2);
+    document.getElementById("subMaxCharsSlider").value = String(sub.maxChars ?? 24);
+    document.getElementById("subMaxCharsVal").textContent = String(sub.maxChars ?? 24);
+    document.querySelectorAll("[data-subml]").forEach((b) => b.classList.toggle("active", Number(b.dataset.subml) === Number(sub.maxLines ?? 2)));
+    document.querySelectorAll("[data-scol]").forEach((b) => b.classList.toggle("active", b.dataset.scol.toLowerCase() === (sub.color || "#ffffff").toLowerCase()));
     document.querySelectorAll("[data-subpos]").forEach((b) => b.classList.toggle("active", Math.abs(Number(b.dataset.subpos) - (sub.y ?? 0.78)) < 0.12));
     document.querySelectorAll("[data-substyle]").forEach((b) => b.classList.toggle("active", b.dataset.substyle === (sub.style || "box")));
     document.querySelectorAll("[data-subalign]").forEach((b) => b.classList.toggle("active", b.dataset.subalign === (sub.align || "center")));
@@ -3158,6 +3446,162 @@ Rules:
     });
   }
 
+
+  // DISTINCT OWNER vs REGULAR USER PROFILE MODAL (matching 58766.jpg & 58767.jpg!)
+  function openProfileModal() {
+    const ow = isOwner();
+    const sess = S.getSession();
+    const stats = S.getStats();
+    const cfg = S.getOwnerConfig();
+    openModal(ow ? "Wai Hla Recap · Owner" : "အသုံးပြုသူ Profile", (body) => {
+      if (ow) {
+        body.innerHTML = `
+          <div class="card" style="border-color:rgba(251,191,36,0.5);">
+            <div class="card-head">
+              <strong>👑 Owner Account</strong>
+              <span class="owner-badge">Owner</span>
+            </div>
+            <div class="field"><label>Device နာမည်</label><input class="input" id="profDevName" value="${stats.deviceName || "My Device"}" /></div>
+            <div class="api-key-row"><span>Login Key</span><code>WH-OWNE•••• (Owner)</code></div>
+            <div class="api-key-row"><span>သက်တမ်း</span><strong style="color:#34d399;">တစ်သက်တာ (Owner)</strong></div>
+            <div class="api-key-row"><span>🎬 Video ထုတ်ကြိမ်</span><strong>${S.getProjects().length}</strong></div>
+          </div>
+          <button class="btn owner-grad-btn btn-block" id="profOpenOwnerBtn">🔑 Owner Panel (Key ထုတ်ရန် & စီမံခန့်ခွဲရန်)</button>
+          ${cfg.telegramUrl ? `<a class="btn tg-grad-btn btn-block" href="${cfg.telegramUrl}" target="_blank" rel="noopener">✈️ Telegram Support</a>` : ""}
+          <div class="grid-2">
+            <button class="btn btn-danger btn-sm" id="profLogoutBtn">အကောင့်မှ ထွက်မည်</button>
+            <button class="btn btn-secondary btn-sm" id="profCloseBtn">ပိတ်မည်</button>
+          </div>
+        `;
+        body.querySelector("#profDevName").onchange = (e) => S.bumpStats({ deviceName: e.target.value.trim() || "My Device" });
+        body.querySelector("#profOpenOwnerBtn").onclick = () => openOwnerModal("keys");
+        body.querySelector("#profLogoutBtn").onclick = () => { S.saveSession(null); closeModal(); location.reload(); };
+        body.querySelector("#profCloseBtn").onclick = closeModal;
+      } else {
+        body.innerHTML = `
+          <div class="stat-grid">
+            <div class="stat-tile">
+              <span>🎬 Video ထုတ်ကြိမ်</span>
+              <strong>${S.getProjects().length}</strong>
+            </div>
+            <div class="stat-tile">
+              <span>🔑 အကောင့်သက်တမ်း</span>
+              <strong style="font-size:14.5px; display:block; margin-top:4px;">${sess?.expiresAt ? S.fmtDate(sess.expiresAt) : "တစ်သက်တာ"}</strong>
+              ${sess?.expiresAt ? `<small style="color:var(--accent-2); font-size:11px;">ကျန် ${S.daysRemaining(sess.expiresAt)} ရက်</small>` : ""}
+            </div>
+          </div>
+          <p class="help" style="text-align:center;">Login Key ရယူရန်၊ သက်တမ်းတိုးရန်နှင့် အကူအညီလိုအပ်ပါက အောက်ပါခလုတ်မှ ဆက်သွယ်နိုင်ပါသည်။</p>
+          <button class="btn btn-secondary btn-block" id="profGuideBtn">📖 အသုံးပြုနည်း</button>
+          ${cfg.telegramUrl ? `<a class="btn tg-grad-btn btn-block" href="${cfg.telegramUrl}" target="_blank" rel="noopener">✈️ Admin ကို ဆက်သွယ်ရန်</a>` : `<button class="btn tg-grad-btn btn-block" id="profAdminPh">✈️ Admin ကို ဆက်သွယ်ရန်</button>`}
+        `;
+        body.querySelector("#profGuideBtn").onclick = () => toast("Media → Video ထည့် → Start နှိပ် → Voice/စာတန်း ချိန်ပြီး သုံးနိုင်ပါတယ်။");
+        const ph = body.querySelector("#profAdminPh"); if (ph) ph.onclick = () => toast("Owner မှ Support link ထည့်ပေးရန် ကျန်ရှိနေပါတယ်။");
+      }
+    });
+  }
+
+  // SOCIAL CAPTION GENERATOR MODAL (TikTok / Facebook / YouTube — matching 58772.mp4!)
+  function openCaptionModal(jobId) {
+    const pr = S.getProjectById(jobId); if (!pr) return;
+    let tab = "tiktok";
+    let caps = pr.captions || null;
+    openModal(`Caption · ${pr.title}`, (body) => {
+      const render = () => {
+        const cur = caps ? (caps[tab] || {}) : {};
+        body.innerHTML = `
+          <div class="grid-3">
+            <button class="btn btn-sm ${tab === "tiktok" ? "btn-primary" : "btn-secondary"}" data-ct="tiktok">TikTok</button>
+            <button class="btn btn-sm ${tab === "facebook" ? "btn-primary" : "btn-secondary"}" data-ct="facebook">Facebook</button>
+            <button class="btn btn-sm ${tab === "youtube" ? "btn-primary" : "btn-secondary"}" data-ct="youtube">YouTube</button>
+          </div>
+          ${caps ? `
+            <div class="cap-box"><div class="card-head"><strong>ခေါင်းစဉ်</strong><button class="btn btn-soft btn-sm" data-cpy="t">📋 Copy</button></div><div>${cur.title || ""}</div></div>
+            <div class="cap-box"><div class="card-head"><strong>${tab === "youtube" ? "Description" : "Caption"}</strong><button class="btn btn-soft btn-sm" data-cpy="c">📋 Copy</button></div><div>${cur.caption || cur.description || ""}</div></div>
+            <div class="cap-box"><div class="card-head"><strong>Hashtag</strong><button class="btn btn-soft btn-sm" data-cpy="h">📋 Copy</button></div><div>${cur.hashtags || ""}</div></div>
+          ` : `<p class="help">Gemini Key နဲ့ TikTok / Facebook / YouTube Caption ၃ မျိုးလုံးကို တစ်ခါတည်း ရေးထုတ်နိုင်ပါတယ်။</p>`}
+          <button class="btn btn-primary btn-block" id="genCapBtn">🤖 ${caps ? "ပြန်ရေးမယ်" : "Caption ရေးထုတ်မယ်"}</button>
+        `;
+        body.querySelectorAll("[data-ct]").forEach((b) => b.onclick = () => { tab = b.dataset.ct; render(); });
+        body.querySelectorAll("[data-cpy]").forEach((b) => b.onclick = () => {
+          const txt = b.dataset.cpy === "t" ? cur.title : b.dataset.cpy === "c" ? (cur.caption || cur.description) : cur.hashtags;
+          navigator.clipboard?.writeText(txt || "").catch(() => {}); toast("Copy ကူးပြီးပါပြီ။");
+        });
+        body.querySelector("#genCapBtn").onclick = async (e) => {
+          const st = runtimeSettings();
+          if (!st.geminiApiKeys?.length) return toast("Gemini API Key အရင်ထည့်ပါ။", true);
+          e.target.textContent = "⏳ ရေးနေပါတယ်...";
+          try {
+            caps = await API.generateSocialCaptions({ project: pr, settings: st });
+            S.updateProject(pr.id, { captions: caps });
+            render(); toast("Caption ၃ မျိုးလုံး ထုတ်ပြီးပါပြီ။");
+          } catch (err) { toast(err.message, true); render(); }
+        };
+      };
+      render();
+    });
+  }
+
+  // THUMBNAIL MAKER MODAL (TikTok 9:16 + YouTube 16:9 JPG Canvas Export — matching 58772.mp4!)
+  function openThumbnailModal(jobId) {
+    const pr = S.getProjectById(jobId); if (!pr) return;
+    openModal(`Thumbnail · ${pr.title}`, (body) => {
+      body.innerHTML = `
+        <canvas id="thCanvas" width="1280" height="720" style="width:100%; border-radius:12px; border:1px solid var(--border);"></canvas>
+        <div class="field"><label>ခေါင်းစဉ်</label><input class="input" id="thTitle" value="${(pr.title || "").slice(0, 32)}" /></div>
+        <div class="field"><label>ဒုတိယ စာကြောင်း (ရွေးချယ်)</label><input class="input" id="thSub" placeholder="ဥပမာ - အံ့သြဖွယ် ဖြစ်ရပ်မှန်" /></div>
+        <div class="grid-2">
+          <div class="field"><label>Font</label>
+            <select id="thFont">
+              <option value="KoZ 033 Uni Black">KoZ 033 Uni Black</option>
+              <option value="Akkhayar Brush">Akkhayar Brush</option>
+              <option value="AJ 02">AJ 02</option>
+              <option value="Noto Sans Myanmar">Noto Sans Myanmar</option>
+              <option value="Myanmar Ponenyet">Myanmar Ponenyet</option>
+            </select>
+          </div>
+          <div class="field"><label>စာအရောင်</label><input class="input" type="color" id="thColor" value="#fde047" /></div>
+        </div>
+        <div class="grid-2">
+          <button class="btn btn-secondary btn-sm" id="thDl916">⬇️ TikTok 9:16 JPG</button>
+          <button class="btn btn-primary btn-sm" id="thDl169">⬇️ YouTube 16:9 JPG</button>
+        </div>
+      `;
+      const draw = (w, h, target) => {
+        target.width = w; target.height = h;
+        const ctx = target.getContext("2d");
+        const grad = ctx.createLinearGradient(0, 0, w, h);
+        grad.addColorStop(0, "#0b1736"); grad.addColorStop(0.55, "#1e3a8a"); grad.addColorStop(1, "#090d16");
+        ctx.fillStyle = grad; ctx.fillRect(0, 0, w, h);
+        const fnt = body.querySelector("#thFont").value;
+        ctx.fillStyle = body.querySelector("#thColor").value;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.shadowColor = "rgba(0,0,0,0.85)"; ctx.shadowBlur = 18;
+        ctx.font = `700 ${Math.round(w * 0.08)}px "${fnt}", sans-serif`;
+        ctx.fillText(body.querySelector("#thTitle").value || pr.title, w / 2, h * 0.45, w * 0.88);
+        const sub = body.querySelector("#thSub").value.trim();
+        if (sub) {
+          ctx.fillStyle = "#ffffff";
+          ctx.font = `600 ${Math.round(w * 0.042)}px "${fnt}", sans-serif`;
+          ctx.fillText(sub, w / 2, h * 0.62, w * 0.86);
+        }
+      };
+      const cv = body.querySelector("#thCanvas");
+      const redraw = () => draw(1280, 720, cv);
+      ["thTitle", "thSub", "thFont", "thColor"].forEach((id) => body.querySelector("#" + id).oninput = redraw);
+      redraw();
+      const dl = (w, h, tag) => {
+        const tmp = document.createElement("canvas"); draw(w, h, tmp);
+        const a = document.createElement("a");
+        a.href = tmp.toDataURL("image/jpeg", 0.92);
+        a.download = `${(pr.title || "thumb").replace(/\s+/g, "_")}_${tag}.jpg`;
+        document.body.appendChild(a); a.click(); a.remove();
+      };
+      body.querySelector("#thDl169").onclick = () => dl(1280, 720, "16x9");
+      body.querySelector("#thDl916").onclick = () => dl(1080, 1920, "9x16");
+    });
+  }
+
   function bindAll() {
     document.getElementById("loginSubmitBtn").onclick = async () => {
       const val = document.getElementById("loginKeyInput").value.trim();
@@ -3165,7 +3609,7 @@ Rules:
       err.classList.add("hidden");
       const res = await S.verifyLoginKey(val);
       if (!res.ok) { err.textContent = res.error; err.classList.remove("hidden"); return; }
-      S.saveSession(res); S.setSeenVersion(S.APP_VERSION); enterWorkspace();
+      S.saveSession(res); S.bumpStats({ logins: 1 }); S.setSeenVersion(S.APP_VERSION); enterWorkspace();
     };
 
     document.getElementById("topKeysBtn").onclick = openSettingsModal;
@@ -3174,6 +3618,12 @@ Rules:
     document.getElementById("closeDrawerBtn").onclick = () => document.getElementById("drawerBackdrop").classList.remove("open");
     document.getElementById("drawerBackdrop").onclick = (e) => { if (e.target.id === "drawerBackdrop") e.target.classList.remove("open"); };
     document.getElementById("drStudioBtn").onclick = () => { document.getElementById("drawerBackdrop").classList.remove("open"); switchTab("studio"); };
+    document.getElementById("topProfileBtn").onclick = openProfileModal;
+    document.getElementById("drProfileBtn").onclick = () => { document.getElementById("drawerBackdrop").classList.remove("open"); openProfileModal(); };
+    document.getElementById("drJobsBtn").onclick = () => { document.getElementById("drawerBackdrop").classList.remove("open"); switchTab("media"); };
+    document.getElementById("drNewsBtn").onclick = () => { document.getElementById("drawerBackdrop").classList.remove("open"); openModal("သတင်း / Announcements", (b) => { b.innerHTML = `<div class="card"><strong>Wai Hla Recap v5.0.1</strong><p class="help">${S.getOwnerConfig().updateNote}</p></div>`; }); };
+    document.getElementById("drWhatsNewBtn").onclick = () => { document.getElementById("drawerBackdrop").classList.remove("open"); openModal("ဘာအသစ်ပါလဲ · v5.0.1", (b) => { b.innerHTML = `<ul class="help" style="padding-left:18px; line-height:1.8;"><li>Owner နဲ့ User Profile ကွဲပြားစွာ ပြသ</li><li>Gemini TTS အသံမော်ဒယ် 30 မျိုး (ရှာဖွေ/Filter/စမ်းရန်)</li><li>Subtitle မပြွတ်သိပ်စေရန် Max Lines & Max Chars + Color Swatches</li><li>Job တိုင်းမှာ TikTok/FB/YT Caption Generator</li><li>Job တိုင်းမှာ 9:16 & 16:9 Thumbnail JPG Maker</li><li>Rich Side Drawer (License ကျန်ရက် ကြီးကြီးပြ)</li></ul>`; }); };
+    document.getElementById("drThemeBtn").onclick = () => { document.getElementById("drawerBackdrop").classList.remove("open"); openSettingsModal(); };
     document.getElementById("drSettingsBtn").onclick = () => { document.getElementById("drawerBackdrop").classList.remove("open"); openSettingsModal(); };
     document.getElementById("drOwnerBtn").onclick = () => { document.getElementById("drawerBackdrop").classList.remove("open"); openOwnerModal("keys"); };
     document.getElementById("drSupportBtn").onclick = () => { document.getElementById("drawerBackdrop").classList.remove("open"); openSettingsModal(); };
@@ -3395,6 +3845,26 @@ Rules:
     document.getElementById("setStyleSelect").onchange = (e) => savePatch({ style: e.target.value });
     document.getElementById("setMinutesSelect").onchange = (e) => savePatch({ targetMinutes: Number(e.target.value) });
     document.getElementById("setCustomStyleInput").oninput = (e) => savePatch({ customStyle: e.target.value });
+    document.getElementById("voiceSearchInput").oninput = (e) => { voiceQuery = e.target.value.trim().toLowerCase(); renderVoicePanel(); };
+    document.querySelectorAll("#voiceFilterStrip .vchip").forEach((b) => b.onclick = () => {
+      voiceFilter = b.dataset.vf;
+      document.querySelectorAll("#voiceFilterStrip .vchip").forEach((c) => c.classList.toggle("active", c === b));
+      renderVoicePanel();
+    });
+    document.querySelectorAll("[data-scol]").forEach((b) => b.onclick = () => {
+      updSub((s) => { s.color = b.dataset.scol; });
+      document.getElementById("subColorInput").value = b.dataset.scol;
+      renderSubtitlePanel();
+    });
+    document.querySelectorAll("[data-subml]").forEach((b) => b.onclick = () => {
+      updSub((s) => { s.maxLines = Number(b.dataset.subml); });
+      renderSubtitlePanel();
+    });
+    document.getElementById("subMaxCharsSlider").oninput = (e) => {
+      const v = Number(e.target.value);
+      document.getElementById("subMaxCharsVal").textContent = String(v);
+      updSub((s) => { s.maxChars = v; });
+    };
     document.querySelectorAll("[data-flow]").forEach((b) => b.onclick = () => { savePatch({ reviewScript: b.dataset.flow === "review" }); renderSettingsPanel(); });
     document.querySelectorAll("[data-pause]").forEach((b) => b.onclick = () => { savePatch({ pauseMode: b.dataset.pause }); renderSettingsPanel(); });
   }
