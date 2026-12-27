@@ -1,45 +1,34 @@
-const APP_VERSION = "4.0.0";
+const APP_VERSION = "4.0.0-flat";
 const CACHE_NAME = "wai-hla-recap-v" + APP_VERSION;
 const APP_ASSETS = [
   "./",
   "./index.html",
   "./manifest.json",
-  "./css/app.css",
-  "./js/store.js",
-  "./js/api.js",
-  "./js/editor.js",
-  "./js/app.js",
-  "./icons/icon-192.png",
-  "./icons/icon-512.png",
-  "./fonts/01.ttf",
-  "./fonts/02.ttf",
-  "./fonts/03.ttf",
-  "./fonts/04.ttf",
-  "./fonts/06.ttf",
-  "./fonts/08.ttf",
-  "./fonts/13.ttf"
+  "./icon-192.png",
+  "./icon-512.png",
+  "./01.ttf",
+  "./02.ttf",
+  "./03.ttf",
+  "./04.ttf",
+  "./06.ttf",
+  "./08.ttf",
+  "./13.ttf"
 ];
 
 self.addEventListener("install", (event) => {
   self.skipWaiting();
-  event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_ASSETS))
-  );
+  event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_ASSETS)));
 });
 
 self.addEventListener("activate", (event) => {
   event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
-    )
+    caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))
   );
   self.clients.claim();
 });
 
 self.addEventListener("message", (event) => {
-  if (event.data && event.data.type === "SKIP_WAITING") {
-    self.skipWaiting();
-  }
+  if (event.data && event.data.type === "SKIP_WAITING") self.skipWaiting();
 });
 
 self.addEventListener("fetch", (event) => {

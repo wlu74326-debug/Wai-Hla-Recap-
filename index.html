@@ -9,12 +9,704 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>Wai Hla Recap</title>
   <link rel="manifest" href="./manifest.json" />
-  <link rel="icon" type="image/png" href="./icons/icon-192.png" />
-  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="icon" type="image/png" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;600;700&family=Padauk:wght@400;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./css/app.css" />
+  <style>
+/* Bundled Myanmar Fonts (v3.1.0) */
+@font-face {
+  font-family: "Akkhayar Brush";
+  src: url("./01.ttf") format("truetype");
+  font-display: swap;
+}
+@font-face {
+  font-family: "AJ 02";
+  src: url("./02.ttf") format("truetype");
+  font-display: swap;
+}
+@font-face {
+  font-family: "KoZ 033 Uni Black";
+  src: url("./03.ttf") format("truetype");
+  font-display: swap;
+}
+@font-face {
+  font-family: "KoZ 033 Uni";
+  src: url("./04.ttf") format("truetype");
+  font-display: swap;
+}
+@font-face {
+  font-family: "KoZ 033 Uni Extra Light";
+  src: url("./06.ttf") format("truetype");
+  font-display: swap;
+}
+@font-face {
+  font-family: "KoZ 033 Uni Medium";
+  src: url("./08.ttf") format("truetype");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Myanmar Ponenyet";
+  src: url("./13.ttf") format("truetype");
+  font-display: swap;
+}
+
+/* Wai Hla Recap v4.0.0 — Clean Studio Layout + 10 Selectable Themes (Default: Sapphire Blue) */
+:root,
+[data-theme="sapphire"] {
+  --bg: #050b18;
+  --surface: #0b162e;
+  --surface-2: #112143;
+  --surface-3: #182e5c;
+  --input: #070f21;
+  --border: rgba(96, 165, 250, 0.2);
+  --border-strong: rgba(96, 165, 250, 0.45);
+  --text: #eff6ff;
+  --muted: #8eaad6;
+  --accent: #3b82f6;
+  --accent-2: #38bdf8;
+  --accent-grad: linear-gradient(135deg, #2563eb 0%, #38bdf8 100%);
+  --accent-soft: rgba(59, 130, 246, 0.18);
+  --glow: rgba(37, 99, 235, 0.35);
+}
+
+[data-theme="aqua"] {
+  --bg: #041219; --surface: #08202c; --surface-2: #0d2e3f; --surface-3: #134158; --input: #05161f;
+  --border: rgba(34, 211, 238, 0.2); --border-strong: rgba(34, 211, 238, 0.45);
+  --text: #ecfeff; --muted: #87c0cc; --accent: #06b6d4; --accent-2: #22d3ee;
+  --accent-grad: linear-gradient(135deg, #0891b2 0%, #22d3ee 100%);
+  --accent-soft: rgba(6, 182, 212, 0.18); --glow: rgba(6, 182, 212, 0.35);
+}
+
+[data-theme="violet"] {
+  --bg: #0b0714; --surface: #140f24; --surface-2: #1e1635; --surface-3: #2a1f4a; --input: #0e0a1a;
+  --border: rgba(167, 139, 250, 0.2); --border-strong: rgba(167, 139, 250, 0.45);
+  --text: #f5f3ff; --muted: #a79bc4; --accent: #7c3aed; --accent-2: #a78bfa;
+  --accent-grad: linear-gradient(135deg, #7c3aed 0%, #a855f7 100%);
+  --accent-soft: rgba(124, 58, 237, 0.2); --glow: rgba(124, 58, 237, 0.38);
+}
+
+[data-theme="gold"] {
+  --bg: #110e09; --surface: #1b160e; --surface-2: #282013; --surface-3: #372c1a; --input: #14100a;
+  --border: rgba(245, 158, 11, 0.22); --border-strong: rgba(245, 158, 11, 0.48);
+  --text: #fffbeb; --muted: #c2b28a; --accent: #d97706; --accent-2: #fbbf24;
+  --accent-grad: linear-gradient(135deg, #d97706 0%, #fbbf24 100%);
+  --accent-soft: rgba(245, 158, 11, 0.18); --glow: rgba(217, 119, 6, 0.35);
+}
+
+[data-theme="platinum"] {
+  --bg: #0c0e11; --surface: #15191e; --surface-2: #1f252c; --surface-3: #2b333d; --input: #0f1216;
+  --border: rgba(203, 213, 225, 0.18); --border-strong: rgba(203, 213, 225, 0.42);
+  --text: #f8fafc; --muted: #94a3b8; --accent: #64748b; --accent-2: #cbd5e1;
+  --accent-grad: linear-gradient(135deg, #475569 0%, #94a3b8 100%);
+  --accent-soft: rgba(148, 163, 184, 0.18); --glow: rgba(148, 163, 184, 0.28);
+}
+
+[data-theme="crimson"] {
+  --bg: #13070b; --surface: #200d13; --surface-2: #2e121b; --surface-3: #401926; --input: #17090e;
+  --border: rgba(251, 113, 133, 0.22); --border-strong: rgba(251, 113, 133, 0.45);
+  --text: #fff1f2; --muted: #c997a3; --accent: #e11d48; --accent-2: #fb7185;
+  --accent-grad: linear-gradient(135deg, #be123c 0%, #fb7185 100%);
+  --accent-soft: rgba(225, 29, 72, 0.2); --glow: rgba(225, 29, 72, 0.35);
+}
+
+[data-theme="ember"] {
+  --bg: #140b07; --surface: #21120c; --surface-2: #301a11; --surface-3: #422417; --input: #180d08;
+  --border: rgba(251, 146, 60, 0.22); --border-strong: rgba(251, 146, 60, 0.46);
+  --text: #fff7ed; --muted: #c9a28d; --accent: #ea580c; --accent-2: #fb923c;
+  --accent-grad: linear-gradient(135deg, #ea580c 0%, #fb923c 100%);
+  --accent-soft: rgba(234, 88, 12, 0.2); --glow: rgba(234, 88, 12, 0.35);
+}
+
+[data-theme="rose"] {
+  --bg: #130812; --surface: #200f1e; --surface-2: #2f162c; --surface-3: #421f3d; --input: #170a15;
+  --border: rgba(244, 114, 182, 0.22); --border-strong: rgba(244, 114, 182, 0.46);
+  --text: #fdf2f8; --muted: #c79ab3; --accent: #db2777; --accent-2: #f472b6;
+  --accent-grad: linear-gradient(135deg, #db2777 0%, #f472b6 100%);
+  --accent-soft: rgba(219, 39, 119, 0.2); --glow: rgba(219, 39, 119, 0.35);
+}
+
+[data-theme="emerald"] {
+  --bg: #05130f; --surface: #0a2019; --surface-2: #103026; --surface-3: #174234; --input: #071712;
+  --border: rgba(52, 211, 153, 0.22); --border-strong: rgba(52, 211, 153, 0.45);
+  --text: #ecfdf5; --muted: #8bc2ad; --accent: #10b981; --accent-2: #34d399;
+  --accent-grad: linear-gradient(135deg, #059669 0%, #34d399 100%);
+  --accent-soft: rgba(16, 185, 129, 0.18); --glow: rgba(16, 185, 129, 0.35);
+}
+
+[data-theme="sunset"] {
+  --bg: #150911; --surface: #230f1c; --surface-2: #341629; --surface-3: #461e37; --input: #1a0b15;
+  --border: rgba(251, 113, 133, 0.24); --border-strong: rgba(253, 186, 116, 0.48);
+  --text: #fff7ed; --muted: #cc9fb1; --accent: #f43f5e; --accent-2: #fb923c;
+  --accent-grad: linear-gradient(135deg, #f43f5e 0%, #fb923c 100%);
+  --accent-soft: rgba(244, 63, 94, 0.2); --glow: rgba(244, 63, 94, 0.35);
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Noto Sans Myanmar", system-ui, -apple-system, sans-serif;
+  font-size: 14px;
+  line-height: 1.48;
+  min-height: 100dvh;
+  overflow-x: hidden;
+}
+
+button, input, select, textarea { font-family: inherit; font-size: 14px; color: var(--text); }
+
+.app-shell {
+  width: 100%;
+  max-width: 460px;
+  min-height: 100dvh;
+  margin: 0 auto;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+/* Topbar (compact like reference video) */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.topbar-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.logo-mark {
+  width: 30px; height: 30px; border-radius: 9px;
+  background: var(--accent-grad); display: grid; place-items: center; flex-shrink: 0;
+  box-shadow: 0 4px 12px var(--glow);
+}
+.topbar-right { display: flex; align-items: center; gap: 6px; }
+
+.key-pill {
+  height: 32px; padding: 0 10px; border-radius: 999px;
+  border: 1px solid var(--border); background: var(--surface-2);
+  color: var(--text); font-size: 12px; font-weight: 600;
+  display: inline-flex; align-items: center; gap: 5px; cursor: pointer; white-space: nowrap;
+}
+
+.menu-btn {
+  width: 32px; height: 32px; border-radius: 9px;
+  border: 1px solid var(--border); background: var(--surface-2);
+  color: var(--text); font-size: 16px; display: grid; place-items: center; cursor: pointer;
+}
+
+.start-btn {
+  height: 32px; padding: 0 14px; border-radius: 10px; border: none;
+  background: var(--accent-grad); color: #fff; font-weight: 700; font-size: 13px;
+  display: inline-flex; align-items: center; gap: 5px; cursor: pointer;
+  box-shadow: 0 4px 14px var(--glow); white-space: nowrap;
+}
+
+/* Optional Update Banner */
+.update-banner {
+  margin: 8px 12px 0; padding: 10px 12px; border-radius: 12px;
+  background: var(--accent-soft); border: 1px solid var(--border-strong);
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+}
+.update-banner-text { min-width: 0; flex: 1; }
+.update-banner-text strong { display: block; font-size: 13px; }
+.update-banner-text span { font-size: 11.5px; color: var(--muted); display: block; }
+
+/* Login View */
+.login-view {
+  flex: 1; display: flex; flex-direction: column; justify-content: center;
+  padding: 20px 16px;
+}
+.login-card {
+  background: var(--surface); border: 1px solid var(--border-strong);
+  border-radius: 22px; padding: 26px 18px;
+  display: flex; flex-direction: column; gap: 14px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+}
+.login-icon {
+  width: 74px; height: 74px; border-radius: 22px; margin: 0 auto;
+  padding: 3px; background: var(--accent-grad); box-shadow: 0 10px 28px var(--glow);
+}
+.login-icon img { width: 100%; height: 100%; border-radius: 19px; display: block; }
+.login-title { margin: 0; text-align: center; font-size: 22px; font-weight: 700; }
+
+/* Studio Workspace (Reference Video 2 layout) */
+.workspace {
+  flex: 1; display: flex; flex-direction: column;
+  padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
+}
+
+/* Preview Stage */
+.preview-stage {
+  background: #03060f;
+  padding: 8px 12px 6px;
+  border-bottom: 1px solid var(--border);
+  position: relative;
+}
+
+.preview-res-bar {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 6px; gap: 6px;
+}
+.res-pill {
+  font-size: 11px; color: var(--muted); background: var(--surface-2);
+  border: 1px solid var(--border); padding: 2px 8px; border-radius: 999px;
+}
+.stage-hint { font-size: 11.5px; color: var(--muted); }
+
+.canvas-box {
+  position: relative;
+  width: 100%;
+  height: 228px;
+  margin: 0 auto;
+  border-radius: 12px;
+  background: #070c1a;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+  touch-action: none;
+}
+
+.canvas-bg-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-size: cover;
+  background-position: center;
+}
+
+.canvas-video-frame {
+  position: relative;
+  height: 100%;
+  aspect-ratio: 9 / 16;
+  max-width: 100%;
+  overflow: hidden;
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.canvas-video-frame.ar-orig { aspect-ratio: auto; width: 100%; }
+.canvas-video-frame.ar-9-16 { aspect-ratio: 9 / 16; }
+.canvas-video-frame.ar-1-1 { aspect-ratio: 1 / 1; }
+.canvas-video-frame.ar-3-4 { aspect-ratio: 3 / 4; }
+.canvas-video-frame.ar-4-3 { aspect-ratio: 4 / 3; }
+.canvas-video-frame.ar-16-9 { aspect-ratio: 16 / 9; width: 100%; height: auto; max-height: 100%; }
+
+.preview-video {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+}
+.preview-video.flipped { transform: scaleX(-1); }
+
+.preview-empty {
+  text-align: center; padding: 14px; display: flex; flex-direction: column;
+  align-items: center; gap: 6px;
+}
+.preview-empty strong { font-size: 16px; }
+.preview-empty span { font-size: 12px; color: var(--muted); }
+
+/* Overlays inside canvas-video-frame */
+.overlay-layer { position: absolute; inset: 0; pointer-events: none; }
+.ov-item { position: absolute; pointer-events: auto; touch-action: none; user-select: none; }
+
+.ov-crop {
+  border: 2px dashed var(--accent-2);
+  box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.45);
+  cursor: move;
+}
+.ov-crop::before, .ov-crop::after {
+  content: ""; position: absolute; pointer-events: none;
+  background: rgba(255, 255, 255, 0.25);
+}
+.ov-crop::before { left: 33.3%; right: 33.3%; top: 0; bottom: 0; border-left: 1px solid rgba(255,255,255,0.25); border-right: 1px solid rgba(255,255,255,0.25); background: none; }
+.ov-crop::after { top: 33.3%; bottom: 33.3%; left: 0; right: 0; border-top: 1px solid rgba(255,255,255,0.25); border-bottom: 1px solid rgba(255,255,255,0.25); background: none; }
+
+.ov-blur {
+  border: 1.5px solid var(--accent-2);
+  background: rgba(255, 255, 255, 0.14);
+  cursor: move;
+  display: flex; align-items: flex-start; justify-content: flex-start;
+}
+.ov-blur-tag {
+  font-size: 9.5px; font-weight: 700; padding: 1px 5px;
+  background: var(--accent); color: #fff; border-radius: 4px 0 5px 0;
+  pointer-events: none;
+}
+.ov-blur.feathered { border-style: dashed; border-radius: 10px; }
+
+.resize-handle {
+  position: absolute; right: -7px; bottom: -7px;
+  width: 18px; height: 18px; border-radius: 5px;
+  background: #ffffff; border: 2px solid var(--accent);
+  cursor: nwse-resize; touch-action: none;
+}
+
+.ov-logo {
+  border: 1px dashed var(--accent-2); cursor: move;
+  display: flex; align-items: center; justify-content: center;
+}
+.ov-logo img { width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+
+.ov-watermark {
+  color: #fff; font-weight: 700; font-size: 11px; white-space: nowrap;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.9); cursor: move; padding: 1px 4px;
+}
+
+.ov-marquee {
+  position: absolute; left: 0; right: 0;
+  background: rgba(0, 0, 0, 0.55); color: #fff;
+  font-size: 11px; font-weight: 600; padding: 2px 8px;
+  white-space: nowrap; overflow: hidden; pointer-events: none;
+}
+.ov-marquee span {
+  display: inline-block; animation: marqueeScroll 9s linear infinite;
+}
+@keyframes marqueeScroll {
+  from { transform: translateX(100%); }
+  to { transform: translateX(-100%); }
+}
+
+.ov-cover {
+  position: absolute; top: 8%; left: 6%; right: 6%;
+  text-align: center; font-weight: 700; font-size: 13px;
+  color: #fde047; text-shadow: 0 2px 8px rgba(0,0,0,0.95);
+  pointer-events: none;
+}
+
+.ov-subtitle {
+  left: 6%; right: 6%; text-align: center; cursor: ns-resize;
+  font-weight: 700; line-height: 1.4; padding: 4px 8px; border-radius: 7px;
+  border: 1px dashed rgba(255,255,255,0.28);
+}
+
+/* Transport Controls */
+.transport-bar {
+  display: flex; align-items: center; gap: 10px; padding: 6px 2px 2px;
+}
+.play-btn {
+  width: 28px; height: 28px; border-radius: 8px; border: none;
+  background: var(--surface-2); color: var(--text); cursor: pointer;
+  display: grid; place-items: center; font-size: 12px;
+}
+.time-label { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; flex: 1; }
+
+/* Mode Strip (Recap / Dubbing / Subtitle / Story Recap) */
+.mode-strip {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 6px; padding: 8px 12px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+.mode-tab {
+  height: 34px; border-radius: 10px; border: 1px solid var(--border);
+  background: transparent; color: var(--muted); font-size: 12.5px; font-weight: 600;
+  cursor: pointer; transition: 0.15s ease;
+}
+.mode-tab.active {
+  background: var(--accent-soft); border-color: var(--border-strong); color: var(--text);
+}
+
+/* Active Panel Content */
+.panel-body {
+  padding: 12px; display: flex; flex-direction: column; gap: 10px;
+}
+.tab-panel { display: none; flex-direction: column; gap: 10px; }
+.tab-panel.active { display: flex; }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.card-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+}
+.card-head h3 { margin: 0; font-size: 14px; font-weight: 700; }
+
+.help { font-size: 12px; color: var(--muted); margin: 0; }
+
+/* Buttons & Inputs */
+.btn {
+  min-height: 40px; padding: 8px 14px; border-radius: 11px;
+  border: 1px solid transparent; font-weight: 700; font-size: 13.5px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  cursor: pointer; text-decoration: none;
+}
+.btn:active { transform: scale(0.98); }
+.btn-primary { background: var(--accent-grad); color: #fff; box-shadow: 0 4px 14px var(--glow); }
+.btn-soft { background: var(--accent-soft); border-color: var(--border-strong); color: var(--text); }
+.btn-secondary { background: var(--surface-2); border-color: var(--border); color: var(--text); }
+.btn-danger { background: rgba(244, 63, 94, 0.16); border-color: rgba(244, 63, 94, 0.45); color: #fecdd3; }
+.btn-sm { min-height: 32px; padding: 4px 10px; font-size: 12px; border-radius: 9px; }
+.btn-block { width: 100%; }
+
+.input, select, textarea {
+  width: 100%; min-height: 40px; padding: 8px 11px;
+  border-radius: 11px; border: 1px solid var(--border);
+  background: var(--input); color: var(--text); outline: none;
+}
+.input:focus, select:focus, textarea:focus { border-color: var(--accent-2); }
+textarea { min-height: 74px; resize: vertical; }
+
+.field { display: flex; flex-direction: column; gap: 5px; }
+.field label { font-size: 12px; color: var(--muted); font-weight: 600; }
+
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+
+/* Studio 2x3 Tool Grid (exact match to Video 2) */
+.studio-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+}
+.studio-tool {
+  background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: 12px; padding: 11px 12px;
+  display: flex; align-items: center; justify-content: space-between; gap: 6px;
+  cursor: pointer; font-weight: 600; font-size: 13.5px; color: var(--text);
+}
+.studio-tool.active { border-color: var(--accent-2); background: var(--accent-soft); }
+.studio-tool .chk { color: #34d399; font-size: 12px; font-weight: 700; }
+
+.ratio-chip {
+  border: 1px solid var(--border); background: var(--input);
+  color: var(--muted); border-radius: 10px; padding: 8px 4px;
+  font-size: 12px; font-weight: 600; text-align: center; cursor: pointer;
+}
+.ratio-chip.active {
+  background: var(--accent-soft); border-color: var(--accent-2); color: var(--text);
+}
+
+/* Toggle Switch */
+.toggle-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.switch {
+  width: 44px; height: 24px; border-radius: 999px;
+  background: var(--input); border: 1px solid var(--border);
+  position: relative; cursor: pointer; flex-shrink: 0;
+}
+.switch::after {
+  content: ""; width: 18px; height: 18px; border-radius: 50%;
+  background: var(--muted); position: absolute; top: 2px; left: 2px; transition: 0.18s ease;
+}
+.switch.on { background: var(--accent-soft); border-color: var(--accent-2); }
+.switch.on::after { transform: translateX(20px); background: #fff; }
+
+/* Slider Row */
+.slider-row { display: flex; align-items: center; gap: 10px; }
+.slider-row input[type="range"] { flex: 1; accent-color: var(--accent-2); }
+.slider-val { min-width: 38px; text-align: right; font-size: 12.5px; font-weight: 700; color: var(--accent-2); }
+
+/* Upload Box in Media tab */
+.upload-box {
+  border: 1.5px dashed var(--border-strong); border-radius: 14px;
+  background: var(--accent-soft); padding: 12px;
+  display: flex; align-items: center; gap: 12px; cursor: pointer;
+}
+.upload-icon {
+  width: 38px; height: 38px; border-radius: 11px; background: var(--accent-grad);
+  display: grid; place-items: center; font-size: 18px; flex-shrink: 0;
+}
+
+/* Job / Project Item */
+.job-card {
+  background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: 13px; padding: 10px;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.job-row { display: flex; align-items: center; gap: 10px; }
+.job-thumb {
+  width: 50px; height: 50px; border-radius: 10px;
+  background: var(--input); border: 1px solid var(--border);
+  display: grid; place-items: center; font-size: 20px; flex-shrink: 0;
+}
+.job-info { min-width: 0; flex: 1; }
+.job-title { font-size: 13.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.job-meta { font-size: 11.5px; color: var(--muted); }
+.badge {
+  font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 999px;
+  background: var(--accent-soft); border: 1px solid var(--border-strong); color: var(--text); white-space: nowrap;
+}
+.badge.ok { background: rgba(16,185,129,0.18); border-color: rgba(52,211,153,0.45); color: #a7f3d0; }
+.badge.err { background: rgba(244,63,94,0.18); border-color: rgba(251,113,133,0.45); color: #fecdd3; }
+
+/* Progress Bar */
+.prog-track { width: 100%; height: 8px; border-radius: 999px; background: var(--input); overflow: hidden; }
+.prog-fill { height: 100%; background: var(--accent-grad); width: 0%; transition: width 0.25s ease; }
+
+/* Font Cards & Voice Cards */
+.font-card, .voice-card {
+  border: 1px solid var(--border); background: var(--input);
+  border-radius: 11px; padding: 8px 10px; cursor: pointer;
+  display: flex; flex-direction: column; gap: 2px;
+}
+.font-card.active, .voice-card.active { border-color: var(--accent-2); background: var(--accent-soft); }
+.font-card strong, .voice-card strong { font-size: 13px; }
+.font-card span, .voice-card span { font-size: 11px; color: var(--muted); }
+
+/* Segment Editor */
+.seg-item {
+  background: var(--input); border: 1px solid var(--border);
+  border-radius: 11px; padding: 9px; display: flex; flex-direction: column; gap: 6px;
+}
+
+/* Bottom Navigation Bar (6 tabs like Video 2!) */
+.bottom-nav {
+  position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+  width: 100%; max-width: 460px;
+  background: var(--surface); border-top: 1px solid var(--border);
+  display: grid; grid-template-columns: repeat(6, 1fr);
+  padding: 5px 2px calc(6px + env(safe-area-inset-bottom, 0px));
+  z-index: 35;
+}
+.nav-tab {
+  border: none; background: transparent; color: var(--muted);
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  font-size: 10.5px; font-weight: 600; padding: 5px 2px; cursor: pointer;
+  border-radius: 10px;
+}
+.nav-tab .ic { font-size: 17px; line-height: 1.1; }
+.nav-tab.active { color: var(--accent-2); background: var(--accent-soft); }
+
+/* Side Drawer (Menu ☰) */
+.drawer-backdrop {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.62); z-index: 60;
+  display: none;
+}
+.drawer-backdrop.open { display: flex; }
+.drawer {
+  width: 280px; max-width: 82vw; height: 100%;
+  background: var(--surface); border-right: 1px solid var(--border);
+  padding: 16px 14px; display: flex; flex-direction: column; gap: 10px;
+}
+.drawer-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+.drawer-item {
+  display: flex; align-items: center; gap: 10px; padding: 11px 12px;
+  border-radius: 12px; border: 1px solid transparent; background: transparent;
+  color: var(--text); font-weight: 600; font-size: 14px; cursor: pointer; text-align: left; text-decoration: none;
+}
+.drawer-item:hover, .drawer-item.active { background: var(--accent-soft); border-color: var(--border); }
+.drawer-foot { margin-top: auto; border-top: 1px solid var(--border); padding-top: 10px; display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: var(--muted); }
+
+/* Full-screen Modal (Settings & Owner Panel) */
+.modal-backdrop {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.72); z-index: 70;
+  display: none; align-items: flex-end; justify-content: center;
+}
+.modal-backdrop.open { display: flex; }
+.modal-sheet {
+  width: 100%; max-width: 460px; max-height: 92dvh; overflow-y: auto;
+  background: var(--bg); border: 1px solid var(--border-strong); border-bottom: none;
+  border-radius: 22px 22px 0 0; padding: 14px 14px calc(24px + env(safe-area-inset-bottom, 0px));
+  display: flex; flex-direction: column; gap: 12px;
+}
+.modal-head {
+  position: sticky; top: 0; z-index: 5; background: var(--bg);
+  display: flex; align-items: center; justify-content: space-between; padding: 4px 0 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+/* API Key list row */
+.api-key-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 8px 10px; border-radius: 10px; background: var(--input); border: 1px solid var(--border);
+}
+.api-key-row code { font-size: 12px; color: var(--text); word-break: break-all; }
+
+/* Theme Picker Grid (10 mini cards like Video 2!) */
+.theme-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.theme-card {
+  border: 1px solid var(--border); border-radius: 13px; padding: 10px;
+  background: var(--surface); cursor: pointer; display: flex; flex-direction: column; gap: 6px;
+}
+.theme-card.active { border-color: var(--accent-2); box-shadow: 0 0 0 1px var(--accent-2); }
+.theme-preview {
+  height: 36px; border-radius: 8px; padding: 5px;
+  display: flex; align-items: center; gap: 4px;
+}
+.theme-dot { width: 10px; height: 10px; border-radius: 50%; }
+.theme-bar { height: 6px; flex: 1; border-radius: 4px; opacity: 0.7; }
+.theme-card strong { font-size: 12.5px; }
+.theme-card span { font-size: 10.5px; color: var(--muted); }
+
+/* Key Card inside Owner Panel */
+.owner-key-card {
+  background: var(--input); border: 1px solid var(--border);
+  border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 6px;
+}
+.owner-key-code {
+  font-family: ui-monospace, Menlo, monospace; font-size: 12px;
+  color: var(--accent-2); background: var(--accent-soft); padding: 5px 8px; border-radius: 7px; word-break: break-all;
+}
+
+.toast {
+  position: fixed; top: 58px; left: 50%; transform: translateX(-50%);
+  max-width: 420px; width: calc(100% - 24px); z-index: 95;
+  background: var(--surface-2); border: 1px solid var(--accent-2);
+  color: var(--text); padding: 10px 12px; border-radius: 12px; font-size: 12.5px;
+  display: none; box-shadow: 0 10px 26px rgba(0,0,0,0.45);
+}
+.toast.show { display: block; }
+.toast.error { border-color: #fb7185; background: #31121d; }
+
+.err-box {
+  background: rgba(244, 63, 94, 0.14); border: 1px solid rgba(251, 113, 133, 0.5);
+  color: #fecdd3; border-radius: 11px; padding: 9px 11px; font-size: 12.5px;
+}
+.hidden { display: none !important; }
+
+/* v3.1.0 Save & Return Action Bar inside Subtitle / Studio */
+.save-return-bar {
+  position: sticky;
+  bottom: calc(68px + env(safe-area-inset-bottom, 0px));
+  z-index: 12;
+  display: flex;
+  gap: 8px;
+  padding-top: 8px;
+  background: linear-gradient(to top, var(--surface) 75%, transparent);
+}
+
+/* v3.2.0 Visible Version Pill */
+.ver-pill {
+  display: inline-flex;
+  align-items: center;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--accent-2);
+  background: var(--accent-soft);
+  border: 1px solid var(--border-strong);
+  padding: 2px 7px;
+  border-radius: 999px;
+  vertical-align: middle;
+  margin-left: 4px;
+  white-space: nowrap;
+}
+
+.ver-sub { font-size: 10px; font-weight: 700; color: var(--accent-2); letter-spacing: 0.3px; }
+
+/* v4.0.0 5-Mode Strip + Sync Nudge Controls */
+.mode-strip { overflow-x: auto; scrollbar-width: none; }
+.mode-strip::-webkit-scrollbar { display: none; }
+.mode-tab { white-space: nowrap; flex-shrink: 0; }
+.nudge-row { display: flex; gap: 6px; align-items: center; }
+.nudge-row .btn { flex: 1; }
+
+</style>
 </head>
 <body>
   <div class="app-shell">
@@ -52,7 +744,7 @@
     <main class="login-view" id="viewLogin">
       <div class="login-card">
         <div class="login-icon">
-          <img src="./icons/icon-192.png" alt="Wai Hla Recap" />
+          <img src="./icon-192.png" alt="Wai Hla Recap" />
         </div>
         <h1 class="login-title">Wai Hla Recap <span class="ver-pill">v4.0.0</span></h1>
         <p class="help" style="text-align:center;">Owner ထုတ်ပေးထားသော Access Key ဖြင့် ဝင်ရောက်ပါ</p>
@@ -463,9 +1155,2284 @@
 
   <div class="toast" id="toastBox"></div>
 
-  <script src="./js/store.js"></script>
-  <script src="./js/api.js"></script>
-  <script src="./js/editor.js"></script>
-  <script src="./js/app.js"></script>
+  <script>
+// Wai Hla Recap v4.0.0 — Storage, License Keys, Separate Gemini/Groq Key Pools, Themes & Subtitles
+(function () {
+  const APP_VERSION = "4.0.0";
+  const OWNER_KEY_HASH = "e3f726e00c88c4046a789b74042a2aad40962dc294b94470bab97f8253f9454c";
+  const KEY_SIGN_SALT = "WHR_SIGN_V3_STUDIO_991";
+
+  // Permanent version-independent storage keys so app updates NEVER reset login or data
+  const KEYS = {
+    DEVICE_ID: "whr_device_uid_perm",
+    GEMINI_KEYS: "whr_gemini_keys_perm",
+    GROQ_KEYS: "whr_groq_keys_perm",
+    THEME: "whr_theme_perm",
+    CUSTOM_FONTS: "whr_custom_fonts_perm",
+    OWNER_CONFIG: "whr_owner_config_perm",
+    OWNER_KEYS: "whr_owner_issued_keys_perm",
+    KEY_BINDINGS: "whr_key_bindings_perm",
+    SESSION: "whr_session_perm",
+    PROJECTS: "whr_projects_perm",
+    PRESETS: "whr_presets_perm",
+    DEFAULT_PRESET_ID: "whr_default_preset_perm",
+    SEEN_VERSION: "whr_seen_version_perm",
+    DISMISSED_VERSION: "whr_dismissed_version_perm",
+  };
+
+  const LEGACY_MAP = [
+    ["whr_device_uid_perm", ["whr_device_uid_v3", "whr_device_uid_v2", "whr_device_uid"]],
+    ["whr_gemini_keys_perm", ["whr_gemini_keys_v3", "whr_gemini_keys_v2"]],
+    ["whr_groq_keys_perm", ["whr_groq_keys_v3", "whr_groq_keys_v2"]],
+    ["whr_theme_perm", ["whr_theme_v3", "whr_theme_v2"]],
+    ["whr_custom_fonts_perm", ["whr_custom_fonts_v3", "whr_custom_fonts_v2"]],
+    ["whr_owner_config_perm", ["whr_owner_config_v3", "whr_owner_config_v2"]],
+    ["whr_owner_issued_keys_perm", ["whr_owner_issued_keys_v3", "whr_owner_issued_keys_v2"]],
+    ["whr_key_bindings_perm", ["whr_key_bindings_v3", "whr_key_bindings_v2"]],
+    ["whr_session_perm", ["whr_session_v3", "whr_session_v2"]],
+    ["whr_projects_perm", ["whr_projects_v3", "whr_projects_v2"]],
+    ["whr_presets_perm", ["whr_presets_v3", "whr_presets_v2"]],
+    ["whr_default_preset_perm", ["whr_default_preset_v3", "whr_default_preset_v2"]],
+    ["whr_seen_version_perm", ["whr_seen_version_v3", "whr_seen_version_v2"]],
+    ["whr_dismissed_version_perm", ["whr_dismissed_version_v3", "whr_dismissed_version_v2"]],
+  ];
+
+  function migrateLegacyStorage() {
+    try {
+      LEGACY_MAP.forEach(([targetKey, oldKeys]) => {
+        if (localStorage.getItem(targetKey) !== null) return;
+        for (const oldKey of oldKeys) {
+          const val = localStorage.getItem(oldKey);
+          if (val !== null) {
+            localStorage.setItem(targetKey, val);
+            break;
+          }
+        }
+      });
+    } catch (e) {
+      console.warn("Storage migration skipped:", e);
+    }
+  }
+  migrateLegacyStorage();
+
+  const PLANS = {
+    "7D": { label: "၇ ရက်", days: 7 },
+    "1M": { label: "၁ လ", days: 30 },
+    "3M": { label: "၃ လ", days: 90 },
+    "6M": { label: "၆ လ", days: 180 },
+    "1Y": { label: "၁ နှစ်", days: 365 },
+    "LT": { label: "တစ်သက်တာ", days: 0 },
+  };
+
+  const THEMES = [
+    { id: "sapphire", name: "Sapphire", desc: "Midnight navy (Blue)", bg: "#07122a", a1: "#2563eb", a2: "#38bdf8" },
+    { id: "aqua", name: "Aqua", desc: "Deep ocean", bg: "#051923", a1: "#0891b2", a2: "#22d3ee" },
+    { id: "violet", name: "Violet", desc: "Indigo night", bg: "#110a24", a1: "#7c3aed", a2: "#a855f7" },
+    { id: "gold", name: "Gold", desc: "Espresso black", bg: "#171209", a1: "#d97706", a2: "#fbbf24" },
+    { id: "platinum", name: "Platinum", desc: "Neutral graphite", bg: "#13171d", a1: "#475569", a2: "#cbd5e1" },
+    { id: "crimson", name: "Crimson", desc: "Wine black", bg: "#1c0a10", a1: "#be123c", a2: "#fb7185" },
+    { id: "ember", name: "Ember", desc: "Burnt umber", bg: "#1d0f08", a1: "#ea580c", a2: "#fb923c" },
+    { id: "rose", name: "Rose", desc: "Plum black", bg: "#1c0c1a", a1: "#db2777", a2: "#f472b6" },
+    { id: "emerald", name: "Emerald", desc: "Deep forest", bg: "#071c15", a1: "#059669", a2: "#34d399" },
+    { id: "sunset", name: "Sunset", desc: "Coral to magenta", bg: "#1e0d18", a1: "#f43f5e", a2: "#fb923c" },
+  ];
+
+  const DEFAULT_OWNER_CONFIG = {
+    vpsUrl: "",
+    syncUrl: "",
+    telegramUrl: "",
+    messengerUrl: "",
+    contactNote: "Owner / Admin ဆက်သွယ်ရန် link ကို Owner Panel ထဲတွင် ထည့်နိုင်ပါသည်။",
+    groqModel: "whisper-large-v3-turbo",
+    geminiScriptModel: "gemini-2.5-flash",
+    geminiTtsModel: "gemini-3.8-flash-tts",
+    chunkSeconds: 20,
+    latestVersion: APP_VERSION,
+    updateNote: "v4.0.0: Re-Recap mode, Groq ဖိုင်အရှည် chunk, Gemini Key rotation, Gemini Batch TTS, Voice Import + Sync, Subtitle Box အပြည့်အစုံ ချိန်ညှိနိုင်ပါပြီ။",
+  };
+
+  function defaultEditConfig() {
+    return {
+      cropEnabled: false,
+      cropRatio: "orig",
+      crop: { x: 0.05, y: 0.05, w: 0.90, h: 0.90 },
+      canvasRatio: "9:16",
+      bgMode: "blur",
+      bgColor: "#000000",
+      bgBlur: 40,
+      blurBoxes: [],
+      logo: { enabled: false, dataUrl: "", x: 0.04, y: 0.04, w: 0.22, opacity: 0.92 },
+      cover: { enabled: false, text: "", color: "#fde047" },
+      effects: {
+        recapEnhance: false,
+        flip: false,
+        watermarkEnabled: false,
+        watermarkText: "@mychannel",
+        watermarkX: 0.05,
+        watermarkY: 0.06,
+        marqueeEnabled: false,
+        marqueeText: "Subscribe လုပ်ပြီး အားပေးကြပါဦး",
+        marqueePos: "bottom",
+      },
+      subtitle: {
+        enabled: true,
+        font: "Noto Sans Myanmar",
+        y: 0.78,
+        fontSize: 15,
+        color: "#ffffff",
+        style: "box",
+        boxEnabled: true,
+        bgColor: "#000000",
+        bgOpacity: 0.65,
+        boxWidth: "auto",
+        boxWidthPct: 86,
+        paddingX: 12,
+        paddingY: 6,
+        borderRadius: 8,
+        align: "center",
+        lineHeight: 1.4,
+        outlineEnabled: true,
+        outlineColor: "#000000",
+        outlineWidth: 2,
+      },
+    };
+  }
+
+  function load(k, fb) {
+    try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : fb; } catch { return fb; }
+  }
+  function save(k, v) {
+    try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { console.warn(e); }
+  }
+  function uid(p = "id") { return `${p}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`; }
+
+  function getDeviceId() {
+    let id = localStorage.getItem(KEYS.DEVICE_ID);
+    if (!id) { id = uid("PHN").toUpperCase(); localStorage.setItem(KEYS.DEVICE_ID, id); }
+    return id;
+  }
+
+  async function sha256Hex(str) {
+    const buf = new TextEncoder().encode(str);
+    const hash = await crypto.subtle.digest("SHA-256", buf);
+    return Array.from(new Uint8Array(hash)).map((b) => b.toString(16).padStart(2, "0")).join("");
+  }
+
+  function shortSign(payload) {
+    let h1 = 0x811c9dc5, h2 = 0x27d4eb2f;
+    const data = `${payload}|${KEY_SIGN_SALT}`;
+    for (let i = 0; i < data.length; i++) {
+      const c = data.charCodeAt(i);
+      h1 ^= c; h1 = Math.imul(h1, 0x01000193);
+      h2 = Math.imul(h2 ^ c, 0x85ebca6b);
+    }
+    return ((h1 >>> 0).toString(36) + (h2 >>> 0).toString(36)).toUpperCase().slice(0, 6).padEnd(6, "X");
+  }
+
+  function generateAccessKey(planCode, note = "") {
+    const plan = PLANS[planCode] ? planCode : "1M";
+    const meta = PLANS[plan];
+    const now = Date.now();
+    const expiresAt = meta.days > 0 ? now + meta.days * 86400 * 1000 : 0;
+    const expB36 = expiresAt > 0 ? Math.floor(expiresAt / 1000).toString(36).toUpperCase() : "LIFE";
+    const nonce = Math.random().toString(36).slice(2, 6).toUpperCase().padEnd(4, "0");
+    const core = `${plan}-${expB36}-${nonce}`;
+    const key = `WHR-${core}-${shortSign(core)}`;
+    const rec = { key, plan, planLabel: meta.label, note: note.trim(), createdAt: now, expiresAt, enabled: true, boundDeviceId: "" };
+    const list = getIssuedKeys(); list.unshift(rec); save(KEYS.OWNER_KEYS, list);
+    return rec;
+  }
+
+  function parseAccessKey(raw) {
+    const key = (raw || "").trim().toUpperCase();
+    const p = key.split("-");
+    if (p.length !== 5 || p[0] !== "WHR" || !PLANS[p[1]]) return null;
+    if (shortSign(`${p[1]}-${p[2]}-${p[3]}`) !== p[4]) return null;
+    const expiresAt = p[2] === "LIFE" ? 0 : parseInt(p[2], 36) * 1000;
+    if (p[2] !== "LIFE" && (!Number.isFinite(expiresAt) || expiresAt <= 0)) return null;
+    return { key, plan: p[1], planLabel: PLANS[p[1]].label, expiresAt };
+  }
+
+  function getIssuedKeys() { return load(KEYS.OWNER_KEYS, []); }
+  function saveIssuedKeys(l) { save(KEYS.OWNER_KEYS, l); }
+  function toggleIssuedKey(key) { const l = getIssuedKeys().map((i) => i.key === key ? { ...i, enabled: !i.enabled } : i); saveIssuedKeys(l); return l; }
+  function resetKeyDevice(key) {
+    const l = getIssuedKeys().map((i) => i.key === key ? { ...i, boundDeviceId: "" } : i); saveIssuedKeys(l);
+    const b = load(KEYS.KEY_BINDINGS, {}); delete b[key]; save(KEYS.KEY_BINDINGS, b);
+    return l;
+  }
+  function deleteIssuedKey(key) { saveIssuedKeys(getIssuedKeys().filter((i) => i.key !== key)); }
+
+  async function verifyLoginKey(raw, remoteRevoked = new Set()) {
+    const clean = (raw || "").trim().toUpperCase();
+    if (!clean) return { ok: false, error: "Access Key ရိုက်ထည့်ပေးပါ။" };
+    if ((await sha256Hex(clean)) === OWNER_KEY_HASH) {
+      return { ok: true, role: "owner", key: "OWNER", plan: "OWNER", planLabel: "Owner", expiresAt: 0 };
+    }
+    const parsed = parseAccessKey(clean);
+    if (!parsed) return { ok: false, error: "Access Key မမှန်ပါ။ ပြန်စစ်ပါ။" };
+    if (remoteRevoked.has(clean)) return { ok: false, error: "ဒီ Key ကို Owner မှ ပိတ်ထားပါတယ်။" };
+    const issued = getIssuedKeys().find((i) => i.key === clean);
+    if (issued && !issued.enabled) return { ok: false, error: "ဒီ Key ကို Owner မှ ပိတ်ထားပါတယ်။" };
+    if (parsed.expiresAt > 0 && Date.now() > parsed.expiresAt) return { ok: false, error: "ဒီ Key သက်တမ်းကုန်သွားပါပြီ။" };
+
+    const devId = getDeviceId();
+    const bindings = load(KEYS.KEY_BINDINGS, {});
+    if ((issued && issued.boundDeviceId && issued.boundDeviceId !== devId) || (bindings[clean] && bindings[clean] !== devId)) {
+      return { ok: false, error: "ဒီ Key ကို တခြားဖုန်းတစ်လုံးတွင် အသုံးပြုပြီးသားဖြစ်ပါတယ်။" };
+    }
+    bindings[clean] = devId; save(KEYS.KEY_BINDINGS, bindings);
+    if (issued) { issued.boundDeviceId = devId; saveIssuedKeys(getIssuedKeys().map((i) => i.key === clean ? issued : i)); }
+    return { ok: true, role: "user", ...parsed, deviceId: devId };
+  }
+
+  // Separate Gemini & Groq API Key Pools (per-device BYOK)
+  function getGeminiKeys() { return load(KEYS.GEMINI_KEYS, []); }
+  function addGeminiKey(key) {
+    const clean = (key || "").trim(); if (!clean) return getGeminiKeys();
+    const list = getGeminiKeys();
+    if (!list.includes(clean)) { list.push(clean); save(KEYS.GEMINI_KEYS, list); }
+    return list;
+  }
+  function removeGeminiKey(idx) {
+    const list = getGeminiKeys(); list.splice(idx, 1); save(KEYS.GEMINI_KEYS, list); return list;
+  }
+
+  function getGroqKeys() { return load(KEYS.GROQ_KEYS, []); }
+  function addGroqKey(key) {
+    const clean = (key || "").trim(); if (!clean) return getGroqKeys();
+    const list = getGroqKeys();
+    if (!list.includes(clean)) { list.push(clean); save(KEYS.GROQ_KEYS, list); }
+    return list;
+  }
+  function removeGroqKey(idx) {
+    const list = getGroqKeys(); list.splice(idx, 1); save(KEYS.GROQ_KEYS, list); return list;
+  }
+
+  function maskKey(k) {
+    if (!k || k.length < 10) return "••••";
+    return `${k.slice(0, 7)}...${k.slice(-4)}`;
+  }
+
+  function getTheme() { return localStorage.getItem(KEYS.THEME) || "sapphire"; }
+  function setTheme(id) { localStorage.setItem(KEYS.THEME, id); document.documentElement.setAttribute("data-theme", id); }
+
+  function getCustomFonts() { return load(KEYS.CUSTOM_FONTS, []); }
+  function addCustomFont(name, dataUrl) {
+    const list = getCustomFonts().filter((f) => f.name !== name);
+    list.push({ name, dataUrl });
+    save(KEYS.CUSTOM_FONTS, list);
+    return list;
+  }
+
+  function getOwnerConfig() { return { ...DEFAULT_OWNER_CONFIG, ...load(KEYS.OWNER_CONFIG, {}) }; }
+  function saveOwnerConfig(p) { const n = { ...getOwnerConfig(), ...p }; save(KEYS.OWNER_CONFIG, n); return n; }
+
+  function getSession() { return load(KEYS.SESSION, null); }
+  function saveSession(s) { if (!s) localStorage.removeItem(KEYS.SESSION); else save(KEYS.SESSION, s); }
+
+  function getProjects() { return load(KEYS.PROJECTS, []); }
+  function saveProjects(l) { save(KEYS.PROJECTS, l); }
+  function getProjectById(id) { return getProjects().find((p) => p.id === id) || null; }
+
+  function createProject(data = {}) {
+    const defId = localStorage.getItem(KEYS.DEFAULT_PRESET_ID);
+    const defPreset = defId ? getPresets().find((x) => x.id === defId) : null;
+    const editCfg = defPreset ? JSON.parse(JSON.stringify(defPreset.config)) : defaultEditConfig();
+    const p = {
+      id: uid("job"),
+      title: data.title || "ဗီဒီယိုအသစ်",
+      mode: data.mode || "recap",
+      style: data.style || "standard",
+      targetMinutes: Number(data.targetMinutes) || 5,
+      reviewScript: data.reviewScript !== false,
+      pauseMode: data.pauseMode || "natural",
+      outputLang: data.outputLang || "my",
+      status: "ready",
+      sourceName: data.sourceName || "",
+      sourceSize: data.sourceSize || 0,
+      sourceUrl: data.sourceUrl || "",
+      durationSec: data.durationSec || 0,
+      transcript: "",
+      segments: [],
+      customStyle: "",
+      ttsProvider: "gemini",
+      ttsVoice: "Kore",
+      ttsSpeed: 1.0,
+      voiceVolume: 1.0,
+      voiceOffset: 0.0,
+      origVolume: 0.15,
+      editConfig: editCfg,
+      stepTimings: { transcribe: 0, script: 0, voice: 0, render: 0, total: 0 },
+      createdAt: Date.now(),
+      updatedAt: Date.now(),
+    };
+    const l = getProjects(); l.unshift(p); saveProjects(l); return p;
+  }
+
+  function updateProject(id, patch) {
+    const l = getProjects(); const idx = l.findIndex((p) => p.id === id);
+    if (idx === -1) return null;
+    l[idx] = { ...l[idx], ...patch, updatedAt: Date.now() };
+    saveProjects(l); return l[idx];
+  }
+  function deleteProject(id) { saveProjects(getProjects().filter((p) => p.id !== id)); }
+
+  function getPresets() { return load(KEYS.PRESETS, []); }
+  function savePreset(name, config) {
+    const l = getPresets(); const item = { id: uid("pre"), name: name.trim(), config, createdAt: Date.now() };
+    l.unshift(item); save(KEYS.PRESETS, l); return item;
+  }
+  function deletePreset(id) { save(KEYS.PRESETS, getPresets().filter((p) => p.id !== id)); }
+  function getDefaultPresetId() { return localStorage.getItem(KEYS.DEFAULT_PRESET_ID) || ""; }
+  function setDefaultPresetId(id) { if (!id) localStorage.removeItem(KEYS.DEFAULT_PRESET_ID); else localStorage.setItem(KEYS.DEFAULT_PRESET_ID, id); }
+
+  function getSeenVersion() { return localStorage.getItem(KEYS.SEEN_VERSION) || ""; }
+  function setSeenVersion(v) { localStorage.setItem(KEYS.SEEN_VERSION, v); }
+  function getDismissedVersion() { return localStorage.getItem(KEYS.DISMISSED_VERSION) || ""; }
+  function setDismissedVersion(v) { localStorage.setItem(KEYS.DISMISSED_VERSION, v); }
+
+  function fmtTime(sec) {
+    const s = Math.max(0, Math.floor(Number(sec) || 0));
+    const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), r = s % 60;
+    return h > 0 ? `${h}:${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}` : `${m}:${String(r).padStart(2, "0")}`;
+  }
+  function fmtDate(ts) {
+    return ts ? new Date(ts).toLocaleDateString("en-GB", { year: "numeric", month: "short", day: "numeric" }) : "တစ်သက်တာ";
+  }
+  function daysRemaining(expiresAt) {
+    if (!expiresAt) return null;
+    const diff = expiresAt - Date.now();
+    if (diff <= 0) return 0;
+    return Math.ceil(diff / 86400000);
+  }
+
+  function fmtSrtTime(sec) {
+    const ms = Math.max(0, Math.round((Number(sec) || 0) * 1000));
+    return `${String(Math.floor(ms / 3600000)).padStart(2, "0")}:${String(Math.floor((ms % 3600000) / 60000)).padStart(2, "0")}:${String(Math.floor((ms % 60000) / 1000)).padStart(2, "0")},${String(ms % 1000).padStart(3, "0")}`;
+  }
+  function fmtAssTime(sec) {
+    const cs = Math.max(0, Math.round((Number(sec) || 0) * 100));
+    return `${Math.floor(cs / 360000)}:${String(Math.floor((cs % 360000) / 6000)).padStart(2, "0")}:${String(Math.floor((cs % 6000) / 100)).padStart(2, "0")}.${String(cs % 100).padStart(2, "0")}`;
+  }
+  function buildSrt(segs) {
+    return (segs || []).map((s, i) => (s.narration || "").trim() ? `${i + 1}\n${fmtSrtTime(s.start)} --> ${fmtSrtTime(s.end)}\n${s.narration.trim()}\n` : "").filter(Boolean).join("\n");
+  }
+  function hexToAssColor(hex, alpha = 0) {
+    const clean = String(hex || "#ffffff").replace("#", "");
+    const full = clean.length === 3 ? clean.split("").map((c) => c + c).join("") : clean.padEnd(6, "0").slice(0, 6);
+    const r = full.slice(0, 2).toUpperCase();
+    const g = full.slice(2, 4).toUpperCase();
+    const b = full.slice(4, 6).toUpperCase();
+    const a = Math.max(0, Math.min(255, Math.round(alpha))).toString(16).padStart(2, "0").toUpperCase();
+    return `&H${a}${b}${g}${r}`;
+  }
+
+  function buildAss(segs, cfg) {
+    const sub = { ...defaultEditConfig().subtitle, ...((cfg && cfg.subtitle) || {}) };
+    const ar = (cfg && cfg.canvasRatio) || "9:16";
+    const w = ar === "16:9" ? 1920 : ar === "4:3" ? 1440 : 1080;
+    const h = ar === "9:16" ? 1920 : ar === "3:4" ? 1440 : 1080;
+    const fs = Math.round((sub.fontSize || 15) * (w / 360));
+    const mv = Math.round(h * (1 - (sub.y ?? 0.78)));
+    const useBox = sub.boxEnabled !== false && sub.style === "box";
+    const bs = useBox ? 3 : 1;
+    const primCol = hexToAssColor(sub.color || "#ffffff", 0);
+    const outCol = useBox ? hexToAssColor(sub.bgColor || "#000000", (1 - (sub.bgOpacity ?? 0.65)) * 255) : hexToAssColor(sub.outlineColor || "#000000", 0);
+    const backCol = hexToAssColor(sub.bgColor || "#000000", (1 - (sub.bgOpacity ?? 0.65)) * 255);
+    const alignMap = { left: 1, center: 2, right: 3 };
+    const assAlign = alignMap[sub.align] || 2;
+    const outlineW = useBox ? Math.max(1, Math.round((sub.paddingY || 6) * 0.5)) : (sub.outlineEnabled === false ? 0 : (sub.outlineWidth ?? 2));
+    const sideMargin = sub.boxWidth === "fixed" ? Math.round((w * (1 - (sub.boxWidthPct || 86) / 100)) / 2) : 48;
+    const header = `[Script Info]\nTitle: Wai Hla Recap\nScriptType: v4.00+\nPlayResX: ${w}\nPlayResY: ${h}\n\n[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\nStyle: Default,${sub.font || "Noto Sans Myanmar"},${fs},${primCol},${primCol},${outCol},${backCol},-1,0,0,0,100,100,0,0,${bs},${outlineW},0,${assAlign},${sideMargin},${sideMargin},${mv},1\n\n[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n`;
+    const body = (segs || []).map((s) => (s.narration || "").trim() ? `Dialogue: 0,${fmtAssTime(s.start)},${fmtAssTime(s.end)},Default,,0,0,0,,${s.narration.replace(/\r?\n/g, "\\N").trim()}` : "").filter(Boolean).join("\n");
+    return header + body + "\n";
+  }
+  function downloadText(name, content, mime = "text/plain;charset=utf-8") {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([content], { type: mime }));
+    a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  }
+
+  window.WHRStore = {
+    APP_VERSION, PLANS, THEMES, defaultEditConfig,
+    getDeviceId, generateAccessKey, getIssuedKeys, toggleIssuedKey, resetKeyDevice, deleteIssuedKey, verifyLoginKey,
+    getGeminiKeys, addGeminiKey, removeGeminiKey, getGroqKeys, addGroqKey, removeGroqKey, maskKey,
+    getTheme, setTheme, getCustomFonts, addCustomFont,
+    getOwnerConfig, saveOwnerConfig, getSession, saveSession,
+    getProjects, getProjectById, createProject, updateProject, deleteProject,
+    getPresets, savePreset, deletePreset, getDefaultPresetId, setDefaultPresetId,
+    getSeenVersion, setSeenVersion, getDismissedVersion, setDismissedVersion,
+    migrateLegacyStorage, fmtTime, fmtDate, daysRemaining, buildSrt, buildAss, downloadText, uid,
+  };
+})();
+
+</script>
+<script>
+// Wai Hla Recap v4.0.0 — Gemini + Groq API Client with Pool Rotation, Audio Chunking, Long-Form Summarizer, Re-Recap & Batch Gemini TTS
+(function () {
+  function sleep(ms) {
+    return new Promise((r) => setTimeout(r, ms));
+  }
+
+  function toBurmeseError(status, detail) {
+    if (status === 429) {
+      return "API အသုံးပြုမှု ကန့်သတ်ချက် (429 Rate Limit) ပြည့်သွားပါပြီ။ နောက် Key သို့ ကူးပြောင်း/ခဏစောင့်ပြီး ပြန်ကြိုးစားနေပါတယ်။";
+    }
+    if (status === 401 || status === 403) {
+      return "API Key မှားနေသည် သို့မဟုတ် ခွင့်ပြုချက် မရှိပါ။ Settings ထဲတွင် ပြန်စစ်ပါ။";
+    }
+    if (status >= 500) {
+      return "Server ဘက်တွင် ခဏတာ ပြဿနာဖြစ်နေပါတယ်။ ခဏနေ ပြန်ကြိုးစားပါ။";
+    }
+    return detail || `တောင်းဆိုမှု မအောင်မြင်ပါ (Status: ${status})`;
+  }
+
+  async function fetchWithRetry(url, options, { maxRetries = 4, baseDelayMs = 3000, onWait, signal } = {}) {
+    let lastErr = null;
+    for (let attempt = 0; attempt <= maxRetries; attempt++) {
+      try {
+        const res = await fetch(url, { ...options, signal });
+        if (res.status === 429 || res.status === 503) {
+          const retryAfter = Number(res.headers.get("retry-after")) || 0;
+          const waitMs = retryAfter > 0 ? retryAfter * 1000 : baseDelayMs * Math.pow(1.65, attempt);
+          if (attempt < maxRetries) {
+            if (onWait) {
+              onWait(Math.ceil(waitMs / 1000), attempt + 1, toBurmeseError(res.status));
+            }
+            await sleep(waitMs);
+            continue;
+          }
+        }
+        if (!res.ok) {
+          let errText = "";
+          try {
+            const errJson = await res.json();
+            errText = errJson?.error?.message || errJson?.detail || JSON.stringify(errJson);
+          } catch {
+            errText = await res.text().catch(() => "");
+          }
+          const err = new Error(toBurmeseError(res.status, errText.slice(0, 240)));
+          err.status = res.status;
+          throw err;
+        }
+        return res;
+      } catch (err) {
+        if (err.name === "AbortError") throw err;
+        lastErr = err;
+        if (attempt < maxRetries && (err.status === 429 || err.status >= 500 || !err.status)) {
+          const waitMs = baseDelayMs * Math.pow(1.5, attempt);
+          if (onWait) onWait(Math.ceil(waitMs / 1000), attempt + 1, err.message);
+          await sleep(waitMs);
+          continue;
+        }
+        throw err;
+      }
+    }
+    throw lastErr || new Error("ချိတ်ဆက်မှု မအောင်မြင်ပါ။");
+  }
+
+  // Try every key in a pool before failing; rotates automatically on 429 / 503 / quota errors
+  async function callWithKeyPool(keys, fn, { onWait, signal, label = "API" } = {}) {
+    const clean = (Array.isArray(keys) ? keys : [keys]).map((k) => String(k || "").trim()).filter(Boolean);
+    if (!clean.length) {
+      throw new Error(`${label} Key မထည့်ရသေးပါ။ Settings ထဲတွင် ထည့်ပေးပါ။`);
+    }
+    let lastErr = null;
+    for (let i = 0; i < clean.length; i++) {
+      const key = clean[i];
+      try {
+        return await fn(key, i, clean.length);
+      } catch (err) {
+        if (err.name === "AbortError") throw err;
+        lastErr = err;
+        const canRotate = i < clean.length - 1 && (err.status === 429 || err.status === 503 || err.status === 401 || err.status === 403 || !err.status);
+        if (canRotate) {
+          if (onWait) onWait(1, i + 1, `${label} Key #${i + 1} ပြည့်/အမှား → Key #${i + 2} သို့ ကူးပြောင်းနေပါတယ်...`);
+          await sleep(600);
+          continue;
+        }
+        throw err;
+      }
+    }
+    throw lastErr || new Error(`${label} တောင်းဆိုမှု မအောင်မြင်ပါ။`);
+  }
+
+  // Sample key frames from a local HTMLVideoElement for Gemini multimodal context
+  async function sampleKeyFrames(videoEl, maxFrames = 4) {
+    if (!videoEl || !videoEl.duration || !isFinite(videoEl.duration)) return [];
+    const frames = [];
+    const duration = videoEl.duration;
+    const canvas = document.createElement("canvas");
+    const targetW = 480;
+    const ratio = videoEl.videoHeight && videoEl.videoWidth ? videoEl.videoHeight / videoEl.videoWidth : 9 / 16;
+    canvas.width = targetW;
+    canvas.height = Math.round(targetW * ratio);
+    const ctx = canvas.getContext("2d");
+
+    for (let i = 0; i < maxFrames; i++) {
+      const t = Math.min(duration - 0.1, Math.max(0.1, (duration * (i + 0.5)) / maxFrames));
+      try {
+        await new Promise((resolve, reject) => {
+          const onSeeked = () => { videoEl.removeEventListener("seeked", onSeeked); resolve(); };
+          const onErr = () => { videoEl.removeEventListener("error", onErr); reject(new Error("frame seek failed")); };
+          videoEl.addEventListener("seeked", onSeeked, { once: true });
+          videoEl.addEventListener("error", onErr, { once: true });
+          videoEl.currentTime = t;
+        });
+        ctx.drawImage(videoEl, 0, 0, canvas.width, canvas.height);
+        const dataUrl = canvas.toDataURL("image/jpeg", 0.65);
+        frames.push({ time: Math.round(t), base64: dataUrl.split(",")[1] });
+      } catch {}
+    }
+    return frames;
+  }
+
+  // Encode float32 mono PCM slice into a 16-bit WAV Blob
+  function encodeMonoWav(samples, sampleRate) {
+    const buffer = new ArrayBuffer(44 + samples.length * 2);
+    const view = new DataView(buffer);
+    const writeStr = (off, str) => { for (let i = 0; i < str.length; i++) view.setUint8(off + i, str.charCodeAt(i)); };
+    writeStr(0, "RIFF");
+    view.setUint32(4, 36 + samples.length * 2, true);
+    writeStr(8, "WAVE");
+    writeStr(12, "fmt ");
+    view.setUint32(16, 16, true);
+    view.setUint16(20, 1, true);
+    view.setUint16(22, 1, true);
+    view.setUint32(24, sampleRate, true);
+    view.setUint32(28, sampleRate * 2, true);
+    view.setUint16(32, 2, true);
+    view.setUint16(34, 16, true);
+    writeStr(36, "data");
+    view.setUint32(40, samples.length * 2, true);
+    let offset = 44;
+    for (let i = 0; i < samples.length; i++, offset += 2) {
+      const s = Math.max(-1, Math.min(1, samples[i]));
+      view.setInt16(offset, s < 0 ? s * 0x8000 : s * 0x7fff, true);
+    }
+    return new Blob([buffer], { type: "audio/wav" });
+  }
+
+  // Downsample AudioBuffer to mono 16kHz and split into ~chunkSec WAV blobs (< ~10 MB each for Groq 25 MB limit)
+  async function extractAudioChunksFromFile(file, chunkSec = 240, onProgress) {
+    const targetRate = 16000;
+    const arrayBuf = await file.arrayBuffer();
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) throw new Error("ဒီ Browser မှာ Audio decode မလုပ်နိုင်ပါ။");
+    const ctx = new AudioCtx();
+    let decoded;
+    try {
+      decoded = await ctx.decodeAudioData(arrayBuf);
+    } finally {
+      ctx.close().catch(() => {});
+    }
+    const duration = decoded.duration;
+    const totalSamples = Math.ceil(duration * targetRate);
+    const offline = new OfflineAudioContext(1, totalSamples, targetRate);
+    const src = offline.createBufferSource();
+    src.buffer = decoded;
+    src.connect(offline.destination);
+    src.start(0);
+    if (onProgress) onProgress("အသံဖိုင်ကို Groq ပို့ဖို့ 16kHz ဖြင့် ပြင်ဆင်နေပါတယ်...");
+    const rendered = await offline.startRendering();
+    const pcm = rendered.getChannelData(0);
+
+    const samplesPerChunk = targetRate * chunkSec;
+    const chunks = [];
+    for (let start = 0, idx = 0; start < pcm.length; start += samplesPerChunk, idx++) {
+      const end = Math.min(pcm.length, start + samplesPerChunk);
+      const slice = pcm.subarray(start, end);
+      chunks.push({
+        index: idx,
+        offsetSec: start / targetRate,
+        blob: encodeMonoWav(slice, targetRate),
+        name: `chunk_${idx + 1}.wav`,
+      });
+    }
+    return { chunks, duration };
+  }
+
+  async function transcribeSingleGroq(blob, filename, settings, { onWait, signal } = {}) {
+    const pool = settings.groqApiKeys?.length ? settings.groqApiKeys : [settings.groqApiKey].filter(Boolean);
+    return callWithKeyPool(
+      pool,
+      async (key) => {
+        const form = new FormData();
+        form.append("file", blob, filename || "audio.wav");
+        form.append("model", settings.groqModel || "whisper-large-v3-turbo");
+        form.append("response_format", "verbose_json");
+        const res = await fetchWithRetry(
+          "https://api.groq.com/openai/v1/audio/transcriptions",
+          { method: "POST", headers: { Authorization: `Bearer ${key}` }, body: form },
+          { onWait, signal, maxRetries: 2 }
+        );
+        return res.json();
+      },
+      { onWait, signal, label: "Groq API" }
+    );
+  }
+
+  // Supports both small (<24MB direct) and large (>24MB auto-chunked 16kHz WAV) files
+  async function transcribeWithGroq(fileOrBlob, settings, { onWait, onChunk, signal } = {}) {
+    const pool = settings.groqApiKeys?.length ? settings.groqApiKeys : [settings.groqApiKey].filter(Boolean);
+    if (!pool.length) {
+      throw new Error("Groq API Key မထည့်ရသေးပါ။ Settings ထဲတွင် Groq Key ထည့်ပေးပါ။");
+    }
+
+    const directLimit = 22 * 1024 * 1024;
+    if (fileOrBlob.size <= directLimit) {
+      if (onChunk) onChunk(0, 1, "Groq whisper-large-v3-turbo နဲ့ စာပြောင်းနေပါတယ်...");
+      const data = await transcribeSingleGroq(fileOrBlob, fileOrBlob.name || "audio.mp4", settings, { onWait, signal });
+      const lines = (data.segments || []).map((s) => `[${Math.floor(s.start)}s-${Math.floor(s.end)}s] ${s.text.trim()}`);
+      return {
+        text: lines.length ? lines.join("\n") : data.text || "",
+        segments: data.segments || [],
+        duration: data.duration || 0,
+      };
+    }
+
+    // Large file: attempt in-browser 16kHz WAV chunk extraction
+    let extracted;
+    try {
+      extracted = await extractAudioChunksFromFile(fileOrBlob, 240, (msg) => onChunk && onChunk(0, 1, msg));
+    } catch {
+      throw new Error(
+        "ဒီဗီဒီယိုဖိုင်က 22 MB ထက်ကြီးပြီး ဖုန်း Browser RAM နဲ့ အသံခွဲမရပါ။ အသံသီးသန့် (.mp3/.m4a) ထုတ်ပြီး ထည့်ပါ၊ သို့မဟုတ် Settings ထဲ VPS Backend URL ချိတ်သုံးပါ။"
+      );
+    }
+
+    const allLines = [];
+    const allSegs = [];
+    const total = extracted.chunks.length;
+    for (let i = 0; i < total; i++) {
+      const ch = extracted.chunks[i];
+      if (onChunk) onChunk(i, total, `Groq နားထောင်နေပါတယ် — အပိုင်း ${i + 1}/${total}`);
+      const data = await transcribeSingleGroq(ch.blob, ch.name, settings, { onWait, signal });
+      (data.segments || []).forEach((s) => {
+        const st = s.start + ch.offsetSec;
+        const en = s.end + ch.offsetSec;
+        allSegs.push({ start: st, end: en, text: s.text });
+        allLines.push(`[${Math.floor(st)}s-${Math.floor(en)}s] ${String(s.text || "").trim()}`);
+      });
+      if (!data.segments?.length && data.text) {
+        allLines.push(`[${Math.floor(ch.offsetSec)}s] ${String(data.text).trim()}`);
+      }
+    }
+    return { text: allLines.join("\n"), segments: allSegs, duration: extracted.duration };
+  }
+
+  function extractJsonArray(text) {
+    const cleaned = (text || "").trim().replace(/^```json\s*/i, "").replace(/^```\s*/i, "").replace(/```$/i, "").trim();
+    try {
+      const parsed = JSON.parse(cleaned);
+      if (Array.isArray(parsed)) return parsed;
+      if (Array.isArray(parsed.segments)) return parsed.segments;
+    } catch {
+      const match = cleaned.match(/\[[\s\S]*\]/);
+      if (match) return JSON.parse(match[0]);
+    }
+    throw new Error("Gemini ထံမှ JSON format မှန်ကန်စွာ မရရှိပါ။ ပြန်ကြိုးစားပါ။");
+  }
+
+  async function callGeminiGenerate(parts, settings, { json = false, temperature = 0.7, onWait, signal } = {}) {
+    const pool = settings.geminiApiKeys?.length ? settings.geminiApiKeys : [settings.geminiApiKey].filter(Boolean);
+    const model = settings.geminiScriptModel || "gemini-2.5-flash";
+    const bodyObj = {
+      contents: [{ role: "user", parts }],
+      generationConfig: { temperature },
+    };
+    if (json) bodyObj.generationConfig.responseMimeType = "application/json";
+
+    return callWithKeyPool(
+      pool,
+      async (key) => {
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`;
+        const res = await fetchWithRetry(
+          url,
+          { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(bodyObj) },
+          { onWait, signal, maxRetries: 2 }
+        );
+        const data = await res.json();
+        return data?.candidates?.[0]?.content?.parts?.map((p) => p.text || "").join("") || "";
+      },
+      { onWait, signal, label: "Gemini API" }
+    );
+  }
+
+  // Summarize long transcripts (>12,000 chars) into structured plot beats before writing final 10-min recap
+  async function summarizeLongTranscript(transcript, settings, { onProgress, onWait, signal } = {}) {
+    const chunkSize = 10000;
+    const chunks = [];
+    for (let i = 0; i < transcript.length; i += chunkSize) {
+      chunks.push(transcript.slice(i, i + chunkSize));
+    }
+    const summaries = [];
+    for (let i = 0; i < chunks.length; i++) {
+      if (onProgress) onProgress(i, chunks.length, `ဇာတ်လမ်းအရှည် အနှစ်ချုပ်နေပါတယ် (${i + 1}/${chunks.length})...`);
+      const prompt = `Summarize this portion of a drama/movie transcript into chronological key plot beats with timestamps (in English or Burmese). Keep character names, twists, conflicts, and emotions accurate.\n\n${chunks[i]}`;
+      const s = await callGeminiGenerate([{ text: prompt }], settings, { temperature: 0.4, onWait, signal });
+      summaries.push(`--- Part ${i + 1} ---\n${s.trim()}`);
+    }
+    return summaries.join("\n\n");
+  }
+
+  async function generateScriptWithGemini({ project, transcript, keyFrames, settings, onProgress, onWait, signal }) {
+    const pool = settings.geminiApiKeys?.length ? settings.geminiApiKeys : [settings.geminiApiKey].filter(Boolean);
+    if (!pool.length) {
+      throw new Error("Gemini API Key မထည့်ရသေးပါ။ Settings ထဲတွင် Gemini Key ထည့်ပေးပါ။");
+    }
+
+    let usableTranscript = (transcript || "").trim();
+    if (usableTranscript.length > 12000 && (project.mode === "recap" || project.mode === "story_recap" || project.mode === "re_recap")) {
+      usableTranscript = await summarizeLongTranscript(usableTranscript, settings, { onProgress, onWait, signal });
+    }
+
+    const modeMap = {
+      recap: "Create an engaging Burmese movie/drama recap narration condensing the whole plot smoothly to match the target duration.",
+      dubbing: "Create a natural, lip-friendly Burmese dubbing translation matching each original spoken timestamp closely.",
+      subtitle: "Create clean, concise, easy-to-read Burmese subtitles matching each spoken timestamp.",
+      story_recap: "Create a vivid, emotionally engaging Burmese storytelling recap with strong narrative transitions.",
+      re_recap: "RE-RECAP / ORIGINAL REWRITE: The source transcript is ALREADY someone else's recap. Do NOT copy their phrasing or sentence structure. Invent a fresh compelling hook, reorder minor beats where natural, and completely rewrite it in original spoken Burmese with your own voice and copyright-safe wording.",
+    };
+
+    const styleMap = {
+      standard: "Natural conversational spoken Burmese (NOT stiff book-reading/formal literary tone). Speak like a skilled Burmese YouTube/TikTok recap narrator chatting warmly with viewers.",
+      story: "Warm, captivating storyteller Burmese tone with suspenseful pacing, vivid descriptions, and natural spoken connectors.",
+      quick: "Fast-paced, punchy, short-sentence spoken Burmese ideal for TikTok/Reels/Shorts with a strong opening hook.",
+      dramatic: "Intense, suspenseful, cinematic spoken Burmese tone that builds tension around conflicts and plot twists.",
+      comedy: "Light, witty, playful spoken Burmese tone with natural humor and expressive reactions without losing the plot.",
+      educational: "Clear, insightful spoken Burmese tone explaining character motives, themes, and key takeaways simply.",
+    };
+
+    const customStyleBlock = (project.customStyle || "").trim()
+      ? `\nOwner's Custom Narration Style (HIGHEST PRIORITY):\n${project.customStyle.trim()}\n`
+      : "";
+
+    const prompt = `You are a professional Burmese video scriptwriter for "Wai Hla Recap".
+Mode: ${modeMap[project.mode] || modeMap.recap}
+Style: ${styleMap[project.style] || styleMap.standard}${customStyleBlock}
+Target total duration: ~${project.targetMinutes} minutes (${Math.round((project.targetMinutes || 5) * 60)} seconds).
+Source video duration: ~${Math.round(project.durationSec || 60)} seconds.
+
+Transcript / Plot Notes:
+${usableTranscript || "(No transcript provided; rely on the attached key frames.)"}
+
+Return ONLY a valid JSON array of segment objects in natural spoken Burmese (Unicode Myanmar — avoid stiff reading/textbook prose!):
+[
+  {"start": 0, "end": 8, "narration": "..."}
+]
+Rules:
+- "start" and "end" must be numbers in seconds, strictly increasing and realistic.
+- For recap / story_recap / re_recap, each segment should be 1–2 spoken sentences (~5–12 seconds) pacing the full story smoothly up to ~${Math.round((project.targetMinutes || 5) * 60)}s.
+- For dubbing / subtitle, follow the original spoken timestamps closely.
+- Do not include markdown fences or extra commentary.`;
+
+    const parts = [{ text: prompt }];
+    for (const f of keyFrames || []) {
+      parts.push({ text: `Key frame at ~${f.time}s:` });
+      parts.push({ inlineData: { mimeType: "image/jpeg", data: f.base64 } });
+    }
+
+    const rawText = await callGeminiGenerate(parts, settings, { json: true, temperature: 0.78, onWait, signal });
+    const arr = extractJsonArray(rawText);
+    return arr.map((item, idx) => ({
+      start: Math.max(0, Number(item.start ?? idx * 5)),
+      end: Math.max(Number(item.start ?? idx * 5) + 1, Number(item.end ?? (idx + 1) * 5)),
+      narration: String(item.narration || "").trim(),
+    }));
+  }
+
+  function pcmBytesToInt16(bytes) {
+    const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+    const out = new Int16Array(Math.floor(bytes.byteLength / 2));
+    for (let i = 0; i < out.length; i++) out[i] = view.getInt16(i * 2, true);
+    return out;
+  }
+
+  function int16ToWavBlob(int16, sampleRate = 24000) {
+    const buffer = new ArrayBuffer(44 + int16.length * 2);
+    const view = new DataView(buffer);
+    const writeStr = (off, str) => { for (let i = 0; i < str.length; i++) view.setUint8(off + i, str.charCodeAt(i)); };
+    writeStr(0, "RIFF");
+    view.setUint32(4, 36 + int16.length * 2, true);
+    writeStr(8, "WAVE");
+    writeStr(12, "fmt ");
+    view.setUint32(16, 16, true);
+    view.setUint16(20, 1, true);
+    view.setUint16(22, 1, true);
+    view.setUint32(24, sampleRate, true);
+    view.setUint32(28, sampleRate * 2, true);
+    view.setUint16(32, 2, true);
+    view.setUint16(34, 16, true);
+    writeStr(36, "data");
+    view.setUint32(40, int16.length * 2, true);
+    new Int16Array(buffer, 44).set(int16);
+    return new Blob([buffer], { type: "audio/wav" });
+  }
+
+  async function synthesizeGeminiPcm({ text, voice, settings, onWait, signal }) {
+    const pool = settings.geminiApiKeys?.length ? settings.geminiApiKeys : [settings.geminiApiKey].filter(Boolean);
+    const model = settings.geminiTtsModel || "gemini-3.8-flash-tts";
+    const ttsVoice = ["Kore", "Aoede", "Charon", "Fenrir", "Puck"].includes(voice) ? voice : "Kore";
+
+    return callWithKeyPool(
+      pool,
+      async (key) => {
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`;
+        const res = await fetchWithRetry(
+          url,
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text }] }],
+              generationConfig: {
+                responseModalities: ["AUDIO"],
+                speechConfig: {
+                  voiceConfig: { prebuiltVoiceConfig: { voiceName: ttsVoice } },
+                },
+              },
+            }),
+          },
+          { onWait, signal, maxRetries: 2 }
+        );
+        const data = await res.json();
+        const inline = data?.candidates?.[0]?.content?.parts?.[0]?.inlineData;
+        if (!inline || !inline.data) {
+          throw new Error("Gemini TTS ထံမှ အသံဖိုင် မရရှိပါ။ Model name ကို Settings တွင် စစ်ဆေးပါ။");
+        }
+        const binStr = atob(inline.data);
+        const bytes = new Uint8Array(binStr.length);
+        for (let i = 0; i < binStr.length; i++) bytes[i] = binStr.charCodeAt(i);
+        // Strip WAV header if Gemini returned audio/wav
+        if ((inline.mimeType || "").includes("wav") && bytes.length > 44) {
+          return { pcm: pcmBytesToInt16(bytes.subarray(44)), sampleRate: 24000 };
+        }
+        return { pcm: pcmBytesToInt16(bytes), sampleRate: 24000 };
+      },
+      { onWait, signal, label: "Gemini TTS" }
+    );
+  }
+
+  async function synthesizeWithGeminiTts(opts) {
+    const { pcm, sampleRate } = await synthesizeGeminiPcm(opts);
+    return int16ToWavBlob(pcm, sampleRate);
+  }
+
+  // Batch-synthesize an array of script segments into one stitched WAV Blob with natural pause
+  async function synthesizeSegmentsBatch(segments, { voice, pauseMs = 350, settings, onProgress, onWait, signal } = {}) {
+    const valid = (segments || []).filter((s) => (s.narration || "").trim());
+    if (!valid.length) throw new Error("အသံထုတ်ရန် ဇာတ်ညွှန်း မရှိသေးပါ။");
+    const sampleRate = 24000;
+    const pauseSamples = Math.round((pauseMs / 1000) * sampleRate);
+    const chunks = [];
+    let totalLen = 0;
+
+    for (let i = 0; i < valid.length; i++) {
+      if (onProgress) onProgress(i, valid.length, `အသံထုတ်နေပါတယ် ${i + 1}/${valid.length}...`);
+      const { pcm } = await synthesizeGeminiPcm({ text: valid[i].narration.trim(), voice, settings, onWait, signal });
+      chunks.push(pcm);
+      totalLen += pcm.length;
+      if (i < valid.length - 1 && pauseSamples > 0) {
+        chunks.push(new Int16Array(pauseSamples));
+        totalLen += pauseSamples;
+      }
+    }
+    const merged = new Int16Array(totalLen);
+    let offset = 0;
+    for (const c of chunks) { merged.set(c, offset); offset += c.length; }
+    if (onProgress) onProgress(valid.length, valid.length, "အသံဖိုင် ပေါင်းစပ်ပြီးပါပြီ။");
+    return int16ToWavBlob(merged, sampleRate);
+  }
+
+  async function vpsRequest(path, options = {}, settings) {
+    const base = (settings.vpsUrl || "").replace(/\/+$/, "");
+    if (!base) throw new Error("VPS Server URL မချိတ်ဆက်ရသေးပါ။");
+    return fetchWithRetry(`${base}${path}`, { ...options, credentials: "include" });
+  }
+
+  window.WHRApi = {
+    fetchWithRetry,
+    callWithKeyPool,
+    sampleKeyFrames,
+    transcribeWithGroq,
+    generateScriptWithGemini,
+    synthesizeWithGeminiTts,
+    synthesizeSegmentsBatch,
+    vpsRequest,
+  };
+})();
+
+</script>
+<script>
+// Wai Hla Recap v4.0.0 — Clean Studio Preview, Full Crop/Canvas Ratios, Resizable Blur Boxes (1-3), Logo, Cover, Effects & Presets
+(function () {
+  let getProject = () => null;
+  let savePatch = () => {};
+  let toast = () => {};
+  let activeTool = "crop";
+
+  const RATIO_MAP = {
+    orig: { label: "မူရင်း", cls: "ar-orig", res: "Auto × Auto" },
+    "9:16": { label: "9:16", cls: "ar-9-16", res: "1080 × 1920" },
+    "1:1": { label: "1:1", cls: "ar-1-1", res: "1080 × 1080" },
+    "3:4": { label: "3:4", cls: "ar-3-4", res: "1080 × 1440" },
+    "4:3": { label: "4:3", cls: "ar-4-3", res: "1440 × 1080" },
+    "16:9": { label: "16:9", cls: "ar-16-9", res: "1920 × 1080" },
+  };
+
+  function init(hooks) {
+    getProject = hooks.getProject;
+    savePatch = hooks.savePatch;
+    toast = hooks.toast;
+  }
+
+  function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
+
+  function attachDrag(el, container, onMove) {
+    let dragging = false, sx = 0, sy = 0, ox = 0, oy = 0;
+    el.addEventListener("pointerdown", (e) => {
+      if (e.target.classList.contains("resize-handle")) return;
+      dragging = true; el.setPointerCapture(e.pointerId);
+      const r = container.getBoundingClientRect();
+      sx = e.clientX; sy = e.clientY;
+      ox = ((parseFloat(el.style.left) || 0) / 100) * r.width;
+      oy = ((parseFloat(el.style.top) || 0) / 100) * r.height;
+      e.stopPropagation();
+    });
+    el.addEventListener("pointermove", (e) => {
+      if (!dragging) return;
+      const r = container.getBoundingClientRect();
+      const maxX = Math.max(0, r.width - el.offsetWidth);
+      const maxY = Math.max(0, r.height - el.offsetHeight);
+      const nx = clamp(ox + (e.clientX - sx), 0, maxX);
+      const ny = clamp(oy + (e.clientY - sy), 0, maxY);
+      onMove(r.width ? nx / r.width : 0, r.height ? ny / r.height : 0);
+    });
+    const end = () => { dragging = false; };
+    el.addEventListener("pointerup", end);
+    el.addEventListener("pointercancel", end);
+  }
+
+  function attachResize(handle, boxEl, container, onResize) {
+    let resizing = false, sx = 0, sy = 0, ow = 0, oh = 0;
+    handle.addEventListener("pointerdown", (e) => {
+      resizing = true; handle.setPointerCapture(e.pointerId);
+      sx = e.clientX; sy = e.clientY;
+      ow = boxEl.offsetWidth; oh = boxEl.offsetHeight;
+      e.stopPropagation();
+    });
+    handle.addEventListener("pointermove", (e) => {
+      if (!resizing) return;
+      const r = container.getBoundingClientRect();
+      const leftPx = ((parseFloat(boxEl.style.left) || 0) / 100) * r.width;
+      const topPx = ((parseFloat(boxEl.style.top) || 0) / 100) * r.height;
+      const nw = clamp(ow + (e.clientX - sx), 36, r.width - leftPx);
+      const nh = clamp(oh + (e.clientY - sy), 24, r.height - topPx);
+      onResize(r.width ? nw / r.width : 0.3, r.height ? nh / r.height : 0.12);
+    });
+    const end = () => { resizing = false; };
+    handle.addEventListener("pointerup", end);
+    handle.addEventListener("pointercancel", end);
+  }
+
+  function updateCheckBadges(cfg) {
+    const set = (id, on) => { const el = document.getElementById(id); if (el) el.textContent = on ? "✓" : ""; };
+    set("chk-crop", cfg.cropEnabled || cfg.canvasRatio !== "orig");
+    set("chk-sub", cfg.subtitle?.enabled);
+    set("chk-blur", (cfg.blurBoxes || []).length > 0);
+    set("chk-logo", cfg.logo?.enabled && !!cfg.logo?.dataUrl);
+    set("chk-cover", cfg.cover?.enabled && !!cfg.cover?.text);
+    set("chk-effects", cfg.effects?.recapEnhance || cfg.effects?.flip || cfg.effects?.watermarkEnabled || cfg.effects?.marqueeEnabled);
+  }
+
+  function renderPreview() {
+    const p = getProject();
+    const cfg = (p && p.editConfig) || window.WHRStore.defaultEditConfig();
+    const frame = document.getElementById("canvasVideoFrame");
+    const bgLayer = document.getElementById("canvasBgLayer");
+    const layer = document.getElementById("overlayLayer");
+    const vid = document.getElementById("previewVideo");
+    const resBadge = document.getElementById("previewResBadge");
+    if (!frame || !layer) return;
+
+    const arInfo = RATIO_MAP[cfg.canvasRatio] || RATIO_MAP["9:16"];
+    frame.className = `canvas-video-frame ${arInfo.cls}`;
+    if (resBadge) resBadge.textContent = arInfo.res;
+
+    // Background mode (Blur / Black / Color)
+    if (cfg.bgMode === "color") {
+      bgLayer.style.background = cfg.bgColor || "#000000";
+      bgLayer.style.filter = "none";
+    } else if (cfg.bgMode === "black") {
+      bgLayer.style.background = "#000000";
+      bgLayer.style.filter = "none";
+    } else {
+      bgLayer.style.background = "linear-gradient(135deg, #0b1b3a 0%, #1d3b66 50%, #091326 100%)";
+      bgLayer.style.filter = `blur(${Math.round((cfg.bgBlur || 40) * 0.25)}px)`;
+    }
+
+    // Effects: flip & enhance
+    if (vid) {
+      vid.classList.toggle("flipped", !!(cfg.effects && cfg.effects.flip));
+      vid.style.filter = cfg.effects && cfg.effects.recapEnhance ? "contrast(1.08) saturate(1.15) brightness(1.03)" : "none";
+    }
+
+    layer.innerHTML = "";
+    updateCheckBadges(cfg);
+
+    // Crop overlay
+    if (cfg.cropEnabled) {
+      const c = cfg.crop || { x: 0.05, y: 0.05, w: 0.9, h: 0.9 };
+      const box = document.createElement("div");
+      box.className = "ov-item ov-crop";
+      box.style.left = `${clamp(c.x, 0, 0.9) * 100}%`;
+      box.style.top = `${clamp(c.y, 0, 0.9) * 100}%`;
+      box.style.width = `${clamp(c.w, 0.2, 1) * 100}%`;
+      box.style.height = `${clamp(c.h, 0.2, 1) * 100}%`;
+      const handle = document.createElement("div"); handle.className = "resize-handle";
+      box.appendChild(handle);
+      attachDrag(box, layer, (x, y) => {
+        c.x = Number(x.toFixed(3)); c.y = Number(y.toFixed(3));
+        box.style.left = `${c.x * 100}%`; box.style.top = `${c.y * 100}%`;
+        savePatch({ editConfig: cfg });
+      });
+      attachResize(handle, box, layer, (w, h) => {
+        c.w = Number(clamp(w, 0.2, 1).toFixed(3)); c.h = Number(clamp(h, 0.2, 1).toFixed(3));
+        box.style.width = `${c.w * 100}%`; box.style.height = `${c.h * 100}%`;
+        savePatch({ editConfig: cfg });
+      });
+      layer.appendChild(box);
+    }
+
+    // Blur boxes (1-3, properly clamped & resizable!)
+    (cfg.blurBoxes || []).forEach((b, idx) => {
+      b.w = clamp(Number(b.w) || 0.55, 0.12, 0.98);
+      b.h = clamp(Number(b.h) || 0.14, 0.06, 0.65);
+      b.x = clamp(Number(b.x) || 0.1, 0, 1 - b.w);
+      b.y = clamp(Number(b.y) || 0.65, 0, 1 - b.h);
+
+      const box = document.createElement("div");
+      box.className = `ov-item ov-blur${b.feather ? " feathered" : ""}`;
+      box.style.left = `${b.x * 100}%`;
+      box.style.top = `${b.y * 100}%`;
+      box.style.width = `${b.w * 100}%`;
+      box.style.height = `${b.h * 100}%`;
+      box.style.backdropFilter = `blur(${Math.round((b.strength || 16) * 0.6)}px)`;
+
+      const tag = document.createElement("span");
+      tag.className = "ov-blur-tag";
+      tag.textContent = `Blur ${idx + 1}`;
+      box.appendChild(tag);
+
+      const handle = document.createElement("div");
+      handle.className = "resize-handle";
+      box.appendChild(handle);
+
+      attachDrag(box, layer, (x, y) => {
+        b.x = Number(x.toFixed(3)); b.y = Number(y.toFixed(3));
+        box.style.left = `${b.x * 100}%`; box.style.top = `${b.y * 100}%`;
+        savePatch({ editConfig: cfg });
+      });
+      attachResize(handle, box, layer, (w, h) => {
+        b.w = Number(clamp(w, 0.12, 1 - b.x).toFixed(3));
+        b.h = Number(clamp(h, 0.06, 1 - b.y).toFixed(3));
+        box.style.width = `${b.w * 100}%`; box.style.height = `${b.h * 100}%`;
+        savePatch({ editConfig: cfg });
+      });
+      layer.appendChild(box);
+    });
+
+    // Logo
+    if (cfg.logo?.enabled && cfg.logo.dataUrl) {
+      const l = cfg.logo;
+      const el = document.createElement("div");
+      el.className = "ov-item ov-logo";
+      el.style.left = `${clamp(l.x, 0, 0.85) * 100}%`;
+      el.style.top = `${clamp(l.y, 0, 0.85) * 100}%`;
+      el.style.width = `${clamp(l.w, 0.1, 0.5) * 100}%`;
+      el.style.opacity = String(l.opacity ?? 0.92);
+      el.innerHTML = `<img src="${l.dataUrl}" alt="Logo" />`;
+      attachDrag(el, layer, (x, y) => {
+        l.x = Number(x.toFixed(3)); l.y = Number(y.toFixed(3));
+        el.style.left = `${l.x * 100}%`; el.style.top = `${l.y * 100}%`;
+        savePatch({ editConfig: cfg });
+      });
+      layer.appendChild(el);
+    }
+
+    // Cover text
+    if (cfg.cover?.enabled && cfg.cover.text) {
+      const cov = document.createElement("div");
+      cov.className = "ov-cover";
+      cov.style.color = cfg.cover.color || "#fde047";
+      cov.textContent = cfg.cover.text;
+      layer.appendChild(cov);
+    }
+
+    // Watermark
+    if (cfg.effects?.watermarkEnabled && cfg.effects.watermarkText) {
+      const wm = document.createElement("div");
+      wm.className = "ov-item ov-watermark";
+      wm.textContent = cfg.effects.watermarkText;
+      wm.style.left = `${clamp(cfg.effects.watermarkX ?? 0.05, 0, 0.8) * 100}%`;
+      wm.style.top = `${clamp(cfg.effects.watermarkY ?? 0.06, 0, 0.9) * 100}%`;
+      attachDrag(wm, layer, (x, y) => {
+        cfg.effects.watermarkX = Number(x.toFixed(3));
+        cfg.effects.watermarkY = Number(y.toFixed(3));
+        wm.style.left = `${cfg.effects.watermarkX * 100}%`;
+        wm.style.top = `${cfg.effects.watermarkY * 100}%`;
+        savePatch({ editConfig: cfg });
+      });
+      layer.appendChild(wm);
+    }
+
+    // Scrolling marquee (ပြေးစာ)
+    if (cfg.effects?.marqueeEnabled && cfg.effects.marqueeText) {
+      const mq = document.createElement("div");
+      mq.className = "ov-marquee";
+      mq.style[cfg.effects.marqueePos === "top" ? "top" : "bottom"] = "2%";
+      mq.innerHTML = `<span>${cfg.effects.marqueeText}</span>`;
+      layer.appendChild(mq);
+    }
+
+    // Subtitle preview (full box customization + live time-sync!)
+    if (cfg.subtitle?.enabled) {
+      const s = { ...window.WHRStore.defaultEditConfig().subtitle, ...cfg.subtitle };
+      const sub = document.createElement("div");
+      sub.className = "ov-item ov-subtitle";
+      sub.id = "liveSubtitleOverlay";
+      const curT = vid && vid.currentTime ? vid.currentTime : 0;
+      const segs = p?.segments || [];
+      const activeSeg = segs.find((g) => curT >= Number(g.start) && curT <= Number(g.end)) || segs[0];
+      const sample = (activeSeg && activeSeg.narration) || "ဒါက စာတန်း နမူနာ ဖြစ်ပါတယ်";
+      sub.textContent = sample.slice(0, 120);
+      sub.style.top = `${clamp(s.y ?? 0.78, 0.05, 0.90) * 100}%`;
+      sub.style.fontSize = `${s.fontSize || 15}px`;
+      sub.style.fontFamily = `"${s.font || "Noto Sans Myanmar"}", sans-serif`;
+      sub.style.color = s.color || "#ffffff";
+      sub.style.textAlign = s.align || "center";
+      sub.style.lineHeight = String(s.lineHeight || 1.4);
+      sub.style.padding = `${s.paddingY ?? 6}px ${s.paddingX ?? 12}px`;
+      sub.style.borderRadius = `${s.borderRadius ?? 8}px`;
+      if (s.boxWidth === "fixed") {
+        sub.style.width = `${clamp(s.boxWidthPct || 86, 30, 98)}%`;
+        sub.style.maxWidth = "98%";
+      } else {
+        sub.style.width = "fit-content";
+        sub.style.maxWidth = "92%";
+      }
+      const hex = (s.bgColor || "#000000").replace("#", "");
+      const fullHex = hex.length === 3 ? hex.split("").map((c) => c + c).join("") : hex.padEnd(6, "0").slice(0, 6);
+      const r = parseInt(fullHex.slice(0, 2), 16) || 0;
+      const g = parseInt(fullHex.slice(2, 4), 16) || 0;
+      const b = parseInt(fullHex.slice(4, 6), 16) || 0;
+      const showBox = s.boxEnabled !== false && s.style === "box";
+      if (showBox) {
+        sub.style.background = `rgba(${r},${g},${b},${clamp(s.bgOpacity ?? 0.65, 0, 1)})`;
+      } else {
+        sub.style.background = "transparent";
+      }
+      if (s.outlineEnabled !== false && (s.outlineWidth ?? 2) > 0) {
+        const oc = s.outlineColor || "#000000";
+        const ow = s.outlineWidth ?? 2;
+        sub.style.textShadow = `0 ${ow}px ${ow * 2}px ${oc}, 0 0 ${ow + 1}px ${oc}, 1px 1px 0 ${oc}, -1px -1px 0 ${oc}`;
+      } else {
+        sub.style.textShadow = "none";
+      }
+      attachDrag(sub, layer, (_x, y) => {
+        cfg.subtitle.y = Number(clamp(y, 0.05, 0.90).toFixed(3));
+        sub.style.top = `${cfg.subtitle.y * 100}%`;
+        savePatch({ editConfig: cfg });
+      });
+      layer.appendChild(sub);
+    }
+  }
+
+  function renderStudioTool(tool) {
+    if (tool === "sub") {
+      activeTool = "crop";
+      document.querySelector('.nav-tab[data-tab="subtitle"]')?.click();
+      return;
+    }
+    activeTool = tool || activeTool;
+    if (activeTool === "sub") activeTool = "crop";
+    document.querySelectorAll(".studio-tool[data-stool]").forEach((b) => {
+      b.classList.toggle("active", b.dataset.stool === activeTool);
+    });
+    const card = document.getElementById("studioDetailCard");
+    if (!card) return;
+    const p = getProject();
+    if (!p) { card.innerHTML = `<p class="help">Media tab ကနေ Video တစ်ခု အရင်ရွေးပါ။</p>`; return; }
+    const cfg = p.editConfig || window.WHRStore.defaultEditConfig();
+    const save = () => { savePatch({ editConfig: cfg }); renderPreview(); };
+
+    if (activeTool === "crop") {
+      const cropRatios = ["free", "orig", "9:16", "1:1", "3:4", "4:3", "16:9"];
+      const outRatios = ["orig", "9:16", "1:1", "3:4", "4:3", "16:9"];
+      const label = (r) => r === "free" ? "Free" : r === "orig" ? "မူရင်း" : r;
+      card.innerHTML = `
+        <div class="toggle-row">
+          <div><strong>Crop သုံးမယ်</strong><p class="help">ဖြတ်ပြီး အချိုးပြောင်း</p></div>
+          <div class="switch ${cfg.cropEnabled ? "on" : ""}" id="cropToggle"></div>
+        </div>
+        <div class="field"><label>ဖြတ်မယ့် အချိုး</label>
+          <div class="grid-4">${cropRatios.map((r) => `<button class="ratio-chip ${cfg.cropRatio === r ? "active" : ""}" data-cr="${r}">${label(r)}</button>`).join("")}</div>
+        </div>
+        <div class="field"><label>ထွက်မယ့် video အချိုး (Canvas)</label>
+          <div class="grid-3">${outRatios.map((r) => `<button class="ratio-chip ${cfg.canvasRatio === r ? "active" : ""}" data-ar="${r}">${label(r)}</button>`).join("")}</div>
+        </div>
+        <div class="field"><label>နောက်ခံ (Background)</label>
+          <div class="grid-3">
+            <button class="ratio-chip ${cfg.bgMode === "blur" ? "active" : ""}" data-bgm="blur">Blur</button>
+            <button class="ratio-chip ${cfg.bgMode === "black" ? "active" : ""}" data-bgm="black">အမည်း</button>
+            <button class="ratio-chip ${cfg.bgMode === "color" ? "active" : ""}" data-bgm="color">အရောင်</button>
+          </div>
+        </div>
+        ${cfg.bgMode === "color" ? `<div class="field"><label>နောက်ခံအရောင်</label><input class="input" type="color" id="bgColorInp" value="${cfg.bgColor || "#000000"}" /></div>` : ""}
+        ${cfg.bgMode === "blur" ? `<div class="field"><label>နောက်ခံ blur</label><div class="slider-row"><input id="bgBlurSl" type="range" min="0" max="100" value="${cfg.bgBlur || 40}"><span class="slider-val" id="bgBlurVal">${cfg.bgBlur || 40}</span></div></div>` : ""}
+        <div class="grid-2" style="margin-top:4px;">
+          <button class="btn btn-secondary btn-sm" id="resetCropBtn">↺ Crop ပြန်ချိန်</button>
+          <button class="btn btn-primary btn-sm" id="saveCropBtn">✓ သိမ်းမည်</button>
+        </div>
+      `;
+      card.querySelector("#cropToggle").onclick = () => { cfg.cropEnabled = !cfg.cropEnabled; save(); renderStudioTool("crop"); };
+      card.querySelector("#resetCropBtn").onclick = () => {
+        cfg.cropEnabled = false;
+        cfg.cropRatio = "orig";
+        cfg.canvasRatio = "9:16";
+        cfg.crop = { x: 0.05, y: 0.05, w: 0.9, h: 0.9 };
+        cfg.bgMode = "blur";
+        cfg.bgBlur = 40;
+        save();
+        toast("Crop ကို မူရင်းအတိုင်း ပြန်ချိန်ပြီးပါပြီ။");
+        renderStudioTool("crop");
+      };
+      card.querySelector("#saveCropBtn").onclick = () => { save(); toast("Crop ဆက်တင် သိမ်းပြီးပါပြီ။"); };
+      card.querySelectorAll("[data-cr]").forEach((b) => b.onclick = () => {
+        cfg.cropRatio = b.dataset.cr; cfg.cropEnabled = true;
+        if (b.dataset.cr === "16:9") cfg.crop = { x: 0.05, y: 0.28, w: 0.9, h: 0.44 };
+        else if (b.dataset.cr === "1:1") cfg.crop = { x: 0.1, y: 0.2, w: 0.8, h: 0.6 };
+        else cfg.crop = { x: 0.05, y: 0.05, w: 0.9, h: 0.9 };
+        save(); renderStudioTool("crop");
+      });
+      card.querySelectorAll("[data-ar]").forEach((b) => b.onclick = () => { cfg.canvasRatio = b.dataset.ar; save(); renderStudioTool("crop"); });
+      card.querySelectorAll("[data-bgm]").forEach((b) => b.onclick = () => { cfg.bgMode = b.dataset.bgm; save(); renderStudioTool("crop"); });
+      const col = card.querySelector("#bgColorInp"); if (col) col.oninput = (e) => { cfg.bgColor = e.target.value; save(); };
+      const bl = card.querySelector("#bgBlurSl"); if (bl) bl.oninput = (e) => { cfg.bgBlur = Number(e.target.value); card.querySelector("#bgBlurVal").textContent = cfg.bgBlur; save(); };
+    } else if (activeTool === "blur") {
+      const boxes = cfg.blurBoxes || [];
+      card.innerHTML = `
+        <div class="card-head"><h3>Blur boxes (${boxes.length}/3)</h3><button class="btn btn-soft btn-sm" id="addBlurBoxBtn" ${boxes.length >= 3 ? "disabled" : ""}>+ Blur box ထည့်မည်</button></div>
+        <p class="help">Preview ပေါ်က Blur box ကို လက်နဲ့ ဆွဲရွှေ့၊ အောက်ညာဘက်ထောင့်ဖြူလေးကို ဆွဲချဲ့/ချုံ့နိုင်ပါတယ်။</p>
+        ${boxes.map((b, i) => `
+          <div class="seg-item">
+            <div class="card-head"><strong>Blur box ${i + 1} (${Math.round(b.w * 100)}% × ${Math.round(b.h * 100)}%)</strong><button class="btn btn-danger btn-sm" data-delb="${i}">🗑️ ဖျက်</button></div>
+            <div class="field"><label>Blur strength</label><div class="slider-row"><input type="range" min="4" max="40" value="${b.strength || 16}" data-bstr="${i}"><span class="slider-val" id="bstrv-${i}">${b.strength || 16}</span></div></div>
+            <div class="toggle-row"><div><strong>Feather</strong><span class="help" style="display:block;">အနားကို ပျော့ပျော့လေး ဝါးမယ်</span></div><div class="switch ${b.feather ? "on" : ""}" data-bfea="${i}"></div></div>
+          </div>
+        `).join("")}
+      `;
+      card.querySelector("#addBlurBoxBtn").onclick = () => {
+        if (boxes.length >= 3) return;
+        cfg.blurBoxes = [...boxes, { x: 0.12, y: 0.65 - boxes.length * 0.16, w: 0.72, h: 0.14, strength: 16, feather: true }];
+        save(); renderStudioTool("blur");
+      };
+      card.querySelectorAll("[data-delb]").forEach((btn) => btn.onclick = () => { cfg.blurBoxes.splice(Number(btn.dataset.delb), 1); save(); renderStudioTool("blur"); });
+      card.querySelectorAll("[data-bstr]").forEach((sl) => sl.oninput = (e) => {
+        const i = Number(e.target.dataset.bstr); cfg.blurBoxes[i].strength = Number(e.target.value);
+        card.querySelector(`#bstrv-${i}`).textContent = e.target.value; save();
+      });
+      card.querySelectorAll("[data-bfea]").forEach((sw) => sw.onclick = () => {
+        const i = Number(sw.dataset.bfea); cfg.blurBoxes[i].feather = !cfg.blurBoxes[i].feather; save(); renderStudioTool("blur");
+      });
+    } else if (activeTool === "logo") {
+      card.innerHTML = `
+        <div class="toggle-row"><strong>Logo ဖွင့်မည်</strong><div class="switch ${cfg.logo.enabled ? "on" : ""}" id="logoSw"></div></div>
+        <label class="btn btn-secondary btn-block" style="cursor:pointer;">Logo ဖိုင် ရွေးမယ် (PNG · 8 MB အထိ)<input type="file" id="logoInp" accept="image/*" hidden /></label>
+        <div class="field"><label>အရွယ်အစား</label><div class="slider-row"><input id="logoW" type="range" min="0.1" max="0.5" step="0.02" value="${cfg.logo.w}"><span class="slider-val">${Math.round(cfg.logo.w * 100)}%</span></div></div>
+        <div class="field"><label>Opacity</label><div class="slider-row"><input id="logoOp" type="range" min="0.2" max="1" step="0.05" value="${cfg.logo.opacity}"><span class="slider-val">${Math.round(cfg.logo.opacity * 100)}%</span></div></div>
+      `;
+      card.querySelector("#logoSw").onclick = () => { cfg.logo.enabled = !cfg.logo.enabled; save(); renderStudioTool("logo"); };
+      card.querySelector("#logoInp").onchange = (e) => {
+        const f = e.target.files?.[0]; if (!f) return;
+        const r = new FileReader(); r.onload = () => { cfg.logo.dataUrl = r.result; cfg.logo.enabled = true; save(); toast("Logo ထည့်ပြီးပါပြီ။"); renderStudioTool("logo"); }; r.readAsDataURL(f);
+      };
+      card.querySelector("#logoW").oninput = (e) => { cfg.logo.w = Number(e.target.value); save(); };
+      card.querySelector("#logoOp").oninput = (e) => { cfg.logo.opacity = Number(e.target.value); save(); };
+    } else if (activeTool === "cover") {
+      card.innerHTML = `
+        <div class="toggle-row"><strong>Cover Title ဖွင့်မည်</strong><div class="switch ${cfg.cover.enabled ? "on" : ""}" id="covSw"></div></div>
+        <div class="field"><label>ခေါင်းစဉ် စာသား</label><input class="input" id="covTxt" value="${(cfg.cover.text || "").replace(/"/g, "&quot;")}" placeholder="ဥပမာ - အံ့သြဖွယ် ဖြစ်ရပ်မှန်" /></div>
+        <div class="field"><label>အရောင်</label><input class="input" type="color" id="covCol" value="${cfg.cover.color || "#fde047"}" /></div>
+      `;
+      card.querySelector("#covSw").onclick = () => { cfg.cover.enabled = !cfg.cover.enabled; save(); renderStudioTool("cover"); };
+      card.querySelector("#covTxt").oninput = (e) => { cfg.cover.text = e.target.value; save(); };
+      card.querySelector("#covCol").oninput = (e) => { cfg.cover.color = e.target.value; save(); };
+    } else if (activeTool === "effects") {
+      const ef = cfg.effects || {};
+      card.innerHTML = `
+        <div class="toggle-row"><div><strong>Recap Effects</strong><span class="help" style="display:block;">အရောင်နဲ့ sharpness ပိုကြည်အောင်</span></div><div class="switch ${ef.recapEnhance ? "on" : ""}" id="efEnh"></div></div>
+        <div class="toggle-row"><div><strong>Flip</strong><span class="help" style="display:block;">Video ကို ဘယ်ညာ လှန်မယ်</span></div><div class="switch ${ef.flip ? "on" : ""}" id="efFlip"></div></div>
+        <div class="toggle-row"><strong>Watermark စာသား</strong><div class="switch ${ef.watermarkEnabled ? "on" : ""}" id="efWmSw"></div></div>
+        <input class="input" id="efWmTxt" value="${(ef.watermarkText || "").replace(/"/g, "&quot;")}" placeholder="@mychannel" />
+        <div class="toggle-row"><div><strong>ပြေးစာ (Scrolling Banner)</strong><span class="help" style="display:block;">အပေါ်/အောက် ပြေးနေတဲ့စာ</span></div><div class="switch ${ef.marqueeEnabled ? "on" : ""}" id="efMqSw"></div></div>
+        <input class="input" id="efMqTxt" value="${(ef.marqueeText || "").replace(/"/g, "&quot;")}" placeholder="Subscribe လုပ်ပြီး အားပေးကြပါဦး" />
+        <div class="grid-2">
+          <button class="ratio-chip ${ef.marqueePos === "top" ? "active" : ""}" data-mqp="top">အပေါ်</button>
+          <button class="ratio-chip ${ef.marqueePos !== "top" ? "active" : ""}" data-mqp="bottom">အောက်</button>
+        </div>
+      `;
+      card.querySelector("#efEnh").onclick = () => { ef.recapEnhance = !ef.recapEnhance; cfg.effects = ef; save(); renderStudioTool("effects"); };
+      card.querySelector("#efFlip").onclick = () => { ef.flip = !ef.flip; cfg.effects = ef; save(); renderStudioTool("effects"); };
+      card.querySelector("#efWmSw").onclick = () => { ef.watermarkEnabled = !ef.watermarkEnabled; cfg.effects = ef; save(); renderStudioTool("effects"); };
+      card.querySelector("#efWmTxt").oninput = (e) => { ef.watermarkText = e.target.value; cfg.effects = ef; save(); };
+      card.querySelector("#efMqSw").onclick = () => { ef.marqueeEnabled = !ef.marqueeEnabled; cfg.effects = ef; save(); renderStudioTool("effects"); };
+      card.querySelector("#efMqTxt").oninput = (e) => { ef.marqueeText = e.target.value; cfg.effects = ef; save(); };
+      card.querySelectorAll("[data-mqp]").forEach((b) => b.onclick = () => { ef.marqueePos = b.dataset.mqp; cfg.effects = ef; save(); renderStudioTool("effects"); });
+
+    } else if (activeTool === "preset") {
+      const presets = window.WHRStore.getPresets();
+      const defId = window.WHRStore.getDefaultPresetId();
+      card.innerHTML = `
+        <div style="display:flex; gap:8px;">
+          <input class="input" id="preName" placeholder="Preset အမည်" />
+          <button class="btn btn-primary btn-sm" id="preSave">သိမ်း</button>
+        </div>
+        ${presets.map((pr) => `
+          <div class="api-key-row">
+            <div><strong>${pr.name}</strong><div class="help">${pr.config.canvasRatio || "9:16"}${pr.id === defId ? " · Default" : ""}</div></div>
+            <div style="display:flex; gap:5px;">
+              <button class="btn btn-soft btn-sm" data-puse="${pr.id}">သုံးမယ်</button>
+              <button class="btn btn-secondary btn-sm" data-pdef="${pr.id}">★</button>
+              <button class="btn btn-danger btn-sm" data-pdel="${pr.id}">🗑️</button>
+            </div>
+          </div>
+        `).join("") || '<p class="help">သိမ်းထားတဲ့ Preset မရှိသေးပါ။</p>'}
+      `;
+      card.querySelector("#preSave").onclick = () => {
+        const name = card.querySelector("#preName").value.trim();
+        if (!name) return toast("Preset အမည် ရိုက်ထည့်ပါ။", true);
+        window.WHRStore.savePreset(name, JSON.parse(JSON.stringify(cfg)));
+        toast("Preset သိမ်းပြီးပါပြီ။"); renderStudioTool("preset");
+      };
+      card.querySelectorAll("[data-puse]").forEach((b) => b.onclick = () => {
+        const found = window.WHRStore.getPresets().find((x) => x.id === b.dataset.puse);
+        if (found) { savePatch({ editConfig: JSON.parse(JSON.stringify(found.config)) }); renderPreview(); toast(`"${found.name}" သုံးပြီးပါပြီ။`); }
+      });
+      card.querySelectorAll("[data-pdef]").forEach((b) => b.onclick = () => {
+        window.WHRStore.setDefaultPresetId(b.dataset.pdef === defId ? "" : b.dataset.pdef);
+        renderStudioTool("preset");
+      });
+      card.querySelectorAll("[data-pdel]").forEach((b) => b.onclick = () => {
+        window.WHRStore.deletePreset(b.dataset.pdel); renderStudioTool("preset");
+      });
+    }
+  }
+
+  function updateLiveSubtitle(currentTimeSec) {
+    const el = document.getElementById("liveSubtitleOverlay");
+    if (!el) return;
+    const p = getProject();
+    const segs = p?.segments || [];
+    if (!segs.length) return;
+    const match = segs.find((g) => currentTimeSec >= Number(g.start) && currentTimeSec <= Number(g.end));
+    if (match && match.narration) {
+      el.textContent = match.narration.slice(0, 120);
+    }
+  }
+
+  window.WHREditor = { init, renderPreview, renderStudioTool, updateLiveSubtitle };
+})();
+
+</script>
+<script>
+// Wai Hla Recap v4.0.0 — Main Controller (95% Reference Video 2 Structure)
+(function () {
+  const S = window.WHRStore;
+  const API = window.WHRApi;
+  const ED = window.WHREditor;
+
+  let activeProjectId = null;
+  let activeFile = null;
+  let activeObjectUrl = null;
+  let activeVoiceUrl = null;
+  let activeVoiceBlob = null;
+  let jobAbort = null;
+  let toastTimer = null;
+  let waitingSW = null;
+
+  const VOICES = [
+    { id: "Kore", name: "Kore", desc: "Gemini TTS · အမျိုးသမီး" },
+    { id: "Aoede", name: "Aoede", desc: "Gemini TTS · နွေးထွေး" },
+    { id: "Charon", name: "Charon", desc: "Gemini TTS · အမျိုးသား" },
+    { id: "Fenrir", name: "Fenrir", desc: "Gemini TTS · အားမာန်" },
+    { id: "Puck", name: "Puck", desc: "Gemini TTS · သွက်လက်" },
+    { id: "my-MM-NilarNeural", name: "Nilar", desc: "edge-tts (VPS only)" },
+    { id: "my-MM-ThihaNeural", name: "Thiha", desc: "edge-tts (VPS only)" },
+  ];
+
+  const BUILTIN_FONTS = [
+    { id: "Noto Sans Myanmar", label: "မင်္ဂလာပါ", desc: "Noto Sans Myanmar · Clean" },
+    { id: "Padauk", label: "မင်္ဂလာပါ", desc: "Padauk · Regular" },
+    { id: "Akkhayar Brush", label: "မင်္ဂလာပါ", desc: "Akkhayar Brush · 01" },
+    { id: "AJ 02", label: "မင်္ဂလာပါ", desc: "AJ 02 · Display" },
+    { id: "KoZ 033 Uni Black", label: "မင်္ဂလာပါ", desc: "KoZ 033 Uni Black · 03" },
+    { id: "KoZ 033 Uni", label: "မင်္ဂလာပါ", desc: "KoZ 033 Uni · 04" },
+    { id: "KoZ 033 Uni Extra Light", label: "မင်္ဂလာပါ", desc: "KoZ 033 Extra Light · 06" },
+    { id: "KoZ 033 Uni Medium", label: "မင်္ဂလာပါ", desc: "KoZ 033 Medium · 08" },
+    { id: "Myanmar Ponenyet", label: "မင်္ဂလာပါ", desc: "Myanmar Ponenyet · 13" },
+    { id: "Pyidaungsu", label: "မင်္ဂလာပါ", desc: "Pyidaungsu · Standard" },
+    { id: "Myanmar3", label: "မင်္ဂလာပါ", desc: "Myanmar3 · Classic" },
+  ];
+
+  function isOwner() { const s = S.getSession(); return Boolean(s && s.role === "owner"); }
+
+  function toast(msg, isErr = false) {
+    const el = document.getElementById("toastBox");
+    el.textContent = msg;
+    el.className = "toast show" + (isErr ? " error" : "");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove("show"), 3500);
+  }
+
+  function openModal(title, fn) {
+    document.getElementById("modalTitle").textContent = title;
+    const body = document.getElementById("modalBody");
+    body.innerHTML = "";
+    fn(body);
+    document.getElementById("modalBackdrop").classList.add("open");
+  }
+  function closeModal() { document.getElementById("modalBackdrop").classList.remove("open"); }
+
+  function currentProject() { return activeProjectId ? S.getProjectById(activeProjectId) : null; }
+  function ensureActiveProject() {
+    let p = currentProject();
+    if (!p) {
+      const list = S.getProjects();
+      if (list.length) {
+        p = list[0];
+        activeProjectId = p.id;
+      } else {
+        p = S.createProject({ title: "Wai Hla Recap" });
+        activeProjectId = p.id;
+        renderJobsList();
+      }
+    }
+    return p;
+  }
+  function savePatch(patch) {
+    if (!activeProjectId) {
+      const p = ensureActiveProject();
+      activeProjectId = p.id;
+    }
+    return S.updateProject(activeProjectId, patch);
+  }
+
+  // Active license check — auto-logout if expired or disabled by Owner
+  let remoteControlCache = null;
+  async function fetchRemoteControl() {
+    const url = (S.getOwnerConfig().syncUrl || "").trim();
+    if (!url) return remoteControlCache;
+    try {
+      const res = await fetch(url + (url.includes("?") ? "&" : "?") + "t=" + Date.now(), { cache: "no-store" });
+      if (res.ok) remoteControlCache = await res.json();
+    } catch {}
+    return remoteControlCache;
+  }
+
+  function forceLogout(reason) {
+    S.saveSession(null);
+    activeProjectId = null;
+    document.getElementById("viewWorkspace").classList.add("hidden");
+    document.getElementById("topbarControls").classList.add("hidden");
+    document.getElementById("viewLogin").classList.remove("hidden");
+    const err = document.getElementById("loginErrorBox");
+    if (err) {
+      err.textContent = reason;
+      err.classList.remove("hidden");
+    }
+    toast(reason, true);
+  }
+
+  async function enforceSessionValidity(checkRemote = false) {
+    const sess = S.getSession();
+    if (!sess) return false;
+    if (sess.role === "owner") return true;
+
+    if (sess.expiresAt > 0 && Date.now() > sess.expiresAt) {
+      forceLogout("Access Key သက်တမ်းကုန်သွားသဖြင့် အလိုအလျောက် ထွက်လိုက်ပါပြီ။ Owner ထံ ဆက်သွယ်ပါ။");
+      return false;
+    }
+    const issued = S.getIssuedKeys().find((k) => k.key === sess.key);
+    if (issued && !issued.enabled) {
+      forceLogout("ဒီ Access Key ကို Owner မှ ပိတ်လိုက်သဖြင့် အလိုအလျောက် ထွက်လိုက်ပါပြီ။");
+      return false;
+    }
+    if (checkRemote) {
+      const rc = await fetchRemoteControl();
+      if (rc) {
+        if (rc.latestVersion && rc.latestVersion !== S.APP_VERSION) {
+          checkUpdateBanner(rc.latestVersion, rc.updateNote);
+        }
+        if (Array.isArray(rc.revokedKeys) && rc.revokedKeys.includes(sess.key)) {
+          forceLogout("ဒီ Access Key ကို Owner မှ ပိတ်လိုက်သဖြင့် အလိုအလျောက် ထွက်လိုက်ပါပြီ။");
+          return false;
+        }
+      }
+    }
+    return true;
+  }
+
+  function updateKeyBadge() {
+    const g = S.getGeminiKeys().length;
+    const q = S.getGroqKeys().length;
+    document.getElementById("topKeyCount").textContent = `G:${g} · Q:${q}`;
+  }
+
+  function runtimeSettings() {
+    const gKeys = S.getGeminiKeys();
+    const qKeys = S.getGroqKeys();
+    const cfg = S.getOwnerConfig();
+    return {
+      geminiApiKey: gKeys[0] || "",
+      geminiApiKeys: gKeys,
+      groqApiKey: qKeys[0] || "",
+      groqApiKeys: qKeys,
+      vpsUrl: cfg.vpsUrl || "",
+      groqModel: cfg.groqModel || "whisper-large-v3-turbo",
+      geminiScriptModel: cfg.geminiScriptModel || "gemini-2.5-flash",
+      geminiTtsModel: cfg.geminiTtsModel || "gemini-3.8-flash-tts",
+    };
+  }
+
+  function switchTab(tab) {
+    document.querySelectorAll(".nav-tab").forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
+    document.querySelectorAll(".tab-panel").forEach((p) => p.classList.toggle("active", p.id === `panel-${tab}`));
+    document.getElementById("previewToolHint").textContent = tab === "studio" ? "Preview ပေါ်မှာ ဆွဲပြင်ပါ" : "Preview";
+    if (tab === "studio") ED.renderStudioTool();
+    if (tab === "script") renderScriptPanel();
+    if (tab === "voice") renderVoicePanel();
+    if (tab === "subtitle") renderSubtitlePanel();
+    if (tab === "settings") renderSettingsPanel();
+    if (tab === "media") renderJobsList();
+  }
+
+  function enterWorkspace() {
+    document.getElementById("viewLogin").classList.add("hidden");
+    document.getElementById("viewWorkspace").classList.remove("hidden");
+    document.getElementById("topbarControls").classList.remove("hidden");
+    document.getElementById("drOwnerBtn").classList.toggle("hidden", !isOwner());
+    document.getElementById("drawerVerLabel").textContent = S.APP_VERSION;
+    const tvb = document.getElementById("topVerBadge"); if (tvb) tvb.textContent = "v" + S.APP_VERSION;
+    updateKeyBadge();
+
+    const list = S.getProjects();
+    if (!activeProjectId && list.length) activeProjectId = list[0].id;
+    renderJobsList();
+    ED.renderPreview();
+    syncModeStrip();
+    checkUpdateBanner();
+  }
+
+  function checkUpdateBanner(remoteVer, remoteNote) {
+    const cfg = S.getOwnerConfig();
+    const target = remoteVer || cfg.latestVersion || S.APP_VERSION;
+    const seen = S.getSeenVersion();
+    const dismissed = S.getDismissedVersion();
+    if ((seen !== target || (seen && seen !== S.APP_VERSION)) && dismissed !== target) {
+      document.getElementById("updateBannerTitle").textContent = `Update v${target} ရောက်ပါပြီ`;
+      document.getElementById("updateBannerMsg").textContent = remoteNote || cfg.updateNote || "ဗားရှင်းအသစ်ကို Update လုပ်ပြီး အသုံးပြုနိုင်ပါတယ်။";
+      document.getElementById("updateBanner").classList.remove("hidden");
+    }
+  }
+
+  function syncModeStrip() {
+    const p = currentProject();
+    const m = p?.mode || "recap";
+    document.querySelectorAll(".mode-tab").forEach((b) => b.classList.toggle("active", b.dataset.mode === m));
+  }
+
+  function renderJobsList() {
+    const list = S.getProjects();
+    document.getElementById("jobsCountBadge").textContent = `${list.length} ခု`;
+    const box = document.getElementById("jobsListContainer");
+    if (!list.length) {
+      box.innerHTML = `<p class="help" style="text-align:center;">Video မရှိသေးပါ။ အပေါ်က <strong>Video ထည့်မယ်</strong> ကို နှိပ်ပါ။</p>`;
+      return;
+    }
+    box.innerHTML = list.map((p) => `
+      <div class="job-card" style="${p.id === activeProjectId ? "border-color:var(--accent-2);" : ""}">
+        <div class="job-row">
+          <div class="job-thumb">🎬</div>
+          <div class="job-info">
+            <div class="job-title">${p.title}</div>
+            <div class="job-meta">${p.mode} · ${S.fmtTime(p.durationSec)} · ${p.segments?.length || 0} seg</div>
+          </div>
+          <span class="badge ${p.segments?.length ? "ok" : ""}">${p.segments?.length ? "ပြီးပါပြီ" : "အဆင်သင့်"}</span>
+        </div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button class="btn btn-primary btn-sm" style="flex:1;" data-jopen="${p.id}">▶ ဖွင့်မယ်</button>
+          <button class="btn btn-secondary btn-sm" data-jsrt="${p.id}">.SRT</button>
+          <button class="btn btn-danger btn-sm" data-jdel="${p.id}">🗑️</button>
+        </div>
+      </div>
+    `).join("");
+
+    box.querySelectorAll("[data-jopen]").forEach((b) => b.onclick = () => {
+      activeProjectId = b.dataset.jopen;
+      syncModeStrip();
+      ED.renderPreview();
+      renderJobsList();
+      toast(`"${currentProject()?.title}" ကို ရွေးလိုက်ပါပြီ။`);
+    });
+    box.querySelectorAll("[data-jsrt]").forEach((b) => b.onclick = () => {
+      const pr = S.getProjectById(b.dataset.jsrt);
+      if (!pr?.segments?.length) return toast("Subtitle မရှိသေးပါ။", true);
+      S.downloadText(`${pr.title.replace(/\s+/g, "_")}.srt`, S.buildSrt(pr.segments));
+    });
+    box.querySelectorAll("[data-jdel]").forEach((b) => b.onclick = () => {
+      S.deleteProject(b.dataset.jdel);
+      if (activeProjectId === b.dataset.jdel) activeProjectId = S.getProjects()[0]?.id || null;
+      renderJobsList(); ED.renderPreview();
+    });
+  }
+
+  function renderScriptPanel() {
+    const p = currentProject();
+    if (!p) return;
+    document.getElementById("transcriptInput").value = p.transcript || "";
+    const list = document.getElementById("segmentsList");
+    const segs = p.segments || [];
+    if (!segs.length) { list.innerHTML = `<p class="help">Script မရှိသေးပါ။ Start နှိပ်ပြီး ဇာတ်ညွှန်းထုတ်ရင် ဒီမှာ ပေါ်ပါမယ်။</p>`; return; }
+    list.innerHTML = segs.map((s, i) => `
+      <div class="seg-item">
+        <div class="card-head"><span class="badge">#${i + 1} · ${Number(s.start).toFixed(1)}s - ${Number(s.end).toFixed(1)}s</span><button class="btn btn-danger btn-sm" data-dseg="${i}">ဖျက်</button></div>
+        <textarea data-nseg="${i}">${s.narration || ""}</textarea>
+      </div>
+    `).join("");
+    list.querySelectorAll("[data-nseg]").forEach((t) => t.oninput = () => {
+      segs[Number(t.dataset.nseg)].narration = t.value;
+      savePatch({ segments: segs }); ED.renderPreview();
+    });
+    list.querySelectorAll("[data-dseg]").forEach((b) => b.onclick = () => {
+      segs.splice(Number(b.dataset.dseg), 1);
+      savePatch({ segments: segs }); renderScriptPanel(); ED.renderPreview();
+    });
+  }
+
+  function setProgress(step, msg, done, total, pct, elapsed, eta, err = "") {
+    document.getElementById("progStepTitle").textContent = step;
+    document.getElementById("progDoingText").textContent = msg;
+    document.getElementById("progPctBadge").textContent = `${Math.round(pct)}%`;
+    document.getElementById("progFillBar").style.width = `${Math.min(100, Math.max(0, pct))}%`;
+    document.getElementById("progChunksVal").textContent = `${done} / ${total}`;
+    document.getElementById("progElapsedVal").textContent = S.fmtTime(elapsed);
+    document.getElementById("progEtaVal").textContent = eta != null && isFinite(eta) ? S.fmtTime(eta) : "--";
+    const eb = document.getElementById("progErrBox");
+    eb.textContent = err; eb.classList.toggle("hidden", !err);
+  }
+
+  async function runPipeline() {
+    let p = currentProject();
+    if (!p) { p = S.createProject({ title: "Wai Hla Recap" }); activeProjectId = p.id; renderJobsList(); }
+    switchTab("script");
+
+    const st = runtimeSettings();
+    if (!st.geminiApiKey) {
+      toast("Settings ထဲမှာ ကိုယ်ပိုင် Gemini API Key အရင်ထည့်ပါ။", true);
+      openSettingsModal();
+      return;
+    }
+
+    if (jobAbort) jobAbort.abort();
+    jobAbort = new AbortController();
+    const tStart = Date.now();
+    document.getElementById("stopJobBtn").classList.remove("hidden");
+    const elapsed = () => (Date.now() - tStart) / 1000;
+
+    try {
+      let transcript = document.getElementById("transcriptInput").value.trim();
+      const timings = { ...(p.stepTimings || {}) };
+
+      if (!transcript && activeFile && st.groqApiKey) {
+        const t0 = Date.now();
+        setProgress("Transcribe", "Groq whisper-large-v3-turbo နဲ့ စာပြောင်းနေပါတယ်...", 0, 2, 25, elapsed(), 20);
+        const tr = await API.transcribeWithGroq(activeFile, st, {
+          signal: jobAbort.signal,
+          onChunk: (idx, tot, msg) => setProgress("Transcribe", msg, idx, tot, 15 + (idx / Math.max(1, tot)) * 30, elapsed(), null),
+          onWait: (sec, att, msg) => setProgress("Transcribe (Wait)", `${msg} (${sec}s · #${att})`, 0, 2, 25, elapsed(), sec),
+        });
+        transcript = tr.text;
+        timings.transcribe = Number(((Date.now() - t0) / 1000).toFixed(1));
+        savePatch({ transcript, durationSec: tr.duration || p.durationSec, stepTimings: timings });
+        document.getElementById("transcriptInput").value = transcript;
+      }
+
+      const t1 = Date.now();
+      setProgress("Script", "Key frames နမူနာ ထုတ်နေပါတယ်...", 1, 2, 55, elapsed(), 12);
+      const keyFrames = activeObjectUrl ? await API.sampleKeyFrames(document.getElementById("previewVideo"), 4) : [];
+
+      setProgress("Script", "Gemini နဲ့ မြန်မာဇာတ်ညွှန်း ရေးနေပါတယ်...", 1, 2, 75, elapsed(), 8);
+      const segments = await API.generateScriptWithGemini({
+        project: currentProject(), transcript, keyFrames, settings: st, signal: jobAbort.signal,
+        onProgress: (idx, tot, msg) => setProgress("အနှစ်ချုပ်", msg, idx, tot, 55 + (idx / Math.max(1, tot)) * 20, elapsed(), null),
+        onWait: (sec, att, msg) => setProgress("Script (Wait)", `${msg} (${sec}s · #${att})`, 1, 2, 75, elapsed(), sec),
+      });
+      timings.script = Number(((Date.now() - t1) / 1000).toFixed(1));
+      timings.total = Number(((timings.transcribe || 0) + (timings.script || 0) + (timings.voice || 0) + (timings.render || 0)).toFixed(1));
+      savePatch({ segments, transcript, stepTimings: timings });
+      setProgress("ပြီးဆုံး", `ဇာတ်ညွှန်း ${segments.length} ပိုဒ် ထုတ်ပြီးပါပြီ။`, 2, 2, 100, elapsed(), 0);
+      renderScriptPanel(); renderJobsList(); ED.renderPreview();
+      toast(`ဇာတ်ညွှန်း ${segments.length} ပိုဒ် အဆင်သင့်ဖြစ်ပါပြီ။`);
+    } catch (err) {
+      if (err.name === "AbortError") setProgress("ရပ်တန့်ပြီး", "ရပ်တန့်လိုက်ပါပြီ။", 0, 2, 0, elapsed(), null);
+      else setProgress("အမှား", "လုပ်ဆောင်မှု ရပ်သွားပါတယ်။", 0, 2, 0, elapsed(), null, err.message);
+    } finally {
+      document.getElementById("stopJobBtn").classList.add("hidden");
+    }
+  }
+
+  function renderVoicePanel() {
+    const p = ensureActiveProject();
+    document.getElementById("voiceEngineSelect").value = p.ttsProvider || "gemini";
+    document.getElementById("voiceSpeedSlider").value = String(p.ttsSpeed ?? 1.0);
+    document.getElementById("voiceSpeedVal").textContent = `${Number(p.ttsSpeed ?? 1.0).toFixed(2)}x`;
+    document.getElementById("voiceVolSlider").value = String(p.voiceVolume ?? 1.0);
+    document.getElementById("voiceVolVal").textContent = `${Math.round((p.voiceVolume ?? 1.0) * 100)}%`;
+    document.getElementById("voiceOffsetSlider").value = String(p.voiceOffset ?? 0);
+    document.getElementById("voiceOffsetVal").textContent = `${Number(p.voiceOffset ?? 0).toFixed(1)}s`;
+    document.getElementById("origVolSlider").value = String(p.origVolume ?? 0.15);
+    document.getElementById("origVolVal").textContent = `${Math.round((p.origVolume ?? 0.15) * 100)}%`;
+    document.getElementById("voiceSelectedLabel").textContent = `${p.ttsVoice || "Kore"} · ${Number(p.ttsSpeed ?? 1).toFixed(1)}x`;
+
+    const grid = document.getElementById("voiceGrid");
+    grid.innerHTML = VOICES.map((v) => `
+      <div class="voice-card ${p.ttsVoice === v.id ? "active" : ""}" data-vid="${v.id}">
+        <strong>${v.name}</strong><span>${v.desc}</span>
+      </div>
+    `).join("");
+    grid.querySelectorAll("[data-vid]").forEach((el) => el.onclick = () => {
+      savePatch({ ttsVoice: el.dataset.vid }); renderVoicePanel();
+    });
+  }
+
+  function renderSubtitlePanel() {
+    const p = ensureActiveProject();
+    const sub = { ...S.defaultEditConfig().subtitle, ...(p?.editConfig?.subtitle || {}) };
+    p.editConfig.subtitle = sub;
+    document.getElementById("subEmbedSwitch").classList.toggle("on", !!sub.enabled);
+    document.getElementById("subBoxSwitch").classList.toggle("on", sub.boxEnabled !== false);
+    document.getElementById("subFontSizeInput").value = sub.fontSize || 15;
+    document.getElementById("subColorInput").value = sub.color || "#ffffff";
+    document.getElementById("subBgColorInput").value = sub.bgColor || "#000000";
+    document.getElementById("subBgOpSlider").value = String(sub.bgOpacity ?? 0.65);
+    document.getElementById("subBgOpVal").textContent = `${Math.round((sub.bgOpacity ?? 0.65) * 100)}%`;
+    document.getElementById("subBoxWidthSlider").value = String(sub.boxWidthPct ?? 86);
+    document.getElementById("subBoxWidthVal").textContent = sub.boxWidth === "auto" ? "Fit" : `${sub.boxWidthPct ?? 86}%`;
+    document.getElementById("subPadXSlider").value = String(sub.paddingX ?? 12);
+    document.getElementById("subPadXVal").textContent = String(sub.paddingX ?? 12);
+    document.getElementById("subPadYSlider").value = String(sub.paddingY ?? 6);
+    document.getElementById("subPadYVal").textContent = String(sub.paddingY ?? 6);
+    document.getElementById("subRadiusSlider").value = String(sub.borderRadius ?? 8);
+    document.getElementById("subRadiusVal").textContent = String(sub.borderRadius ?? 8);
+    document.getElementById("subLineHSlider").value = String(sub.lineHeight ?? 1.4);
+    document.getElementById("subLineHVal").textContent = Number(sub.lineHeight ?? 1.4).toFixed(2);
+    document.getElementById("subOutSwitch").classList.toggle("on", sub.outlineEnabled !== false);
+    document.getElementById("subOutColorInput").value = sub.outlineColor || "#000000";
+    document.getElementById("subOutWSlider").value = String(sub.outlineWidth ?? 2);
+    document.getElementById("subOutWVal").textContent = String(sub.outlineWidth ?? 2);
+    document.querySelectorAll("[data-subpos]").forEach((b) => b.classList.toggle("active", Math.abs(Number(b.dataset.subpos) - (sub.y ?? 0.78)) < 0.12));
+    document.querySelectorAll("[data-substyle]").forEach((b) => b.classList.toggle("active", b.dataset.substyle === (sub.style || "box")));
+    document.querySelectorAll("[data-subalign]").forEach((b) => b.classList.toggle("active", b.dataset.subalign === (sub.align || "center")));
+    document.querySelectorAll("[data-subw]").forEach((b) => {
+      const m = b.dataset.subw;
+      const isAct = (m === "auto" && sub.boxWidth === "auto") || (m === "mid" && sub.boxWidth === "fixed" && sub.boxWidthPct <= 75) || (m === "long" && sub.boxWidth === "fixed" && sub.boxWidthPct > 75);
+      b.classList.toggle("active", isAct);
+    });
+
+    const allFonts = [...BUILTIN_FONTS, ...S.getCustomFonts().map((f) => ({ id: f.name, label: "မင်္ဂလာပါ", desc: `${f.name} · Custom` }))];
+    const fg = document.getElementById("fontGrid");
+    fg.innerHTML = allFonts.map((f) => `
+      <div class="font-card ${sub.font === f.id ? "active" : ""}" data-fname="${f.id}">
+        <strong style="font-family:'${f.id}',sans-serif;">${f.label}</strong><span>${f.desc}</span>
+      </div>
+    `).join("");
+    fg.querySelectorAll("[data-fname]").forEach((el) => el.onclick = () => {
+      const cfg = p.editConfig || S.defaultEditConfig();
+      cfg.subtitle.font = el.dataset.fname; savePatch({ editConfig: cfg }); renderSubtitlePanel(); ED.renderPreview();
+    });
+  }
+
+  function renderSettingsPanel() {
+    const p = currentProject();
+    if (!p) return;
+    document.getElementById("setLangSelect").value = p.outputLang || "my";
+    document.getElementById("setStyleSelect").value = p.style || "standard";
+    document.getElementById("setMinutesSelect").value = String(p.targetMinutes || 5);
+    document.getElementById("setCustomStyleInput").value = p.customStyle || "";
+    document.querySelectorAll("[data-flow]").forEach((b) => b.classList.toggle("active", (b.dataset.flow === "review") === !!p.reviewScript));
+    document.querySelectorAll("[data-pause]").forEach((b) => b.classList.toggle("active", b.dataset.pause === (p.pauseMode || "natural")));
+    const tm = p.stepTimings || {};
+    const fm = (v) => v > 0 ? S.fmtTime(v) : "--";
+    document.getElementById("tTrans").textContent = fm(tm.transcribe);
+    document.getElementById("tScript").textContent = fm(tm.script);
+    document.getElementById("tVoice").textContent = fm(tm.voice);
+    document.getElementById("tRender").textContent = fm(tm.render);
+    document.getElementById("tTotal").textContent = fm(tm.total);
+  }
+
+  // FULL SETTINGS MODAL (matches Video 2: Gemini Pool + Groq Pool + License + Version + 10 Themes + Owner Admin Contact!)
+  function openSettingsModal() {
+    const sess = S.getSession();
+    const cfg = S.getOwnerConfig();
+    const currentTheme = S.getTheme();
+    const gKeys = S.getGeminiKeys();
+    const qKeys = S.getGroqKeys();
+
+    openModal(`Settings · v${S.APP_VERSION}`, (body) => {
+      body.innerHTML = `
+        <div class="card">
+          <div class="card-head"><h3>Gemini API key</h3><span class="badge">${gKeys.length}</span></div>
+          <div style="display:flex; gap:6px;"><input class="input" id="addGKeyInp" placeholder="AIza... / AQ...." /><button class="btn btn-primary btn-sm" id="addGKeyBtn">ထည့်</button></div>
+          <div style="display:flex; flex-direction:column; gap:6px;">
+            ${gKeys.map((k, i) => `<div class="api-key-row"><code>${S.maskKey(k)}</code><button class="btn btn-danger btn-sm" data-rmg="${i}">🗑️</button></div>`).join("") || '<p class="help">ကိုယ်ပိုင် Gemini API key ထည့်သုံးပါ (Owner key မပါပါ)။</p>'}
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h3>Groq API key</h3><span class="badge">${qKeys.length}</span></div>
+          <div style="display:flex; gap:6px;"><input class="input" id="addQKeyInp" placeholder="gsk_..." /><button class="btn btn-primary btn-sm" id="addQKeyBtn">ထည့်</button></div>
+          <div style="display:flex; flex-direction:column; gap:6px;">
+            ${qKeys.map((k, i) => `<div class="api-key-row"><code>${S.maskKey(k)}</code><button class="btn btn-danger btn-sm" data-rmq="${i}">🗑️</button></div>`).join("") || '<p class="help">ကိုယ်ပိုင် Groq API key ထည့်သုံးပါ (whisper-large-v3-turbo)။</p>'}
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h3>License</h3><span class="badge ok">${S.fmtDate(sess?.expiresAt || 0)}</span></div>
+          <div class="api-key-row"><code>${sess?.role === "owner" ? "OWNER-LICENSE" : S.maskKey(sess?.key || "")}</code><span class="help">${sess?.planLabel || ""}${sess?.expiresAt ? ` · ကျန် ${S.daysRemaining(sess.expiresAt)} ရက်` : ""}</span></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h3>Version</h3><span class="badge">v${S.APP_VERSION}</span></div>
+          <p class="help">${cfg.updateNote || ""}</p>
+          <div class="grid-2">
+            <button class="btn btn-secondary btn-sm" id="modCheckUpd">Update စစ်မယ်</button>
+            <button class="btn btn-primary btn-sm" id="modDoUpd">Update လုပ်မယ်</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Theme · အရောင် (${S.THEMES.length})</h3>
+          <div class="theme-grid">
+            ${S.THEMES.map((t) => `
+              <div class="theme-card ${currentTheme === t.id ? "active" : ""}" data-theme-pick="${t.id}">
+                <div class="theme-preview" style="background:${t.bg};">
+                  <span class="theme-dot" style="background:${t.a1};"></span>
+                  <span class="theme-bar" style="background:${t.a2};"></span>
+                </div>
+                <strong>${t.name}</strong><span>${t.desc}</span>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>အကူအညီ / Owner Admin ဆက်သွယ်ရန်</h3>
+          <p class="help">${cfg.contactNote || ""}</p>
+          ${cfg.telegramUrl ? `<a class="btn btn-soft btn-block" href="${cfg.telegramUrl}" target="_blank" rel="noopener">✈️ Telegram Support</a>` : `<button class="btn btn-secondary btn-block" id="tgPlaceholder">✈️ Telegram Support (Owner ထည့်ရန်)</button>`}
+          ${cfg.messengerUrl ? `<a class="btn btn-soft btn-block" href="${cfg.messengerUrl}" target="_blank" rel="noopener">💬 Messenger Support</a>` : `<button class="btn btn-secondary btn-block" id="msPlaceholder">💬 Messenger Support (Owner ထည့်ရန်)</button>`}
+        </div>
+      `;
+
+      body.querySelector("#addGKeyBtn").onclick = () => { S.addGeminiKey(body.querySelector("#addGKeyInp").value); updateKeyBadge(); openSettingsModal(); };
+      body.querySelectorAll("[data-rmg]").forEach((b) => b.onclick = () => { S.removeGeminiKey(Number(b.dataset.rmg)); updateKeyBadge(); openSettingsModal(); });
+      body.querySelector("#addQKeyBtn").onclick = () => { S.addGroqKey(body.querySelector("#addQKeyInp").value); updateKeyBadge(); openSettingsModal(); };
+      body.querySelectorAll("[data-rmq]").forEach((b) => b.onclick = () => { S.removeGroqKey(Number(b.dataset.rmq)); updateKeyBadge(); openSettingsModal(); });
+
+      body.querySelectorAll("[data-theme-pick]").forEach((el) => el.onclick = () => {
+        S.setTheme(el.dataset.themePick); openSettingsModal();
+      });
+
+      body.querySelector("#modCheckUpd").onclick = () => toast(`လက်ရှိ v${S.APP_VERSION} ကို စစ်ဆေးပြီးပါပြီ။`);
+      body.querySelector("#modDoUpd").onclick = () => {
+        S.setSeenVersion(S.APP_VERSION);
+        if (waitingSW) waitingSW.postMessage({ type: "SKIP_WAITING" });
+        window.location.reload();
+      };
+      const tgp = body.querySelector("#tgPlaceholder"); if (tgp) tgp.onclick = () => toast("Owner Admin မှ Telegram link ထည့်ပေးရန် ကျန်ရှိနေပါတယ်။");
+      const msp = body.querySelector("#msPlaceholder"); if (msp) msp.onclick = () => toast("Owner Admin မှ Messenger link ထည့်ပေးရန် ကျန်ရှိနေပါတယ်။");
+    });
+  }
+
+  // OWNER-ONLY PANEL
+  function openOwnerModal(tab = "keys") {
+    if (!isOwner()) return;
+    const cfg = S.getOwnerConfig();
+    const keys = S.getIssuedKeys();
+    openModal("👑 Owner Control Panel", (body) => {
+      const tabs = `<div class="grid-3">
+        <button class="btn btn-sm ${tab === "keys" ? "btn-primary" : "btn-secondary"}" data-ot="keys">Keys</button>
+        <button class="btn btn-sm ${tab === "admin" ? "btn-primary" : "btn-secondary"}" data-ot="admin">Support/VPS</button>
+        <button class="btn btn-sm ${tab === "upd" ? "btn-primary" : "btn-secondary"}" data-ot="upd">Update</button>
+      </div>`;
+      let inner = "";
+      if (tab === "keys") {
+        inner = `
+          <div class="grid-2">
+            <input class="input" id="owNote" placeholder="အမည် / မှတ်ချက်" />
+            <select id="owPlan">
+              <option value="7D">၇ ရက်</option><option value="1M" selected>၁ လ</option><option value="3M">၃ လ</option>
+              <option value="6M">၆ လ</option><option value="1Y">၁ နှစ်</option><option value="LT">တစ်သက်တာ</option>
+            </select>
+          </div>
+          <button class="btn btn-primary btn-block" id="owGenKey">+ Key အသစ် ထုတ်မည်</button>
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            ${keys.map((k) => `
+              <div class="owner-key-card">
+                <div class="card-head"><strong>${k.note || k.planLabel}</strong><span class="badge ${k.enabled ? "ok" : "err"}">${k.enabled ? "ဖွင့်ထား" : "ပိတ်ထား"}</span></div>
+                <div class="owner-key-code">${k.key}</div>
+                <span class="help">${k.planLabel} · ${S.fmtDate(k.expiresAt)}</span>
+                <div style="display:flex; gap:5px; flex-wrap:wrap;">
+                  <button class="btn btn-soft btn-sm" data-kc="${k.key}">📋 ကူး</button>
+                  <button class="btn btn-secondary btn-sm" data-kt="${k.key}">${k.enabled ? "⛔ ပိတ်" : "✅ ဖွင့်"}</button>
+                  <button class="btn btn-secondary btn-sm" data-kr="${k.key}">Reset</button>
+                  <button class="btn btn-danger btn-sm" data-kd="${k.key}">🗑️</button>
+                </div>
+              </div>
+            `).join("") || '<p class="help">Key မရှိသေးပါ။</p>'}
+          </div>
+        `;
+      } else if (tab === "admin") {
+        inner = `
+          <div class="field"><label>Telegram Support Link</label><input class="input" id="owTg" value="${cfg.telegramUrl}" placeholder="https://t.me/yourname" /></div>
+          <div class="field"><label>Messenger Support Link</label><input class="input" id="owMs" value="${cfg.messengerUrl}" placeholder="https://m.me/yourpage" /></div>
+          <div class="field"><label>VPS Backend URL (FFmpeg / edge-tts)</label><input class="input" id="owVps" value="${cfg.vpsUrl}" placeholder="https://recap.yourdomain.com" /></div>
+          <div class="field"><label>Cloud Sync URL (whr-control.json)</label><input class="input" id="owSync" value="${cfg.syncUrl}" placeholder="https://.../whr-control.json" /></div>
+          <button class="btn btn-primary btn-block" id="owSaveAdm">သိမ်းမည်</button>
+          <button class="btn btn-danger btn-block" id="owLogout">Owner အကောင့်မှ ထွက်မည်</button>
+        `;
+      } else {
+        inner = `
+          <div class="field"><label>Version အသစ်</label><input class="input" id="owVer" value="${cfg.latestVersion}" /></div>
+          <div class="field"><label>Update အကြောင်းအရာ</label><textarea id="owUpdMsg">${cfg.updateNote || ""}</textarea></div>
+          <button class="btn btn-primary btn-block" id="owSaveUpd">Update သတိပေးချက် သိမ်းမည်</button>
+          <button class="btn btn-soft btn-block" id="owExpJson">📤 whr-control.json ထုတ်ယူ</button>
+        `;
+      }
+      body.innerHTML = tabs + inner;
+      body.querySelectorAll("[data-ot]").forEach((b) => b.onclick = () => openOwnerModal(b.dataset.ot));
+      if (tab === "keys") {
+        body.querySelector("#owGenKey").onclick = () => {
+          const rec = S.generateAccessKey(body.querySelector("#owPlan").value, body.querySelector("#owNote").value);
+          navigator.clipboard?.writeText(rec.key).catch(() => {});
+          toast(`Key ထုတ်ပြီး ကူးပြီးပါပြီ: ${rec.key}`); openOwnerModal("keys");
+        };
+        body.querySelectorAll("[data-kc]").forEach((b) => b.onclick = () => { navigator.clipboard?.writeText(b.dataset.kc).catch(() => {}); toast("Key ကူးပြီးပါပြီ။"); });
+        body.querySelectorAll("[data-kt]").forEach((b) => b.onclick = () => { S.toggleIssuedKey(b.dataset.kt); openOwnerModal("keys"); });
+        body.querySelectorAll("[data-kr]").forEach((b) => b.onclick = () => { S.resetKeyDevice(b.dataset.kr); toast("Device binding reset ပြီးပါပြီ။"); openOwnerModal("keys"); });
+        body.querySelectorAll("[data-kd]").forEach((b) => b.onclick = () => { S.deleteIssuedKey(b.dataset.kd); openOwnerModal("keys"); });
+      } else if (tab === "admin") {
+        body.querySelector("#owSaveAdm").onclick = () => {
+          S.saveOwnerConfig({
+            telegramUrl: body.querySelector("#owTg").value.trim(),
+            messengerUrl: body.querySelector("#owMs").value.trim(),
+            vpsUrl: body.querySelector("#owVps").value.trim(),
+            syncUrl: body.querySelector("#owSync").value.trim(),
+          });
+          toast("Owner အချက်အလက် သိမ်းပြီးပါပြီ။");
+        };
+        body.querySelector("#owLogout").onclick = () => { S.saveSession(null); closeModal(); location.reload(); };
+      } else {
+        body.querySelector("#owSaveUpd").onclick = () => {
+          S.saveOwnerConfig({ latestVersion: body.querySelector("#owVer").value.trim() || S.APP_VERSION, updateNote: body.querySelector("#owUpdMsg").value.trim() });
+          toast("Update အသိပေးချက် သိမ်းပြီးပါပြီ။");
+        };
+        body.querySelector("#owExpJson").onclick = () => {
+          const payload = JSON.stringify({ latestVersion: cfg.latestVersion, updateNote: cfg.updateNote, revokedKeys: S.getIssuedKeys().filter((k) => !k.enabled).map((k) => k.key) }, null, 2);
+          S.downloadText("whr-control.json", payload, "application/json");
+          toast("whr-control.json ဒေါင်းလုဒ်ပြီးပါပြီ။");
+        };
+      }
+    });
+  }
+
+  function bindAll() {
+    document.getElementById("loginSubmitBtn").onclick = async () => {
+      const val = document.getElementById("loginKeyInput").value.trim();
+      const err = document.getElementById("loginErrorBox");
+      err.classList.add("hidden");
+      const res = await S.verifyLoginKey(val);
+      if (!res.ok) { err.textContent = res.error; err.classList.remove("hidden"); return; }
+      S.saveSession(res); S.setSeenVersion(S.APP_VERSION); enterWorkspace();
+    };
+
+    document.getElementById("topKeysBtn").onclick = openSettingsModal;
+    document.getElementById("startPipelineBtn").onclick = runPipeline;
+    document.getElementById("openDrawerBtn").onclick = () => document.getElementById("drawerBackdrop").classList.add("open");
+    document.getElementById("closeDrawerBtn").onclick = () => document.getElementById("drawerBackdrop").classList.remove("open");
+    document.getElementById("drawerBackdrop").onclick = (e) => { if (e.target.id === "drawerBackdrop") e.target.classList.remove("open"); };
+    document.getElementById("drStudioBtn").onclick = () => { document.getElementById("drawerBackdrop").classList.remove("open"); switchTab("studio"); };
+    document.getElementById("drSettingsBtn").onclick = () => { document.getElementById("drawerBackdrop").classList.remove("open"); openSettingsModal(); };
+    document.getElementById("drOwnerBtn").onclick = () => { document.getElementById("drawerBackdrop").classList.remove("open"); openOwnerModal("keys"); };
+    document.getElementById("drSupportBtn").onclick = () => { document.getElementById("drawerBackdrop").classList.remove("open"); openSettingsModal(); };
+    document.getElementById("drCheckUpdateBtn").onclick = async () => {
+      toast(`လက်ရှိ Version v${S.APP_VERSION} · Update စစ်နေပါတယ်...`);
+      try {
+        if ("serviceWorker" in navigator) {
+          const reg = await navigator.serviceWorker.getRegistration();
+          if (reg) await reg.update();
+        }
+        await enforceSessionValidity(true);
+        document.getElementById("updateBannerTitle").textContent = `Version v${S.APP_VERSION}`;
+        document.getElementById("updateBannerMsg").textContent = S.getOwnerConfig().updateNote || "";
+        document.getElementById("updateBanner").classList.remove("hidden");
+      } catch {}
+    };
+    document.getElementById("closeModalBtn").onclick = closeModal;
+    document.getElementById("modalBackdrop").onclick = (e) => { if (e.target.id === "modalBackdrop") closeModal(); };
+
+    document.getElementById("updateNowBtn").onclick = () => { S.setSeenVersion(S.APP_VERSION); if (waitingSW) waitingSW.postMessage({ type: "SKIP_WAITING" }); location.reload(); };
+    document.getElementById("updateLaterBtn").onclick = () => { S.setDismissedVersion(S.getOwnerConfig().latestVersion || S.APP_VERSION); document.getElementById("updateBanner").classList.add("hidden"); };
+
+    document.querySelectorAll(".nav-tab").forEach((b) => b.onclick = () => switchTab(b.dataset.tab));
+    document.querySelectorAll(".mode-tab").forEach((b) => b.onclick = () => {
+      if (!currentProject()) { const np = S.createProject({ mode: b.dataset.mode }); activeProjectId = np.id; }
+      savePatch({ mode: b.dataset.mode }); syncModeStrip(); renderJobsList();
+    });
+    document.querySelectorAll(".studio-tool[data-stool]").forEach((b) => b.onclick = () => ED.renderStudioTool(b.dataset.stool));
+
+    const vid = document.getElementById("previewVideo");
+    const vTrack = document.getElementById("voiceTrackAudio");
+    const syncVoiceTime = () => {
+      if (!activeVoiceUrl || !vTrack) return;
+      const p = currentProject();
+      const offset = Number(p?.voiceOffset || 0);
+      vTrack.volume = Math.max(0, Math.min(1, Number(p?.voiceVolume ?? 1)));
+      vTrack.playbackRate = Number(p?.ttsSpeed ?? 1);
+      const target = vid.currentTime - offset;
+      if (target >= 0 && target <= (vTrack.duration || 99999)) {
+        if (Math.abs(vTrack.currentTime - target) > 0.25) vTrack.currentTime = target;
+        if (!vid.paused && vTrack.paused) vTrack.play().catch(() => {});
+      } else if (!vTrack.paused) {
+        vTrack.pause();
+      }
+    };
+    document.getElementById("playPauseBtn").onclick = () => {
+      if (!vid.src) return;
+      if (vid.paused) {
+        vid.volume = Number(currentProject()?.origVolume ?? 0.15);
+        vid.play();
+        syncVoiceTime();
+      } else {
+        vid.pause();
+        if (vTrack && !vTrack.paused) vTrack.pause();
+      }
+    };
+    document.getElementById("muteToggleBtn").onclick = (e) => { vid.muted = !vid.muted; e.target.textContent = vid.muted ? "🔇" : "🔊"; };
+    vid.addEventListener("timeupdate", () => {
+      document.getElementById("videoTimeLabel").textContent = `${S.fmtTime(vid.currentTime)} / ${S.fmtTime(vid.duration)}`;
+      ED.updateLiveSubtitle(vid.currentTime);
+      syncVoiceTime();
+    });
+    vid.addEventListener("pause", () => { if (vTrack && !vTrack.paused) vTrack.pause(); });
+    vid.addEventListener("seeked", () => { ED.updateLiveSubtitle(vid.currentTime); syncVoiceTime(); });
+
+    document.getElementById("videoFileInput").onchange = (e) => {
+      const f = e.target.files?.[0]; if (!f) return;
+      activeFile = f;
+      if (activeObjectUrl) URL.revokeObjectURL(activeObjectUrl);
+      activeObjectUrl = URL.createObjectURL(f);
+      vid.src = activeObjectUrl; vid.classList.remove("hidden");
+      document.getElementById("previewEmpty").classList.add("hidden");
+      vid.onloadedmetadata = () => {
+        const p = S.createProject({ title: f.name.replace(/\.[^.]+$/, ""), mode: document.querySelector(".mode-tab.active")?.dataset.mode || "recap", sourceName: f.name, sourceSize: f.size, durationSec: vid.duration || 0 });
+        activeProjectId = p.id;
+        const b = document.getElementById("selectedFileBanner");
+        b.textContent = `အဆင်သင့် · ${f.name} (${(f.size / (1024 * 1024)).toFixed(1)} MB) · ${S.fmtTime(vid.duration)}`;
+        b.classList.remove("hidden");
+        renderJobsList(); ED.renderPreview();
+      };
+    };
+
+    document.getElementById("runScriptNowBtn").onclick = runPipeline;
+    document.getElementById("stopJobBtn").onclick = () => { if (jobAbort) jobAbort.abort(); };
+    document.getElementById("addSegBtn").onclick = () => {
+      const p = currentProject(); if (!p) return;
+      const segs = [...(p.segments || [])]; const end = segs.length ? Number(segs[segs.length - 1].end) : 0;
+      segs.push({ start: end, end: end + 5, narration: "" });
+      savePatch({ segments: segs }); renderScriptPanel();
+    };
+    document.getElementById("transcriptInput").oninput = (e) => savePatch({ transcript: e.target.value });
+    document.getElementById("exportSrtBtn").onclick = () => { const p = currentProject(); if (p?.segments?.length) S.downloadText(`${p.title}.srt`, S.buildSrt(p.segments)); else toast("Script မရှိသေးပါ။", true); };
+    document.getElementById("exportAssBtn").onclick = () => { const p = currentProject(); if (p?.segments?.length) S.downloadText(`${p.title}.ass`, S.buildAss(p.segments, p.editConfig)); else toast("Script မရှိသေးပါ။", true); };
+
+    const loadVoiceBlobIntoSync = (blob, label) => {
+      if (activeVoiceUrl) URL.revokeObjectURL(activeVoiceUrl);
+      activeVoiceBlob = blob;
+      activeVoiceUrl = URL.createObjectURL(blob);
+      const vt = document.getElementById("voiceTrackAudio");
+      vt.src = activeVoiceUrl; vt.classList.remove("hidden");
+      const ban = document.getElementById("voiceTrackBanner");
+      ban.textContent = `Voice အဆင်သင့် · ${label}`; ban.classList.remove("hidden");
+      document.getElementById("dlVoiceWavBtn").classList.remove("hidden");
+      document.getElementById("removeVoiceBtn").classList.remove("hidden");
+    };
+    document.getElementById("voiceFileInput").onchange = (e) => {
+      const f = e.target.files?.[0]; if (!f) return;
+      loadVoiceBlobIntoSync(f, `${f.name} (${(f.size / (1024 * 1024)).toFixed(1)} MB)`);
+      toast("အပြင်က Voice ဖိုင် ထည့်ပြီးပါပြီ။ Preview ဖွင့်ပြီး ချိန်နိုင်ပါတယ်။");
+    };
+    document.getElementById("dlVoiceWavBtn").onclick = () => {
+      if (!activeVoiceBlob) return;
+      const a = document.createElement("a");
+      a.href = activeVoiceUrl; a.download = `${(currentProject()?.title || "voice").replace(/\s+/g, "_")}_voice.wav`;
+      document.body.appendChild(a); a.click(); a.remove();
+    };
+    document.getElementById("removeVoiceBtn").onclick = () => {
+      if (activeVoiceUrl) URL.revokeObjectURL(activeVoiceUrl);
+      activeVoiceUrl = null; activeVoiceBlob = null;
+      const vt = document.getElementById("voiceTrackAudio"); vt.pause(); vt.removeAttribute("src"); vt.classList.add("hidden");
+      document.getElementById("voiceTrackBanner").classList.add("hidden");
+      document.getElementById("dlVoiceWavBtn").classList.add("hidden");
+      document.getElementById("removeVoiceBtn").classList.add("hidden");
+    };
+    const setOffset = (v) => {
+      const c = Math.max(-10, Math.min(10, Number(v.toFixed(1))));
+      document.getElementById("voiceOffsetSlider").value = String(c);
+      document.getElementById("voiceOffsetVal").textContent = `${c.toFixed(1)}s`;
+      savePatch({ voiceOffset: c }); syncVoiceTime();
+    };
+    document.getElementById("voiceOffsetSlider").oninput = (e) => setOffset(Number(e.target.value));
+    document.getElementById("offsetMinusBtn").onclick = () => setOffset(Number(currentProject()?.voiceOffset || 0) - 0.5);
+    document.getElementById("offsetZeroBtn").onclick = () => setOffset(0);
+    document.getElementById("offsetPlusBtn").onclick = () => setOffset(Number(currentProject()?.voiceOffset || 0) + 0.5);
+    document.getElementById("voiceVolSlider").oninput = (e) => { const v = Number(e.target.value); document.getElementById("voiceVolVal").textContent = `${Math.round(v * 100)}%`; savePatch({ voiceVolume: v }); if (vTrack) vTrack.volume = v; };
+    document.getElementById("voiceSpeedSlider").oninput = (e) => { const v = Number(e.target.value); document.getElementById("voiceSpeedVal").textContent = `${v.toFixed(2)}x`; savePatch({ ttsSpeed: v }); if (vTrack) vTrack.playbackRate = v; renderVoicePanel(); };
+    document.getElementById("origVolSlider").oninput = (e) => { const v = Number(e.target.value); document.getElementById("origVolVal").textContent = `${Math.round(v * 100)}%`; savePatch({ origVolume: v }); vid.volume = v; };
+    document.getElementById("voiceEngineSelect").onchange = (e) => savePatch({ ttsProvider: e.target.value });
+    document.getElementById("genFullVoiceBtn").onclick = async () => {
+      const p = ensureActiveProject();
+      if (!p.segments?.length) return toast("Script မရှိသေးပါ။ Script အရင်ထုတ်ပါ။", true);
+      const st = runtimeSettings();
+      if (!st.geminiApiKeys?.length) return toast("Settings ထဲမှာ ကိုယ်ပိုင် Gemini API Key ထည့်ပါ။", true);
+      const statusEl = document.getElementById("voiceBatchStatus");
+      try {
+        statusEl.textContent = "Gemini TTS နဲ့ Script အသံထုတ်နေပါတယ်...";
+        const blob = await API.synthesizeSegmentsBatch(p.segments, {
+          voice: p.ttsVoice || "Kore",
+          pauseMs: p.pauseMode === "continuous" ? 80 : 350,
+          settings: st,
+          onProgress: (_i, _t, msg) => { statusEl.textContent = msg; },
+          onWait: (sec, _a, msg) => { statusEl.textContent = `${msg} (${sec}s)`; },
+        });
+        loadVoiceBlobIntoSync(blob, `Gemini TTS (${p.ttsVoice || "Kore"}) · ${(blob.size / (1024 * 1024)).toFixed(2)} MB`);
+        toast("Script တစ်ပုဒ်လုံး အသံထုတ်ပြီး Sync Player ထဲ ထည့်ပြီးပါပြီ။");
+      } catch (err) {
+        statusEl.textContent = err.message;
+        toast(err.message, true);
+      }
+    };
+    document.getElementById("voicePreviewBtn").onclick = async () => {
+      const st = runtimeSettings();
+      if (!st.geminiApiKey) return toast("Settings ထဲမှာ ကိုယ်ပိုင် Gemini API Key ထည့်ပါ။", true);
+      try {
+        const blob = await API.synthesizeWithGeminiTts({ text: document.getElementById("voicePreviewInput").value.trim() || "မင်္ဂလာပါ", voice: currentProject()?.ttsVoice || "Kore", settings: st });
+        const au = document.getElementById("voicePreviewAudio"); au.src = URL.createObjectURL(blob); au.classList.remove("hidden"); au.play().catch(() => {});
+      } catch (err) { toast(err.message, true); }
+    };
+
+    document.getElementById("subEmbedSwitch").onclick = () => { const p = ensureActiveProject(); p.editConfig.subtitle.enabled = !p.editConfig.subtitle.enabled; savePatch({ editConfig: p.editConfig }); renderSubtitlePanel(); ED.renderPreview(); };
+    document.getElementById("subFontSizeInput").oninput = (e) => { const p = ensureActiveProject(); p.editConfig.subtitle.fontSize = Number(e.target.value) || 15; savePatch({ editConfig: p.editConfig }); ED.renderPreview(); };
+    document.getElementById("subColorInput").oninput = (e) => { const p = ensureActiveProject(); p.editConfig.subtitle.color = e.target.value; savePatch({ editConfig: p.editConfig }); ED.renderPreview(); };
+    const updSub = (fn) => { const p = ensureActiveProject(); p.editConfig.subtitle = { ...S.defaultEditConfig().subtitle, ...(p.editConfig.subtitle || {}) }; fn(p.editConfig.subtitle); savePatch({ editConfig: p.editConfig }); ED.renderPreview(); };
+    document.getElementById("subBoxSwitch").onclick = () => { updSub((s) => { s.boxEnabled = s.boxEnabled === false; }); renderSubtitlePanel(); };
+    document.getElementById("subBgColorInput").oninput = (e) => updSub((s) => { s.bgColor = e.target.value; });
+    document.getElementById("subBgOpSlider").oninput = (e) => { document.getElementById("subBgOpVal").textContent = `${Math.round(Number(e.target.value) * 100)}%`; updSub((s) => { s.bgOpacity = Number(e.target.value); }); };
+    document.querySelectorAll("[data-subw]").forEach((b) => b.onclick = () => {
+      const m = b.dataset.subw;
+      updSub((s) => {
+        if (m === "auto") s.boxWidth = "auto";
+        else if (m === "mid") { s.boxWidth = "fixed"; s.boxWidthPct = 70; }
+        else { s.boxWidth = "fixed"; s.boxWidthPct = 92; }
+      });
+      renderSubtitlePanel();
+    });
+    document.getElementById("subBoxWidthSlider").oninput = (e) => { const v = Number(e.target.value); document.getElementById("subBoxWidthVal").textContent = `${v}%`; updSub((s) => { s.boxWidth = "fixed"; s.boxWidthPct = v; }); };
+    document.getElementById("subPadXSlider").oninput = (e) => { const v = Number(e.target.value); document.getElementById("subPadXVal").textContent = String(v); updSub((s) => { s.paddingX = v; }); };
+    document.getElementById("subPadYSlider").oninput = (e) => { const v = Number(e.target.value); document.getElementById("subPadYVal").textContent = String(v); updSub((s) => { s.paddingY = v; }); };
+    document.getElementById("subRadiusSlider").oninput = (e) => { const v = Number(e.target.value); document.getElementById("subRadiusVal").textContent = String(v); updSub((s) => { s.borderRadius = v; }); };
+    document.getElementById("subLineHSlider").oninput = (e) => { const v = Number(e.target.value); document.getElementById("subLineHVal").textContent = v.toFixed(2); updSub((s) => { s.lineHeight = v; }); };
+    document.querySelectorAll("[data-subalign]").forEach((b) => b.onclick = () => { updSub((s) => { s.align = b.dataset.subalign; }); renderSubtitlePanel(); });
+    document.getElementById("subOutSwitch").onclick = () => { updSub((s) => { s.outlineEnabled = s.outlineEnabled === false; }); renderSubtitlePanel(); };
+    document.getElementById("subOutColorInput").oninput = (e) => updSub((s) => { s.outlineColor = e.target.value; });
+    document.getElementById("subOutWSlider").oninput = (e) => { const v = Number(e.target.value); document.getElementById("subOutWVal").textContent = String(v); updSub((s) => { s.outlineWidth = v; }); };
+    document.querySelectorAll("[data-subpos]").forEach((b) => b.onclick = () => { const p = ensureActiveProject(); p.editConfig.subtitle.y = Number(b.dataset.subpos); savePatch({ editConfig: p.editConfig }); renderSubtitlePanel(); ED.renderPreview(); });
+    document.querySelectorAll("[data-substyle]").forEach((b) => b.onclick = () => { const p = ensureActiveProject(); p.editConfig.subtitle.style = b.dataset.substyle; savePatch({ editConfig: p.editConfig }); renderSubtitlePanel(); ED.renderPreview(); });
+    document.getElementById("dlSrtSubBtn").onclick = () => document.getElementById("exportSrtBtn").click();
+    document.getElementById("dlAssSubBtn").onclick = () => document.getElementById("exportAssBtn").click();
+    const finishSubtitle = () => {
+      const p = ensureActiveProject();
+      savePatch({ editConfig: p.editConfig });
+      ED.renderPreview();
+      switchTab("studio");
+      ED.renderStudioTool("crop");
+      toast("စာတန်း ဆက်တင် သိမ်းပြီး Studio သို့ ပြန်သွားပါပြီ။");
+    };
+    document.getElementById("subSaveReturnBtn").onclick = finishSubtitle;
+    document.getElementById("subDoneTopBtn").onclick = finishSubtitle;
+    document.getElementById("customFontInput").onchange = (e) => {
+      const f = e.target.files?.[0]; if (!f) return;
+      const r = new FileReader(); r.onload = async () => {
+        const fname = f.name.replace(/\.[^.]+$/, "");
+        try { const ff = new FontFace(fname, `url(${r.result})`); await ff.load(); document.fonts.add(ff); } catch {}
+        S.addCustomFont(fname, r.result); toast(`Font "${fname}" ထည့်ပြီးပါပြီ။`); renderSubtitlePanel();
+      }; r.readAsDataURL(f);
+    };
+
+    document.getElementById("setLangSelect").onchange = (e) => savePatch({ outputLang: e.target.value });
+    document.getElementById("setStyleSelect").onchange = (e) => savePatch({ style: e.target.value });
+    document.getElementById("setMinutesSelect").onchange = (e) => savePatch({ targetMinutes: Number(e.target.value) });
+    document.getElementById("setCustomStyleInput").oninput = (e) => savePatch({ customStyle: e.target.value });
+    document.querySelectorAll("[data-flow]").forEach((b) => b.onclick = () => { savePatch({ reviewScript: b.dataset.flow === "review" }); renderSettingsPanel(); });
+    document.querySelectorAll("[data-pause]").forEach((b) => b.onclick = () => { savePatch({ pauseMode: b.dataset.pause }); renderSettingsPanel(); });
+  }
+
+  document.addEventListener("DOMContentLoaded", async () => {
+    S.migrateLegacyStorage();
+    S.setTheme(S.getTheme());
+    ED.init({ getProject: ensureActiveProject, savePatch, toast });
+    bindAll();
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js").then((reg) => {
+        if (reg.waiting) waitingSW = reg.waiting;
+        reg.addEventListener("updatefound", () => {
+          const nw = reg.installing;
+          if (!nw) return;
+          nw.addEventListener("statechange", () => {
+            if (nw.state === "installed" && navigator.serviceWorker.controller) {
+              waitingSW = nw; checkUpdateBanner(S.APP_VERSION);
+            }
+          });
+        });
+      }).catch(() => {});
+    }
+    if (S.getSession()) {
+      const ok = await enforceSessionValidity(true);
+      if (ok) enterWorkspace();
+    }
+    // Check expiry & Owner disable status periodically and whenever app resumes
+    setInterval(() => { if (S.getSession()) enforceSessionValidity(true); }, 30000);
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible" && S.getSession()) enforceSessionValidity(true);
+    });
+    window.addEventListener("focus", () => {
+      if (S.getSession()) enforceSessionValidity(false);
+    });
+  });
+})();
+
+</script>
 </body>
 </html>
